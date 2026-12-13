@@ -1,6 +1,6 @@
 import {v15Clone,v15Stable} from '../session/core.mjs';
 export const SCIENCE_VERSION='1.3.0';
-export const MODEL_PROFILE={id:'reference-1.60',name:'v1.60 reference model',engineVersion:'0.4.4',constantsVersion:'0.3.0',evidenceVersion:'2026-10-28.1',validationVersion:'1.0.1',status:'Retained equations; empirical evaluation is endpoint-specific.'};
+export const MODEL_PROFILE={id:'reference-1.60',name:'v1.60 reference model',engineVersion:'0.4.4',constantsVersion:'0.3.0',evidenceVersion:'2026-12-13.1',validationVersion:'1.0.1',status:'Retained equations; empirical evaluation is endpoint-specific.'};
 export const PARAMETERS={
  caffeineHalfLifeH:{label:'Effective caffeine half-life',unit:'h',section:'subject',key:'caffeineHalfLifeH',min:1,max:30,analyte:'caffeine'},
  ethanolClearanceModifier:{label:'Ethanol elimination multiplier',unit:'fold',section:'subject',key:'ethanolClearanceModifier',min:.25,max:3,analyte:'ethanol'},
@@ -86,4 +86,20 @@ export function parseObservations(text,anchor){
  return validateObservation({id:'csv-'+i,timeH,analyte:o.analyte,value:o.value,unit:o.unit,matrix:o.matrix,role:o.role||'evaluation',sd:o.sd,qualifier:o.qualifier||'=',matrixFactor:o.matrix_factor,label:o.label??'',conversionSource:o.conversion_source??''},i);}catch(error){throw Error('CSV row '+(i+2)+': '+error.message);}});
 }
 export const OBSERVATION_TEMPLATE='time_h,analyte,value,unit,matrix,role,sd,qualifier,label\n1,caffeine,1.5,mg/L,plasma,calibration,0.1,=,Replace illustrative value\n2,caffeine,1.3,mg/L,plasma,evaluation,0.1,=,Replace illustrative value\n';
-export const scienceInputKey=(input,doc,comparison=null)=>v15Stable({input,science:doc,comparison,model:MODEL_PROFILE});
+// Only inputs used by the given computation participate in its freshness check.
+// Fits also capture evaluation rows for their held-out diagnostics.
+export function scienceInputKey(input,doc,comparison=null,kind='all'){
+ const provenance={model:MODEL_PROFILE,kind};
+ if(kind==='benchmarks')return v15Stable(provenance);
+ if(kind==='convergence')return v15Stable({...provenance,input});
+ if(kind==='uncertainty')return v15Stable({...provenance,uncertainty:doc.uncertainty,
+   ...(doc.uncertainty.paired?{comparison}:{input})});
+ if(kind==='fit'||kind==='evaluate')return v15Stable({...provenance,input,
+   observations:doc.observations,source:doc.observationSource,legacy:doc.legacyConversionNotes,
+   dataset:doc.datasetContext,...(kind==='fit'?{fit:doc.fit}:{})});
+ return v15Stable({input,science:doc,comparison,model:MODEL_PROFILE});
+}
+export function effectivePair(document,experiment){
+ if(experiment)return {A:experiment.reference.scenario,B:experiment.draft};
+ return document.comparisonEnabled?document.comparisonScenarios:null;
+}

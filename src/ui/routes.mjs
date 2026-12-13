@@ -6,10 +6,12 @@ export const SCIENTIFIC_TASKS=[
  ['Evidence','evidence','Inspect sources, assumptions and model limitations.']
 ];
 export const ANALYSIS_ROUTES=[['Overview','session','overview'],['Explain','session','explain'],['Behaviour','behaviour',''],['Scientific workbench','session','validation'],['Parameters','session','parameters'],['Diagnostics','expert',''],['Numerical data','results','data']];
+export const EXPERIENCE_ROUTES={experience:'State',trajectory:'Trajectory',profile:'Profile',contrast:'Counterfactuals',mechanisms:'Mechanisms'};
 export function locationFor(state){
  const r=state.presentation.selectedWorkspace,v=state.presentation.selectedSubview||'timeline';
  if(r==='help')return {group:'help',title:'How to use',view:'help',native:true};
  if(r==='session'){
+  if(Object.hasOwn(EXPERIENCE_ROUTES,v))return {group:'experience',title:'Experience',view:v,native:true};
   if(v==='timeline')return {group:'session',title:'Session',view:v,native:true};
   if(v==='observations')return {group:'session',title:'Concentration observations',view:v,native:true};
   if(SCIENTIFIC_VIEWS.includes(v))return {group:'analysis',title:'Scientific workbench',view:v,native:true};
@@ -17,7 +19,7 @@ export function locationFor(state){
   if(v==='compare')return {group:'compare',title:'Compare scenarios',view:v,native:true};
   if(v==='projects')return {group:'saved',title:'Saved sessions',view:v,native:true};
   if(v==='report')return {group:'document',title:'Analysis report',view:v,native:true};
-  return {group:'analysis',title:v==='overview'?'Analysis':v==='parameters'?'Parameters and assumptions':'Explain model state',view:v,native:true};
+  return {group:'analysis',title:v==='overview'?'Exposure':v==='parameters'?'Parameters and assumptions':'Explain model state',view:v,native:true};
  }
  if(r==='calculate')return {group:'session',title:'Session inputs',view:'inputs',native:false};
  if(r==='explore')return {group:'compare',title:state.presentation.exploreView==='sweep'?'Sensitivity analysis':'Comparison editor',view:'explore',native:false};

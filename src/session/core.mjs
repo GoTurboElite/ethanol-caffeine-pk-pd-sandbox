@@ -1,6 +1,6 @@
-export const V15_VERSION = '2.5.0';
+export const V15_VERSION = '2.6.0';
 export const V15_PROJECT_SCHEMA = 'ethanol-caffeine-session';
-export const V15_PROJECT_SCHEMA_VERSION = '1.2.0';
+export const V15_PROJECT_SCHEMA_VERSION = '1.3.0';
 export const V15_HISTORY_LIMIT = 60;
 export const V15_MAX_PROJECT_BYTES = 8 * 1024 * 1024;
 export const v15Clone = value => JSON.parse(JSON.stringify(value));
@@ -98,6 +98,7 @@ export function v15Reanchor(frame,instant,zone,preserve='elapsed') {
     for(const event of next.document.mainScenario.doseEvents)event.startTimeH+=delta;
     for(const meal of next.document.mainScenario.subject.mealEvents??[])meal.startTimeH+=delta;
     for(const marker of next.markers)marker.timeH+=delta;
+    if(next.experience)for(const item of [...next.experience.events,...next.experience.ratings])item.timeH+=delta;
     next.presentation.selectedTimeH=Math.max(0,Math.min(next.document.mainScenario.subject.simulationDurationH,(next.presentation.selectedTimeH||0)+delta));
   }
   next.presentation.scenarioAnchorInstant=new Date(now).toISOString();
@@ -131,9 +132,12 @@ export function v15Interpolate(points,timeH) {
   for(const key of Object.keys(b))out[key]=typeof b[key]==='number'&&typeof a[key]==='number'?a[key]+(b[key]-a[key])*f:(f<1?a[key]:b[key]);
   out.tH=timeH;return out;
 }
-export function v15Fluxes(result,timeH) {
-  const points=result.analysisPoints??result.points,p=v15Interpolate(points,timeH);
-  if(!p)return null;
+// Finite differences alone cannot identify discrete oral inputs. A caller
+// displaying compartment amounts must supply the event-aware selected state.
+export function v15Fluxes(result,timeH,selectedPoint=null) {
+  const points=result.analysisPoints??result.points;
+  if(!v15Interpolate(points,timeH))return null;
+  const p=selectedPoint?.tH===timeH?selectedPoint:null;
   const end=points.at(-1).tH,span=Math.min(1/120,end/100||1/120),a=v15Interpolate(points,Math.max(points[0].tH,timeH-span)),b=v15Interpolate(points,Math.min(end,timeH+span));
   const dt=b.tH-a.tH,rate=key=>dt>0&&typeof a[key]==='number'&&typeof b[key]==='number'?(b[key]-a[key])/dt:null;
   return {point:p,ethanolEliminationGPerH:rate('eliminatedEthanolG'),caffeineEliminationMgPerH:rate('cumulativeCaffeineEliminatedMg'),

@@ -4,11 +4,16 @@ import {Button,Table,Panel} from './common.jsx';
 import {parameterLabel} from './units.mjs';
 import {readParameter} from './editors.jsx';
 const tasks=[
+ {label:'Experience · Selected state',terms:'effects regulation subjective arousal behaviour',route:['session','experience']},
+ {label:'Response trajectory and ratings',terms:'stimulation fatigue observation timeline',route:['session','trajectory']},
+ {label:'Temperament and context',terms:'profile Big Five attitudes stress social traits situation',route:['session','profile']},
+ {label:'Behavioural counterfactuals',terms:'matched BAC alternate personality same exposure comparison',route:['session','contrast']},
+ {label:'Response mechanisms',terms:'interpretation coefficients contributions evidence',route:['session','mechanisms']},
  {label:'Experimental workbench',terms:'experiment reference perturbation sweep sensitivity zoom exposure AUC',route:['session','experiment']},
  {label:'Add intake',terms:'drink ethanol caffeine dose add event',action:'intake'},
  {label:'Person and observation window',terms:'body mass weight kg horizon duration person',action:'person'},
  {label:'Schedule and calendar anchor',terms:'meal time zone model zero clock DST calendar schedule',route:['session','timeline']},
- {label:'Concentration analysis',terms:'BAC caffeine concentration plot curve inspection selected time',route:['session','overview']},
+ {label:'Exposure · Concentration analysis',terms:'BAC caffeine concentration plot curve inspection selected time',route:['session','overview']},
  {label:'Explain model state',terms:'compartment rate flux assumptions counterfactual remove intake',route:['session','explain']},
  {label:'Compare scenarios',terms:'baseline A B delta comparison differences',route:['session','compare']},
  {label:'Saved sessions and recovery',terms:'save restore undo history JSON import export recovery',route:['session','projects']},

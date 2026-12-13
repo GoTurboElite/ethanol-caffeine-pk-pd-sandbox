@@ -34,7 +34,7 @@ assert.ok(ready,'Hosted build did not match the checked commit.');
 // Verify the exact preview or production bytes before exercising hosted behaviour.
 execFileSync(process.execPath,[path.join(root,'scripts/verify-deployment.mjs')],{env:{...process.env,DEPLOYMENT_URL:base.href},stdio:'inherit'});
 const playwright=process.env.PLAYWRIGHT_MODULE_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH)):await import('playwright');
-const engine=process.env.TEST_BROWSER??'chromium',browser=await playwright[engine].launch({headless:true});
+const engine=process.env.TEST_BROWSER??'chromium',browser=await playwright[engine].launch({headless:true,...(engine==='chromium'&&process.env.PKPD_CHROME_PATH?{executablePath:process.env.PKPD_CHROME_PATH}:{})});
 const errors=[],failedRequests=[],pendingRequests=new Set(),navigationResponses=[];let activePage;
 try{
  const context=await browser.newContext(),page=await context.newPage();activePage=page;
@@ -83,7 +83,7 @@ try{
  await page.getByRole('table',{name:'Chronology on a common elapsed-time axis'}).waitFor();
  await page.evaluate(()=>{location.hash='#calculate';});
  await page.goto(new URL('index.html',base).href,{waitUntil:'networkidle'});await current();
- await page.goto(new URL('standalone-v2.5.0.html',base).href,{waitUntil:'networkidle'});await current();
+ await page.goto(new URL('standalone-v2.6.0.html',base).href,{waitUntil:'networkidle'});await current();
  await inputs();
  assert.equal(await page.evaluate(()=>window.__PK_SANDBOX_V15__.pwa.state.status),'standalone');
  assert.deepEqual(errors,[]);assert.deepEqual(failedRequests,[]);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0 - 2026-12-13
+
+The five workspaces share a selected time and calculation status. Session provides direct peak inspection. Expert Exposure includes live mass balances. Experience adds an opt-in profile, timed situation changes, independent ratings, decomposition and matched-BAC comparisons.
+
+The scientific workbench separates analysis dependencies, flags weak identification, handles exact search bounds and distinguishes never-exceeded runs from completed returns. The Jones comparison now includes study-time peak and area calculations. Saved sessions use schema 1.3.0 and accept previous 1.x exports.
+
 ## 2.5.0 — 2026-11-26
 
 Added compartment and flux inspection, conservation ledgers, reviewed schedule operations, aligned chronology, comparative sweeps, profile diagnostics, measurement uncertainty and solver refinement. Corrected dose representation during schedule inspection and editing. Scientific document 1.3.0 migrates earlier sessions into parameter-only uncertainty.

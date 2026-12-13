@@ -1,4 +1,4 @@
-# How to use v2.5.0
+# How to use v2.6.0
 
 This is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.
 
@@ -18,11 +18,11 @@ Check. Alternative matrices require a declared factor. Supplied SD follows the c
 
 #### Open the scientific workbench
 
-Action. Choose Analysis, then Scientific workbench. Select Evaluation, Calibration, Uncertainty or Evidence inside that workspace.
+Action. Choose Research. Select Evaluation, Calibration, Uncertainty or Evidence inside that workspace.
 
 Expected result. The main navigation remains in its familiar position. Each task has a distinct configuration and result.
 
-Check. The ordinary Analysis overview continues to use the retained v1.60 reference equations.
+Check. The ordinary Exposure overview continues to use the retained v1.60 reference equations.
 
 #### Enter one observation
 
@@ -66,7 +66,7 @@ Check. Browser storage belongs to the current hostname. Import the file explicit
 
 #### Compare calculated trajectories
 
-Action. Open Compare, then Experiments. Capture the accepted simulation, set an experimental input and choose Calculate experiment. In Trajectory display choose Signed difference.
+Action. Open Experiments. Capture the accepted simulation, set an experimental input and choose Calculate experiment. In Trajectory display choose Signed difference.
 
 Expected result. Both analytes show a zero baseline and share one inspection time. The summary reports each peak, selected-window exposure and the integrated separation.
 
@@ -76,7 +76,7 @@ Check. A positive difference indicates a higher concentration in the experiment.
 
 #### 1. Capture a protected reference
 
-Action. Construct a scenario in Inputs and wait for Current calculation. In Analysis open Create a controlled experiment, then Create experiment from accepted simulation.
+Action. Construct a scenario in Inputs and wait for Current calculation. In Exposure open Create a controlled experiment, then Create experiment from accepted simulation.
 
 Expected result. The accepted scenario becomes a protected reference. Main scenario feedback and experimental status are labelled separately.
 
@@ -168,7 +168,7 @@ Check. The graphs retain the full accepted horizon. BAC and caffeine use indepen
 
 #### 1. Read the result source
 
-Action. Open Analysis, Overview. Read Calculation input provenance above the plots. Editing controls identify the current committed draft.
+Action. Open Exposure, Overview. Read Calculation input provenance above the plots. Editing controls identify the current committed draft.
 
 Expected result. Previous accepted inputs identifies the scenario used for retained concentrations, dose bars, peaks and reference thresholds.
 
@@ -200,7 +200,7 @@ Check. Historical conversion notes from older releases remain explicitly labelle
 
 #### 5. Check scientific result validity
 
-Action. Open Analysis, Scientific workbench. Read the dataset reference, role allocation, model profile and Evaluation/Calibration/Uncertainty statuses.
+Action. Open Research. Read the dataset reference, role allocation, model profile and Evaluation/Calibration/Uncertainty statuses.
 
 Expected result. Matches committed inputs identifies a result whose full captured input key matches. Previous inputs and imported archives require recomputation.
 
@@ -210,7 +210,7 @@ Check. Changing a local fit or sampling configuration flags the displayed result
 
 #### 1. Choose the working area
 
-Action. Use Session for complete input entry and scheduling; Analysis for plots, explanations and diagnostics; Compare for captured A/B states; Saved sessions for files and recovery.
+Action. Use Session for inputs, Exposure for concentration plots, Experience for conditional response hypotheses, Experiments for A/B scenarios and Research for empirical checks. Saved sessions is in the toolbar.
 
 Expected result. The selected workspace and its secondary views stay visible above the content.
 
@@ -268,7 +268,7 @@ Check. Scientific depth changes analytical controls. Explanation support and spa
 
 #### 2. Set the person
 
-Action. In Session, Inputs, enter Body mass (kg), choose physiology and Food state. Use Refine person for further settings. For a short body-mass/horizon form choose Analysis, then Edit person and Apply person and horizon.
+Action. In Session, Inputs, enter Body mass (kg), choose physiology and Food state. Use Refine person for further settings. For a short body-mass/horizon form choose Exposure, then Edit person and Apply person and horizon.
 
 Expected result. The person summary reflects committed values. Caffeine half-life and observation horizon are visible above the input editor.
 
@@ -276,7 +276,7 @@ Check. Use measured values where available. An empty optional composition field 
 
 #### 3. Define an intake
 
-Action. In Session, Inputs, choose Add drink or caffeine. Choose a category, then a beverage template. Review the resulting row and choose Edit to adjust it. For known direct doses, choose Analysis, then + Add intake; enter grams ethanol, milligrams caffeine and Number of servings.
+Action. In Session, Inputs, choose Add drink or caffeine. Choose a category, then a beverage template. Review the resulting row and choose Edit to adjust it. For known direct doses, choose Exposure, then + Add intake; enter grams ethanol, milligrams caffeine and Number of servings.
 
 Expected result. The intake appears in the list. Quantity controls, timing, duration and composition remain editable.
 
@@ -316,7 +316,7 @@ Check. A previous-result or pending label means that a displayed result belongs 
 
 #### 8. Open Session
 
-Action. Choose Session, then Schedule. Expand Calendar anchor. Read the model-zero anchor and time zone. The observation horizon is available through Analysis → Edit person.
+Action. Choose Session, then Schedule. Expand Calendar anchor. Read the model-zero anchor and time zone. The observation horizon is available through Exposure → Edit person.
 
 Expected result. Intakes, curves and threshold intervals share one elapsed-time axis.
 
@@ -324,7 +324,7 @@ Check. The wall-clock labels derive from the saved anchor and time zone.
 
 #### 9. Inspect one time
 
-Action. Use the input graph slider, or choose Inspect in Analysis. In Analysis tap or drag a curve, move Inspection time, enter elapsed hours, or focus a graph and press arrow keys. Choose Inspect peak for a peak time.
+Action. Use the input graph slider, or choose Inspect in Exposure. In Exposure tap or drag a curve, move Inspection time, enter elapsed hours, or focus a graph and press arrow keys. Choose Inspect peak for a peak time.
 
 Expected result. The shared cursor and both selected-time concentrations move together.
 
@@ -338,9 +338,9 @@ Expected result. The ring and input graph remain attached to the accepted simula
 
 Check. Outer fill spans 0 to 0.25 g/dL; inner fill spans 0.25 to 0.40 g/dL. Severity labels are interpretive concentration bands; the ring is not an individual impairment probability.
 
-#### 11. Use Analysis on a small screen
+#### 11. Use Exposure on a small screen
 
-Action. Open Analysis. Read the compact scenario summary above the graphs. Use + Add intake, Edit person, Full input editor or Schedule from that region.
+Action. Open Exposure. Read the compact scenario summary above the graphs. Use + Add intake, Edit person, Full input editor or Schedule from that region.
 
 Expected result. Primary input actions remain available above the concentration display.
 
@@ -348,7 +348,7 @@ Check. Full input editing remains in Session, Inputs. The accepted-result label 
 
 #### 12. Read the units
 
-Action. Choose Analysis → Overview. Read BAC and caffeine in the units written beside each plot. Read the selected-time value above each plot and the whole-session peak below it. To change BAC units, choose Settings → Units.
+Action. Choose Exposure → Overview. Read BAC and caffeine in the units written beside each plot. Read the selected-time value above each plot and the whole-session peak below it. To change BAC units, choose Settings → Units.
 
 Expected result. You can identify the concentration at the selected time and the maximum across the full horizon.
 
@@ -406,7 +406,7 @@ Check. Bedtime and waking markers inspect concentration. They do not calculate s
 
 #### 5. Inspect a compartment transfer
 
-Action. Open Analysis or Explain, open Compartment and flux inspector and move the time cursor.
+Action. Open Exposure or Explain, open Compartment and flux inspector and move the time cursor.
 
 Expected result. Default shows absorption and elimination. Detailed adds the transfer diagram, quantities and mass balances. Expert exposes the equations and solver comparison.
 
@@ -416,9 +416,59 @@ Check. Boluses are discrete doses. A rate is expressed per hour.
 
 Action. In Schedule, select events, enter the signed offset and copy count, review the proposed series and apply. Undo restores the original schedule.
 
-Expected result. In Compare, inspect both captured schedules alongside concentrations. Detailed and Expert offer common-value parameter sweeps.
+Expected result. In Experiments → Comparison, inspect both captured schedules alongside concentrations. Detailed and Expert offer common-value parameter sweeps.
 
 Check. Dose totals integrate the selected elapsed interval. Overlapping minutes count once.
+
+### Inspect a response hypothesis
+
+#### 1. Follow one time across views
+
+Action. Choose an intake in Session and use Jump to time to inspect a peak. Choose Exposure and then Experience.
+
+Expected result. The same elapsed time, BAC and caffeine concentration follow the selection.
+
+Check. Use Alt+1 through Alt+5 to move between workspaces outside an input. Ctrl+K or Command+K opens search.
+
+#### 2. Read an exposure at a glance
+
+Action. Follow the amber solid line for BAC and the dashed blue line for caffeine in Exposure. In Expert mode select a compartment.
+
+Expected result. Appearance minus elimination gives the instantaneous net rate. Direction and units remain visible.
+
+Check. Check the calculation status. Previous results belong to the last accepted schedule.
+
+#### 3. Run a controlled comparison
+
+Action. With a current intake and no open experiment, choose Experiments. Use Compare food states or Compare half-lives.
+
+Expected result. The accepted schedule becomes A. One assumption changes in B. Peak concentration and time appear for each schedule.
+
+Check. Inspect the full curves. A peak at the end of the observation window can reflect a truncated trajectory.
+
+#### 4. Change only the assumptions
+
+Action. In Experience → Profile, enable the profile. Set one trait or the starting situation. Add a timed context change if appropriate. Return to State.
+
+Expected result. The active assumptions are applied at the selected time. In Detailed and Expert, each bar shows an index and the tick shows the profile-off value.
+
+Check. A contribution describes the configured rule. Coverage counts and index magnitudes cannot establish personal accuracy.
+
+#### 5. Review a possible dissociation
+
+Action. Choose Counterfactuals and compare the profile with a single hypothetical change. Choose another BAC passage to inspect a rising and falling pair.
+
+Expected result. The two cases report their times and concentrations. The largest changed index appears first.
+
+Check. A matched concentration can coincide with a different caffeine level, situation and rate of change.
+
+#### 6. Record an independent rating
+
+Action. Choose Trajectory, select the response and its source, then add a rating between 0 and 10. Select the saved entry to inspect that time.
+
+Expected result. Diamonds locate the ratings separately from the model traces. These entries are excluded from concentration fitting.
+
+Check. Session JSON and Experience exports include sensitive assumptions and ratings. Check the contents before sharing.
 
 ## Detailed
 
@@ -444,7 +494,7 @@ Check. Changing an evaluation value cannot change the estimated parameters. Reus
 
 #### Relate parameters to concentrations
 
-Action. Open Analysis and expand What do these values mean? Use Inspect half-life or the absorption/distribution parameter links. Apply a valid change and wait for Current calculation. Use Inspect peak or focus a graph and press arrow keys.
+Action. Open Exposure and expand What do these values mean? Use Inspect half-life or the absorption/distribution parameter links. Apply a valid change and wait for Current calculation. Use Inspect peak or focus a graph and press arrow keys.
 
 Expected result. The shared cursor and both selected concentrations follow the same accepted trajectory.
 
@@ -494,7 +544,7 @@ Check. The prediction and residual use the captured analysis. Moving the cursor 
 
 #### 1. Capture a protected reference
 
-Action. Construct a scenario in Inputs and wait for Current calculation. In Analysis open Create a controlled experiment, then Create experiment from accepted simulation.
+Action. Construct a scenario in Inputs and wait for Current calculation. In Exposure open Create a controlled experiment, then Create experiment from accepted simulation.
 
 Expected result. The accepted scenario becomes a protected reference. Main scenario feedback and experimental status are labelled separately.
 
@@ -586,7 +636,7 @@ Check. The graphs retain the full accepted horizon. BAC and caffeine use indepen
 
 #### 1. Read the result source
 
-Action. Open Analysis, Overview. Read Calculation input provenance above the plots. Editing controls identify the current committed draft.
+Action. Open Exposure, Overview. Read Calculation input provenance above the plots. Editing controls identify the current committed draft.
 
 Expected result. Previous accepted inputs identifies the scenario used for retained concentrations, dose bars, peaks and reference thresholds.
 
@@ -618,7 +668,7 @@ Check. Historical conversion notes from older releases remain explicitly labelle
 
 #### 5. Check scientific result validity
 
-Action. Open Analysis, Scientific workbench. Read the dataset reference, role allocation, model profile and Evaluation/Calibration/Uncertainty statuses.
+Action. Open Research. Read the dataset reference, role allocation, model profile and Evaluation/Calibration/Uncertainty statuses.
 
 Expected result. Matches committed inputs identifies a result whose full captured input key matches. Previous inputs and imported archives require recomputation.
 
@@ -678,7 +728,7 @@ Check. A subject-level food state and explicit meal events have model-defined ro
 
 #### 1. Inspect a current accepted snapshot
 
-Action. Choose Analysis → Explain and select an inspection time. Wait for Current status.
+Action. Choose Exposure → Explain and select an inspection time. Wait for Current status.
 
 Expected result. The panel identifies its snapshot, elapsed time and calendar instant.
 
@@ -744,7 +794,7 @@ Check. One deliberate change makes the comparison easier to interpret. Several c
 
 #### 3. Build the comparison
 
-Action. Open Compare, select the saved baseline and choose Build comparison.
+Action. Open Experiments → Comparison, select the saved baseline and choose Build comparison.
 
 Expected result. Scenario A contains the saved baseline. Scenario B contains the current main scenario.
 
@@ -776,7 +826,7 @@ Check. The current sensitivity envelopes are deterministic explorations. A proba
 
 #### 7. Inspect a compartment transfer
 
-Action. Open Analysis or Explain, open Compartment and flux inspector and move the time cursor.
+Action. Open Exposure or Explain, open Compartment and flux inspector and move the time cursor.
 
 Expected result. Default shows absorption and elimination. Detailed adds the transfer diagram, quantities and mass balances. Expert exposes the equations and solver comparison.
 
@@ -786,9 +836,59 @@ Check. Boluses are discrete doses. A rate is expressed per hour.
 
 Action. In Schedule, select events, enter the signed offset and copy count, review the proposed series and apply. Undo restores the original schedule.
 
-Expected result. In Compare, inspect both captured schedules alongside concentrations. Detailed and Expert offer common-value parameter sweeps.
+Expected result. In Experiments → Comparison, inspect both captured schedules alongside concentrations. Detailed and Expert offer common-value parameter sweeps.
 
 Check. Dose totals integrate the selected elapsed interval. Overlapping minutes count once.
+
+### Inspect a response hypothesis
+
+#### 1. Follow one time across views
+
+Action. Choose an intake in Session and use Jump to time to inspect a peak. Choose Exposure and then Experience.
+
+Expected result. The same elapsed time, BAC and caffeine concentration follow the selection.
+
+Check. Use Alt+1 through Alt+5 to move between workspaces outside an input. Ctrl+K or Command+K opens search.
+
+#### 2. Read an exposure at a glance
+
+Action. Follow the amber solid line for BAC and the dashed blue line for caffeine in Exposure. In Expert mode select a compartment.
+
+Expected result. Appearance minus elimination gives the instantaneous net rate. Direction and units remain visible.
+
+Check. Check the calculation status. Previous results belong to the last accepted schedule.
+
+#### 3. Run a controlled comparison
+
+Action. With a current intake and no open experiment, choose Experiments. Use Compare food states or Compare half-lives.
+
+Expected result. The accepted schedule becomes A. One assumption changes in B. Peak concentration and time appear for each schedule.
+
+Check. Inspect the full curves. A peak at the end of the observation window can reflect a truncated trajectory.
+
+#### 4. Change only the assumptions
+
+Action. In Experience → Profile, enable the profile. Set one trait or the starting situation. Add a timed context change if appropriate. Return to State.
+
+Expected result. The active assumptions are applied at the selected time. In Detailed and Expert, each bar shows an index and the tick shows the profile-off value.
+
+Check. A contribution describes the configured rule. Coverage counts and index magnitudes cannot establish personal accuracy.
+
+#### 5. Review a possible dissociation
+
+Action. Choose Counterfactuals and compare the profile with a single hypothetical change. Choose another BAC passage to inspect a rising and falling pair.
+
+Expected result. The two cases report their times and concentrations. The largest changed index appears first.
+
+Check. A matched concentration can coincide with a different caffeine level, situation and rate of change.
+
+#### 6. Record an independent rating
+
+Action. Choose Trajectory, select the response and its source, then add a rating between 0 and 10. Select the saved entry to inspect that time.
+
+Expected result. Diamonds locate the ratings separately from the model traces. These entries are excluded from concentration fitting.
+
+Check. Session JSON and Experience exports include sensitive assumptions and ratings. Check the contents before sharing.
 
 ## Expert
 
@@ -806,7 +906,7 @@ Check. Alternative matrices require a declared factor. Supplied SD follows the c
 
 #### Orient scientific tasks quickly
 
-Action. Use Find control (Ctrl+K or Command+K) and search calibration, uncertainty, observations, evidence or a parameter name. Analysis keeps Scientific workbench active across its four child views. Use the Observations link above those tabs to return to datasets.
+Action. Use Find control (Ctrl+K or Command+K) and search calibration, uncertainty, observations, evidence or a parameter name. Research groups the scientific tools and links to Observations for dataset review.
 
 Expected result. Direct task routes, active navigation and dataset-role counts identify the current analytical location.
 
@@ -846,7 +946,7 @@ Check. Correlation is latent and precedes transformation and truncation. Lognorm
 
 #### Use paired A/B sampling
 
-Action. Prepare A and B in Compare and enable the comparison. Set equal horizons. In Uncertainty select Paired A/B sampling and run.
+Action. Prepare A and B in Experiments → Comparison and enable the comparison. Set equal horizons. In Uncertainty select Paired A/B sampling and run.
 
 Expected result. Both scenarios receive identical absolute parameter draws; the result includes B-minus-A metric quantiles.
 
@@ -872,7 +972,7 @@ Check. Imported records remain archival until recomputed. Worker jobs can be can
 
 #### 1. Capture a protected reference
 
-Action. Construct a scenario in Inputs and wait for Current calculation. In Analysis open Create a controlled experiment, then Create experiment from accepted simulation.
+Action. Construct a scenario in Inputs and wait for Current calculation. In Exposure open Create a controlled experiment, then Create experiment from accepted simulation.
 
 Expected result. The accepted scenario becomes a protected reference. Main scenario feedback and experimental status are labelled separately.
 
@@ -964,7 +1064,7 @@ Check. The graphs retain the full accepted horizon. BAC and caffeine use indepen
 
 #### 1. Read the result source
 
-Action. Open Analysis, Overview. Read Calculation input provenance above the plots. Editing controls identify the current committed draft.
+Action. Open Exposure, Overview. Read Calculation input provenance above the plots. Editing controls identify the current committed draft.
 
 Expected result. Previous accepted inputs identifies the scenario used for retained concentrations, dose bars, peaks and reference thresholds.
 
@@ -996,7 +1096,7 @@ Check. Historical conversion notes from older releases remain explicitly labelle
 
 #### 5. Check scientific result validity
 
-Action. Open Analysis, Scientific workbench. Read the dataset reference, role allocation, model profile and Evaluation/Calibration/Uncertainty statuses.
+Action. Open Research. Read the dataset reference, role allocation, model profile and Evaluation/Calibration/Uncertainty statuses.
 
 Expected result. Matches committed inputs identifies a result whose full captured input key matches. Previous inputs and imported archives require recomputation.
 
@@ -1006,7 +1106,7 @@ Check. Changing a local fit or sampling configuration flags the displayed result
 
 #### 1. Record model identity
 
-Action. Choose Analysis → Diagnostics and record the application, engine, constants, schema and behavioural-model versions. Inspect the source fingerprint.
+Action. Choose Exposure → Diagnostics and record the application, engine, constants, schema and behavioural-model versions. Inspect the source fingerprint.
 
 Expected result. The analysis can be associated with a specific implementation and parameter set.
 
@@ -1088,7 +1188,7 @@ Check. The retained heuristic transforms have their own baseline rules. Inspect 
 
 #### 5. Exercise the diagnostic suite
 
-Action. Choose Model sources and release identity in the footer to open About and run its embedded diagnostics. Inspect integrity information through Analysis → Diagnostics. Retain the reported results with the release identity.
+Action. Choose Model sources and release identity in the footer to open About and run its embedded diagnostics. Inspect integrity information through Exposure → Diagnostics. Retain the reported results with the release identity.
 
 Expected result. Each assertion reports its own result and coverage.
 
@@ -1154,7 +1254,7 @@ Check. The report is a frozen document. Subsequent input changes create a new an
 
 #### 7. Inspect a compartment transfer
 
-Action. Open Analysis or Explain, open Compartment and flux inspector and move the time cursor.
+Action. Open Exposure or Explain, open Compartment and flux inspector and move the time cursor.
 
 Expected result. Default shows absorption and elimination. Detailed adds the transfer diagram, quantities and mass balances. Expert exposes the equations and solver comparison.
 
@@ -1164,9 +1264,59 @@ Check. Boluses are discrete doses. A rate is expressed per hour.
 
 Action. In Schedule, select events, enter the signed offset and copy count, review the proposed series and apply. Undo restores the original schedule.
 
-Expected result. In Compare, inspect both captured schedules alongside concentrations. Detailed and Expert offer common-value parameter sweeps.
+Expected result. In Experiments → Comparison, inspect both captured schedules alongside concentrations. Detailed and Expert offer common-value parameter sweeps.
 
 Check. Dose totals integrate the selected elapsed interval. Overlapping minutes count once.
+
+### Inspect a response hypothesis
+
+#### 1. Follow one time across views
+
+Action. Choose an intake in Session and use Jump to time to inspect a peak. Choose Exposure and then Experience.
+
+Expected result. The same elapsed time, BAC and caffeine concentration follow the selection.
+
+Check. Use Alt+1 through Alt+5 to move between workspaces outside an input. Ctrl+K or Command+K opens search.
+
+#### 2. Read an exposure at a glance
+
+Action. Follow the amber solid line for BAC and the dashed blue line for caffeine in Exposure. In Expert mode select a compartment.
+
+Expected result. Appearance minus elimination gives the instantaneous net rate. Direction and units remain visible.
+
+Check. Check the calculation status. Previous results belong to the last accepted schedule.
+
+#### 3. Run a controlled comparison
+
+Action. With a current intake and no open experiment, choose Experiments. Use Compare food states or Compare half-lives.
+
+Expected result. The accepted schedule becomes A. One assumption changes in B. Peak concentration and time appear for each schedule.
+
+Check. Inspect the full curves. A peak at the end of the observation window can reflect a truncated trajectory.
+
+#### 4. Change only the assumptions
+
+Action. In Experience → Profile, enable the profile. Set one trait or the starting situation. Add a timed context change if appropriate. Return to State.
+
+Expected result. The active assumptions are applied at the selected time. In Detailed and Expert, each bar shows an index and the tick shows the profile-off value.
+
+Check. A contribution describes the configured rule. Coverage counts and index magnitudes cannot establish personal accuracy.
+
+#### 5. Review a possible dissociation
+
+Action. Choose Counterfactuals and compare the profile with a single hypothetical change. Choose another BAC passage to inspect a rising and falling pair.
+
+Expected result. The two cases report their times and concentrations. The largest changed index appears first.
+
+Check. A matched concentration can coincide with a different caffeine level, situation and rate of change.
+
+#### 6. Record an independent rating
+
+Action. Choose Trajectory, select the response and its source, then add a rating between 0 and 10. Select the saved entry to inspect that time.
+
+Expected result. Diamonds locate the ratings separately from the model traces. These entries are excluded from concentration fitting.
+
+Check. Session JSON and Experience exports include sensitive assumptions and ratings. Check the contents before sharing.
 
 ## Offline and installation
 
