@@ -2,6 +2,7 @@ import {V15_VERSION,V15_PROJECT_SCHEMA,V15_PROJECT_SCHEMA_VERSION,V15_MAX_PROJEC
 import {V15Storage} from './storage.mjs';
 import {emptyScience,validateScience} from '../science/schema.mjs';
 import {acceptedState,portableInspection} from './accepted.mjs';
+import {validateExperience} from '../science/experience.mjs';
 import {validateExperiment} from './experiment.mjs';
 export const V15_TIME_FIELDS=['scenarioAnchorInstant','scenarioTimeZone','timeDisplayMode','timeReferenceBasis','selectedTimeH','selectedTimeProvenance','selectedLandmarkId','followNow'];
 export class V15Controller {
@@ -9,14 +10,14 @@ export class V15Controller {
   this.bridge=bridge;this.env=environment;this.store=bridge.store;this.storage=new V15Storage(environment);
   this.markers=[];this.listeners=new Set();this.revision=0;this.suppress=0;this.timer=null;this.writeSerial=0;this.writeChain=Promise.resolve();
   this.importedHistory=[];this.projects=[];this.recovery=null;this.recoveryEnabled=false;this.storageStatus='opening';this.message='';this.comparison=null;this.comparisonKey=null;this.comparisonSerial=0;
-  this.scienceDocument=emptyScience();this.experiment=null;this.history=new V15History(this.capture());this.installHistory();this.ready=this.initialise();
+  this.experience=validateExperience();this.scienceDocument=emptyScience();this.experiment=null;this.history=new V15History(this.capture());this.installHistory();this.ready=this.initialise();
  }
  subscribe=listener=>{this.listeners.add(listener);return()=>this.listeners.delete(listener);};
  getRevision=()=>this.revision;
  emit(){this.revision++;for(const fn of this.listeners)fn();}
  capture(){
   const s=this.store.state,p={};for(const key of V15_TIME_FIELDS)p[key]=s.presentation[key]??null;
-  return {document:v15Clone(s.document),presentation:p,markers:v15Clone(this.markers),science:v15Clone(this.scienceDocument),experiment:v15Clone(this.experiment)};
+  return {document:v15Clone(s.document),presentation:p,markers:v15Clone(this.markers),experience:v15Clone(this.experience),science:v15Clone(this.scienceDocument),experiment:v15Clone(this.experiment)};
  }
  installHistory(){
   const store=this.store,originalField=store.field.bind(store),originalTransaction=store.transaction.bind(store);
@@ -71,7 +72,7 @@ export class V15Controller {
   v15ValidateZone(frame.presentation.scenarioTimeZone);
   if(!Number.isFinite(frame.presentation.selectedTimeH)||frame.presentation.selectedTimeH<0||(!allowInvalid&&frame.presentation.selectedTimeH>inspectionHorizon))throw Error('The inspection time must be inside the scenario horizon.');
   frame.markers=v15NormalizeMarkers(frame.markers??[]);
-  frame.science=validateScience(frame.science??emptyScience());
+  frame.experience=validateExperience(frame.experience);frame.science=validateScience(frame.science??emptyScience());
   if(frame.science.datasetContext&&this.bridge.validate(frame.science.datasetContext.scenario).status!=='valid')throw Error('The dataset reconstruction contains invalid model inputs.');
   frame.experiment=validateExperiment(frame.experiment??null,scenario=>this.bridge.validate(scenario));
   if(frame.experiment&&this.bridge.resolveProfile)this.bridge.resolveProfile(frame.experiment.reference.profile);
@@ -81,7 +82,7 @@ export class V15Controller {
   const safe=this.validateFrame(v15Clone(frame),allowInvalid,Math.max(frame.document.mainScenario.subject.simulationDurationH,acceptedState(this.store.state,this.bridge.snapshot?.()).horizon));
   this.suppress++;
   try{
-   this.markers=safe.markers;
+   this.markers=safe.markers;this.experience=safe.experience;
    this.scienceDocument=safe.science;
    this.experiment=safe.experiment;
    this.store.transaction(label,()=>{
@@ -139,7 +140,7 @@ export class V15Controller {
  importObject(value,label='Imported session'){
   let frame,archive=[];
   if(value?.schema===V15_PROJECT_SCHEMA){
-   if(!['1.0.0','1.1.0',V15_PROJECT_SCHEMA_VERSION].includes(value.schemaVersion))throw Error('This session uses an unsupported document version.');
+   if(!['1.0.0','1.1.0','1.2.0',V15_PROJECT_SCHEMA_VERSION].includes(value.schemaVersion))throw Error('This session uses an unsupported document version.');
    if(value.versions?.modelEngineVersion&&value.versions.modelEngineVersion!==this.bridge.versions.modelEngineVersion)throw Error('This session requires engine '+value.versions.modelEngineVersion+'. Use the matching archived release to reproduce it.');
    frame=this.validateFrame(v15Clone(value.frame));
    if(value.history){

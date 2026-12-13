@@ -1,4 +1,4 @@
-import {v15Clone} from '../session/core.mjs';
+import {v15Clone,v15Interpolate} from '../session/core.mjs';
 import {simulate} from './analysis.mjs';
 export function coverageInventory(benchmarks,datasets){
  const groups=new Map();
@@ -26,4 +26,18 @@ export const EVIDENCE_NOTES=[
  {id:'caffeine-source',title:'Small reference population',text:'The retained caffeine and paraxanthine priors cite a six-man study. Its parameter estimates and the application-selected defaults require explicit population and model-structure qualifications.',source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC1401099/'}
 ];
 export function benchmarkScenario(core,b){const subject=v15Clone(core.St);subject.bodyMassKg=b.massKg;subject.sexOrPhysiologyMode=b.sex;subject.foodState=b.food;subject.simulationDurationH=12;subject.timeStepMin=5;subject.solverInternalStepMin=.5;subject.mealEvents=[];if(b.age)subject.ageYears=b.age;return{subject,constants:core.bt(b.massKg),doseEvents:[{id:b.id,label:b.cohort,startTimeH:0,durationMin:b.durationMin,ethanolGrams:(b.ethanolGPerKg??0)*b.massKg,caffeineMg:b.caffeineMg??0,servings:1}]};}
-export async function runBenchmarks(core,options={}){const rows=[];for(let i=0;i<BENCHMARKS.length;i++){if(options.cancelled?.())throw Error('Benchmark run cancelled.');const b=BENCHMARKS[i],input=benchmarkScenario(core,b),r=simulate(core,input),predicted=r.summary[b.metric];let candidate=null;if(b.analyte==='ethanol'&&b.food!=='fasted'){const changed=v15Clone(input);changed.subject.ethanolClearanceModifier*=1.39;candidate=simulate(core,changed).summary[b.metric];}rows.push({...b,predicted,error:predicted-b.observed,standardizedError:(predicted-b.observed)/b.sd,withinTwoReportedSD:Math.abs(predicted-b.observed)<=2*b.sd,feedingHypothesis:candidate,feedingHypothesisError:candidate==null?null:candidate-b.observed});options.progress?.(i+1,BENCHMARKS.length);await(options.yield?.()??Promise.resolve());}return{kind:'benchmarks',rows,studies:2,criteria:'Descriptive Cmax comparison against reported mean +/- 2 SD. This is a predeclared discrepancy screen for these summaries; individual predictive validity and full trajectory error are unevaluated. Cohort group means, standardized inputs and fixed retained priors are used; benchmarks are excluded from fitting.',computedAt:new Date().toISOString(),profile:'reference-1.60',evidenceVersion:'2026-10-28.1'};}
+// Jones, Jönsson & Kechagias (1997), Methods and Table 1.
+// Keep the original standardised screen for longitudinal comparisons.
+function sampledJones(core,b){
+ const timesMin=[0,10,20,30,45,60,90,120,150,180,210];
+ const massKg=75.8,durationMin=15,fasted=b.food==='fasted';
+ const input=benchmarkScenario(core,{...b,massKg,durationMin,age:24.6});
+ const points=simulate(core,input).analysisPoints;
+ const concentrationsMgDL=timesMin.map(t=>1000*v15Interpolate(points,t/60).bacGdL);
+ const cmax=Math.max(...concentrationsMgDL),tmax=timesMin[concentrationsMgDL.indexOf(cmax)];
+ const auc=concentrationsMgDL.slice(1).reduce((s,c,i)=>s+(c+concentrationsMgDL[i])*(timesMin[i+1]-timesMin[i])/2,0);
+ return {timesMin,massKg,durationMin,concentrationsMgDL,cmax,tmax,auc,observedCmax:1000*b.observed,
+  observedTmaxRange:fasted?[30,60]:[30,90],observedAuc:fasted?3210:1767,
+  source:'https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x'};
+}
+export async function runBenchmarks(core,options={}){const rows=[];for(let i=0;i<BENCHMARKS.length;i++){if(options.cancelled?.())throw Error('Benchmark run cancelled.');const b=BENCHMARKS[i],input=benchmarkScenario(core,b),r=simulate(core,input),predicted=r.summary[b.metric];let candidate=null;if(b.analyte==='ethanol'&&b.food!=='fasted'){const changed=v15Clone(input);changed.subject.ethanolClearanceModifier*=1.39;candidate=simulate(core,changed).summary[b.metric];}rows.push({...b,studyWindow:b.id.startsWith('jones1997-')?sampledJones(core,b):null,predicted,error:predicted-b.observed,standardizedError:(predicted-b.observed)/b.sd,withinTwoReportedSD:Math.abs(predicted-b.observed)<=2*b.sd,feedingHypothesis:candidate,feedingHypothesisError:candidate==null?null:candidate-b.observed});options.progress?.(i+1,BENCHMARKS.length);await(options.yield?.()??Promise.resolve());}return{kind:'benchmarks',rows,studies:2,criteria:'Descriptive Cmax comparison against reported mean +/- 2 SD. This is a predeclared discrepancy screen for these summaries; individual predictive validity and full trajectory error are unevaluated. Cohort group means, standardized inputs and fixed retained priors are used; benchmarks are excluded from fitting.',computedAt:new Date().toISOString(),profile:'reference-1.60',evidenceVersion:'2026-12-13.1'};}

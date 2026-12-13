@@ -6,14 +6,14 @@ import AxeBuilder from '@axe-core/playwright';
 import {createServer} from '../scripts/serve.mjs';
 import {root} from './helpers.mjs';
 const playwright=process.env.PLAYWRIGHT_MODULE_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH)):await import('playwright');
-const engine=process.env.TEST_BROWSER??'chromium',browser=await playwright[engine].launch({headless:true}),context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true}),page=await context.newPage(),results=[],errors=[];
+const engine=process.env.TEST_BROWSER??'chromium',browser=await playwright[engine].launch({headless:true,...(engine==='chromium'&&process.env.PKPD_CHROME_PATH?{executablePath:process.env.PKPD_CHROME_PATH}:{})}),context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true}),page=await context.newPage(),results=[],errors=[];
 const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
 const artifacts=path.join(root,'test/artifacts');fs.mkdirSync(artifacts,{recursive:true});
 page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.stack));
 async function check(name,fn){try{await fn();results.push({name,passed:true});console.log('PASS '+name);}catch(e){results.push({name,passed:false,error:e.stack});console.error('FAIL '+name+' '+e.message);await page.screenshot({path:path.join(artifacts,engine+'-ui-failure-'+results.length+'.png')}).catch(()=>{});if(await page.getByRole('dialog').isVisible().catch(()=>false))await page.keyboard.press('Escape').catch(()=>{});}}
 async function current(){await page.waitForFunction(()=>window.__PK_SANDBOX_V160__?.store.state.snapshots.relationToDraft==='current',null,{timeout:90000});}
 const main=()=>page.getByRole('navigation',{name:'Main workspaces'});
-async function overview(){await main().getByRole('link',{name:'Analysis',exact:true}).click();await page.getByRole('heading',{name:'Analysis',exact:true}).waitFor();}
+async function overview(){await main().getByRole('link',{name:'Exposure',exact:true}).click();await page.getByRole('heading',{name:'Exposure',exact:true}).waitFor();}
 async function settings(){await page.getByRole('button',{name:'Settings',exact:true}).click();await page.getByRole('dialog',{name:'Interface preferences'}).waitFor();}
 const categories=()=>page.getByRole('group',{name:'Preference categories'});
 async function axe(label){
@@ -29,7 +29,7 @@ try{
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'public/manifest.webmanifest'),'utf8'));assert.equal(manifest.start_url,'./#calculate');
  });
  await check('Analysis retains one application shell and separate concentration plots',async()=>{
-  await overview();assert.equal(await page.getByRole('main').count(),1);assert.equal(await page.getByRole('heading',{level:1}).count(),1);assert.equal(await main().getByRole('link').count(),4);assert.equal(await page.locator('.v160-plot').count(),2);
+  await overview();assert.equal(await page.getByRole('main').count(),1);assert.equal(await page.getByRole('heading',{level:1}).count(),1);assert.equal(await main().getByRole('link').count(),5);assert.equal(await page.locator('.v160-plot').count(),2);
   const y=await page.locator('.v160-plot.caffeine').boundingBox();assert.ok(y.y+y.height<930,'Both concentration plots must be visible near the first desktop viewport.');await axe('overview-default-light');const route=page.url();await page.getByRole('link',{name:'Skip to workspace',exact:true}).focus();await page.keyboard.press('Enter');assert.equal(page.url(),route);assert.equal(await page.evaluate(()=>document.activeElement.id),'main-content');
  });
  await check('Input BAC ring and graph remain interactive at every depth and responsive layout',async()=>{
@@ -47,7 +47,7 @@ try{
    for(const width of [320,390,768,900,1024,1180,1280,1440]){
     await page.setViewportSize({width,height:1000});assert.ok(await ring.isVisible());assert.ok(await graph.isVisible());
     const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,areas:getComputedStyle(document.querySelector('.calculate-workbench')).gridTemplateAreas,boxes:[...document.querySelectorAll('.calculate-workbench>div')].map(e=>e.getBoundingClientRect().toJSON())}));
-    assert.ok(layout.scroll<=layout.width+1,JSON.stringify(layout));const [person,intake,estimate]=layout.boxes;assert.ok(person.right<=intake.left+1||person.bottom<=intake.top+1);assert.ok(intake.right<=estimate.left+1||Math.max(person.bottom,intake.bottom)<=estimate.top+1);assert.ok(estimate.width>0);
+    assert.ok(layout.scroll<=layout.width+1,JSON.stringify(layout));const [person,intake,estimate]=layout.boxes;assert.ok(width<=760?intake.bottom<=person.top+1:person.right<=intake.left+1||person.bottom<=intake.top+1);assert.ok(intake.right<=estimate.left+1||Math.max(person.bottom,intake.bottom)<=estimate.top+1);assert.ok(estimate.width>0);
     if(width===1440)assert.equal(layout.areas,'"person intake estimate"');if(width===1024)assert.equal(layout.areas,'"person intake" "estimate estimate"');if(width===320)assert.equal(layout.areas,'"person" "intake" "estimate"');
    }
    await page.setViewportSize({width:390,height:844});await preview.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(artifacts,engine+'-inputs-restored-mobile.png')});
@@ -93,7 +93,7 @@ try{
   for(const route of ['#calculate','#session/timeline','#session/explain','#session/parameters','#expert','#results/data','#export']){await page.goto(url+'/'+route);await current();assert.equal(await page.getByRole('main').count(),1);assert.equal(await page.getByRole('heading',{level:1}).count(),1);}
  });
  await check('Remembered optional panels survive navigation and preferences survive reload',async()=>{
-  await overview();await page.getByRole('combobox',{name:'Scientific depth',exact:true}).selectOption('default');const summary=page.locator('#overview-intervals > summary');await summary.click();assert.equal(await page.locator('#overview-intervals').getAttribute('open'),'');await main().getByRole('link',{name:'Saved sessions',exact:true}).click();await overview();assert.equal(await page.locator('#overview-intervals').getAttribute('open'),'');await page.reload({waitUntil:'networkidle'});await current();assert.equal(await page.locator('#overview-intervals').getAttribute('open'),'');
+  await overview();await page.getByRole('combobox',{name:'Scientific depth',exact:true}).selectOption('default');const summary=page.locator('#overview-intervals > summary');await summary.click();assert.equal(await page.locator('#overview-intervals').getAttribute('open'),'');await page.getByRole('link',{name:'Saved sessions',exact:true}).click();await overview();assert.equal(await page.locator('#overview-intervals').getAttribute('open'),'');await page.reload({waitUntil:'networkidle'});await current();assert.equal(await page.locator('#overview-intervals').getAttribute('open'),'');
  });
  await check('Keyboard search and Escape restore focus predictably',async()=>{
   await page.getByRole('button',{name:'Find a control or parameter'}).focus();await page.keyboard.press('Control+k');await page.getByRole('dialog',{name:'Find a control or parameter'}).waitFor();assert.equal(await page.evaluate(()=>document.activeElement.type),'search');await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Find a control or parameter');

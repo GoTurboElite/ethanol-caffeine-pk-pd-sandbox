@@ -37654,7 +37654,7 @@ function xN({
             children: "Psychodynamic state signature"
           })]
         }), r.jsxs("span", {
-          children: [t.psychodynamicGestalt.confidenceClass, " evidence"]
+          children: [t.psychodynamicGestalt.confidenceClass, " input coverage"]
         })]
       }), r.jsx("dl", {
         className: "coverage-summary",
@@ -37745,7 +37745,7 @@ function xN({
             className: "panel-kicker",
             children: "Input resolution"
           }), r.jsx("h2", {
-            children: "Profile evidence"
+            children: "Profile coverage"
           })]
         }), r.jsx("span", {
           children: t.profileResolution.evidenceStrength
@@ -41099,7 +41099,7 @@ function vte({
       type: "button",
       className: "primary-button open-results-button",
       onClick: l,
-      children: "Inspect in Analysis"
+      children: "Inspect in Exposure"
     })]
   });
 }

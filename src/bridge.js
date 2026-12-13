@@ -1,4 +1,4 @@
-const V2_VERSIONS=Object.freeze({...qt,analyticalWorkbenchVersion:'1.2.0',evaluationDatasetVersion:'2026-11-02.1',experimentSchemaVersion:'1.0.0',scientificWorkbenchVersion:'1.2.0',scientificDocumentSchemaVersion:'1.3.0',referenceModelProfile:'reference-1.60',evidenceVersion:'2026-10-28.1',sessionSchemaVersion:'1.2.0'});
+const V2_VERSIONS=Object.freeze({...qt,analyticalWorkbenchVersion:'1.2.0',evaluationDatasetVersion:'2026-11-02.1',experimentSchemaVersion:'1.0.0',scientificWorkbenchVersion:'1.2.0',scientificDocumentSchemaVersion:'1.3.0',referenceModelProfile:'reference-1.60',evidenceVersion:'2026-12-13.1',sessionSchemaVersion:'1.3.0',responseVersion:'experience-1.0'});
 const V15Integration=PKPDV15.createV15UI({
  React:M,store:canonicalStore,runtime:simulationRuntime,versions:V2_VERSIONS,scienceCore:PKCore,
  parameters:[...XJ,...QJ].filter(p=>/^(subject|constants)\./.test(p.id)),
@@ -6,6 +6,7 @@ const V15Integration=PKPDV15.createV15UI({
  openSurface:surface=>window.dispatchEvent(new CustomEvent('pkpd-ui-action',{detail:{surface}})),
  validate:input=>simulationRuntime.validateDraft(input),
  resolveProfile:profile=>Bm(profile),
+ referenceTime:(p,input)=>FB({mode:p.timeDisplayMode,elapsedHours:p.elapsedReferenceHours,elapsedMinutes:p.elapsedReferenceMinutes,scenarioAnchorInstant:p.scenarioAnchorInstant,firstActiveIntake:HB(input.doseEvents)})?.timeH,
  snapshot:()=>simulationRuntime.getSnapshot(canonicalStore.state.snapshots.currentSnapshotId),
  importLegacy(value){
   const checked=simulationRuntime.validateScenarioFile(value);
@@ -15,7 +16,7 @@ const V15Integration=PKPDV15.createV15UI({
    supersededPresetId:flat.supersededPresetId,comparisonTemplateId:flat.comparisonTemplateId,mainScenario:{subject:flat.subject,doseEvents:flat.doseEvents,constants:flat.constants},
    comparisonScenarios:flat.comparisonScenarios,comparisonEnabled:flat.comparisonEnabled,behaviourProfile:flat.behaviourProfile,useSeparateBehaviourProfiles:flat.useSeparateBehaviourProfiles,comparisonBehaviourProfiles:flat.comparisonBehaviourProfiles,sweepConfiguration:flat.sweepConfig,autosaveEnabled:frame.document.autosaveEnabled};
   for(const key of ['scenarioAnchorInstant','scenarioTimeZone','timeDisplayMode','selectedTimeH','selectedTimeProvenance','selectedLandmarkId','followNow'])frame.presentation[key]=flat.settings[key];
-  frame.markers=[];delete frame.science;return frame;
+  frame.markers=[];delete frame.experience;delete frame.science;return frame;
  },
  loadDemo(kind){
   const frame=V15Integration.controller.capture(),subject=It(St),constants=bt(St.bodyMassKg);
@@ -27,11 +28,11 @@ const V15Integration=PKPDV15.createV15UI({
   frame.document.title=title;frame.document.notes='Synthetic worked example using 90 kg reference physiology and the retained model defaults.';
   frame.document.mainScenario={subject,doseEvents:doses,constants};frame.document.activePresetMetadata=null;frame.document.comparisonEnabled=false;frame.document.behaviourProfile=hn();
   frame.presentation.scenarioAnchorInstant='2026-01-01T20:00:00.000Z';frame.presentation.scenarioTimeZone='UTC';frame.presentation.selectedTimeH=0;frame.presentation.selectedTimeProvenance='manual';frame.presentation.followNow=false;
-  frame.markers=kind==='overnight'?[{id:'demo-bedtime',label:'Planned bedtime',kind:'bedtime',timeH:5},{id:'demo-waking',label:'Waking inspection',kind:'waking',timeH:13}]:[];
+  delete frame.experience;frame.markers=kind==='overnight'?[{id:'demo-bedtime',label:'Planned bedtime',kind:'bedtime',timeH:5},{id:'demo-waking',label:'Waking inspection',kind:'waking',timeH:13}]:[];
   V15Integration.controller.restore(frame,'Loaded worked example');
  }
 });
-const V160_PUBLIC=Object.freeze({version:'2.5.0',releaseLabel:'2.5.0',controller:V15Integration.controller,pwa:V15Integration.pwa,preferences:V15Integration.preferences,science:V15Integration.science,experiments:V15Integration.experiments,store:canonicalStore,runtime:simulationRuntime,versions:V2_VERSIONS});
+const V160_PUBLIC=Object.freeze({version:'2.6.0',releaseLabel:'2.6.0',controller:V15Integration.controller,pwa:V15Integration.pwa,preferences:V15Integration.preferences,science:V15Integration.science,experiments:V15Integration.experiments,store:canonicalStore,runtime:simulationRuntime,versions:V2_VERSIONS});
 Object.defineProperty(window,'__PK_SANDBOX_V15__',{value:V160_PUBLIC,enumerable:false});
 Object.defineProperty(window,'__PK_SANDBOX_V160__',{value:V160_PUBLIC,enumerable:false});
 Object.defineProperty(window,'__PK_SANDBOX_V2__',{value:V160_PUBLIC,enumerable:false});

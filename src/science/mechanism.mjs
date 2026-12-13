@@ -13,7 +13,7 @@ export function mechanismContext(core,input,result){
  const doses=core.OJ(doseEvents,constants),boluses=doses.filter(d=>d.bolus);
  return {core,subject,constants,distribution,doses,boluses,meals:core.DJ(subject,doseEvents),vmaxGPerH:core.Xv(subject,constants,distribution).valueGPerH,points:seriesOf(result)};
 }
-export function mechanismAt(ctx,tH){
+export function selectedState(ctx,tH){
  const {core,subject,constants,points}=ctx,state=v15Interpolate(points,tH);
  if(!state||!Number.isFinite(state.centralEthanolG))return null;
  const expected=core.$J(ctx.doses,tH);
@@ -22,7 +22,20 @@ export function mechanismAt(ctx,tH){
  const oralC=state.expectedCumulativeCaffeineAdministeredMg-expected.caffeineMg;
  state.gastricEthanolG=Math.max(0,state.gastricEthanolG-oralE);
  state.caffeineGutMg=Math.max(0,state.caffeineGutMg-oralC);
- const rates=core.Pf({...ctx,state,tH},true),initial=subject.initialConditions;
+ const rates=core.Pf({...ctx,state,tH},true);
+ // Both mass and instantaneous slope use the right-hand state of a discontinuity.
+ state.expectedCumulativeEthanolAdministeredG=expected.ethanolG;
+ state.expectedCumulativeCaffeineAdministeredMg=expected.caffeineMg;
+ state.numericallyIntegratedCumulativeEthanolG-=oralE;
+ state.numericallyIntegratedCumulativeCaffeineMg-=oralC;
+ state.bacRateGdLPerH=(rates.ethanolAppearance-rates.ethanolElimination)*core.RJ(ctx.distribution);
+ Object.assign(state,core.EJ({...state,subject,constants,paraxanthineRelativeConc:state.paraxanthineRelativeConc??0}));
+ return {state,expected,rates};
+}
+export function mechanismAt(ctx,tH){
+ const selected=selectedState(ctx,tH);
+ if(!selected)return null;
+ const {state,expected,rates}=selected,{subject,constants}=ctx,initial=subject.initialConditions;
  const initialE=initial.gastricEthanolG+initial.intestinalEthanolG+initial.centralEthanolG;
  const ratio=constants.caffeineMolecularMassMgPerMmol/constants.paraxanthineMolecularMassMgPerMmol;
  const initialC=initial.caffeineGutMg+initial.caffeineCentralMg+initial.paraxanthineCentralMg*ratio;
