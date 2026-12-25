@@ -5,7 +5,13 @@ import {SCIENCE_GUIDES} from '../content/science-guide.mjs';
 export function V15Help(){
  const state=useSession(),route=window.location.hash.split('/')[1],level=['default','detailed','expert'].includes(route)?route:state.presentation.detailMode;
  const [query,setQuery]=React.useState(''),[demo,setDemo]=React.useState('coffee'),guide=V15_GUIDES[level],q=query.trim().toLowerCase();
- const sections=guide.sections.map(section=>({...section,steps:section.steps.map((step,index)=>({step,index})).filter(x=>!q||x.step.join(' ').toLowerCase().includes(q)||section.title.toLowerCase().includes(q))})).filter(s=>s.steps.length);
+ const latest={id:'models',title:'Response history and experimental models',steps:[
+ ['Watch a change','In Detailed or Expert, select Watch to choose variables. Pin current state, edit one assumption, then use Align time.','Check the signed difference and review changed inputs.'],
+ ['Inspect paired responses','Experience → Dynamics plots one response against another. Drag a trace to move the shared cursor.','The solid experimental path and the dashed reference share axes.'],
+ ['Separate assumptions','Enable a Profile and enter a quick trait. Factors compares four combinations, separates scale limits and tests ranges.','A calculated experiment adds paired response differences.'],
+ ['Check absorption','Research → Model lab runs two gastric pools beside the reference. Review the external peak and timing errors.','The accepted Exposure calculation remains unchanged.']
+ ]};
+ const sections=[...guide.sections,latest].map(section=>({...section,steps:section.steps.map((step,index)=>({step,index})).filter(x=>!q||x.step.join(' ').toLowerCase().includes(q)||section.title.toLowerCase().includes(q))})).filter(s=>s.steps.length);
  const load=()=>{if(window.confirm('Load the worked example into the main scenario? The current committed state remains available through Undo.'))action(()=>bridge.loadDemo(demo),'Worked example loaded. Open inputs or Session to inspect it.');};
  return <div className="v15-stack">
   <Panel title="How to use this application" kicker="Explicit instructions by expertise and analytical scope">

@@ -6,12 +6,13 @@ export const SCIENTIFIC_TASKS=[
  ['Evidence','evidence','Inspect sources, assumptions and model limitations.']
 ];
 export const ANALYSIS_ROUTES=[['Overview','session','overview'],['Explain','session','explain'],['Behaviour','behaviour',''],['Scientific workbench','session','validation'],['Parameters','session','parameters'],['Diagnostics','expert',''],['Numerical data','results','data']];
-export const EXPERIENCE_ROUTES={experience:'State',trajectory:'Trajectory',profile:'Profile',contrast:'Counterfactuals',mechanisms:'Mechanisms'};
+export const EXPERIENCE_ROUTES={experience:'State',trajectory:'Trajectory',dynamics:'Dynamics',profile:'Profile',factors:'Factors',contrast:'Counterfactuals',mechanisms:'Mechanisms'};
 export function locationFor(state){
  const r=state.presentation.selectedWorkspace,v=state.presentation.selectedSubview||'timeline';
  if(r==='help')return {group:'help',title:'How to use',view:'help',native:true};
  if(r==='session'){
   if(Object.hasOwn(EXPERIENCE_ROUTES,v))return {group:'experience',title:'Experience',view:v,native:true};
+  if(v==='models')return {group:'research',title:'Model comparison',view:v,native:true};
   if(v==='timeline')return {group:'session',title:'Session',view:v,native:true};
   if(v==='observations')return {group:'session',title:'Concentration observations',view:v,native:true};
   if(SCIENTIFIC_VIEWS.includes(v))return {group:'analysis',title:'Scientific workbench',view:v,native:true};

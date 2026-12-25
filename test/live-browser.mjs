@@ -83,7 +83,7 @@ try{
  await page.getByRole('table',{name:'Chronology on a common elapsed-time axis'}).waitFor();
  await page.evaluate(()=>{location.hash='#calculate';});
  await page.goto(new URL('index.html',base).href,{waitUntil:'networkidle'});await current();
- await page.goto(new URL('standalone-v2.6.0.html',base).href,{waitUntil:'networkidle'});await current();
+ await page.goto(new URL('standalone-v3.0.0.html',base).href,{waitUntil:'networkidle'});await current();
  await inputs();
  assert.equal(await page.evaluate(()=>window.__PK_SANDBOX_V15__.pwa.state.status),'standalone');
  assert.deepEqual(errors,[]);assert.deepEqual(failedRequests,[]);

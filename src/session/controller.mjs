@@ -140,7 +140,7 @@ export class V15Controller {
  importObject(value,label='Imported session'){
   let frame,archive=[];
   if(value?.schema===V15_PROJECT_SCHEMA){
-   if(!['1.0.0','1.1.0','1.2.0',V15_PROJECT_SCHEMA_VERSION].includes(value.schemaVersion))throw Error('This session uses an unsupported document version.');
+   if(!['1.0.0','1.1.0','1.2.0','1.3.0',V15_PROJECT_SCHEMA_VERSION].includes(value.schemaVersion))throw Error('This session uses an unsupported document version.');
    if(value.versions?.modelEngineVersion&&value.versions.modelEngineVersion!==this.bridge.versions.modelEngineVersion)throw Error('This session requires engine '+value.versions.modelEngineVersion+'. Use the matching archived release to reproduce it.');
    frame=this.validateFrame(v15Clone(value.frame));
    if(value.history){
@@ -156,7 +156,7 @@ export class V15Controller {
    if(archive.length>120)throw Error('Combined imported editing history exceeds 120 entries. Export without history to import only the working state.');
   }else frame=this.validateFrame(this.bridge.importLegacy(value));
   const records=value?.schema===V15_PROJECT_SCHEMA?(value.scienceResults??[]):[];
-  if(!Array.isArray(records)||records.length>3||records.some(r=>!r||!['fit','evaluate','uncertainty','benchmarks','convergence'].includes(r.kind)||typeof r.sourceKey!=='string'||r.sourceKey.length>300000||JSON.stringify(r).length>600000))throw Error('Scientific result archive is invalid or exceeds its size limit.');
+  if(!Array.isArray(records)||records.length>5||records.some(r=>!r||!['fit','evaluate','uncertainty','benchmarks','convergence'].includes(r.kind)||typeof r.sourceKey!=='string'||r.sourceKey.length>300000||JSON.stringify(r).length>600000))throw Error('Scientific result archive is invalid or exceeds its size limit.');
   this.restore(frame,label);
   this.scienceRuntime?.importRecords(records);
   this.experimentRuntime?.invalidateRestoration();

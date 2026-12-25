@@ -1,5 +1,6 @@
 import {mechanismContext,selectedState} from './mechanism.mjs';
 
+export const origins=['self-report','observer','instrument','hypothetical','inferred','unknown'];
 export const responseVersion='experience-1.0';
 export const axes={
  inhibitoryControlLoss:'Inhibitory control loss',judgmentRiskDrift:'Judgement drift',
@@ -25,19 +26,27 @@ export function validateExperience(value={events:[],ratings:[]}){
  const check=(items,type)=>{
   if(!Array.isArray(items)||items.length>100)throw Error('Use up to 100 '+type+' records.');
   const used=new Set();
-  return items.map(({timeH,key,value,source})=>{
+  return items.map(({timeH,key,value,source,durationH})=>{
    if(!Number.isFinite(timeH)||timeH<0||timeH>8760||typeof key!=='string')throw Error('Enter a valid elapsed time.');
    if(type==='context'){
     if(!Object.hasOwn(situations,key)||!situations[key].includes(value))throw Error('Invalid context change.');
     if(used.has(key+'@'+timeH))throw Error('Remove the existing change at this time first.');
     used.add(key+'@'+timeH);
-    return {timeH,key,value};
+    if(durationH!=null&&(!Number.isFinite(durationH)||durationH<=0||durationH>8760))throw Error('Use a positive context duration in hours.');
+    if(source!=null&&!origins.includes(source))throw Error('Invalid setting source.');
+    return {timeH,key,value,...(durationH!=null?{durationH}:{}),...(source?{source}:{})};
    }
    if(!Object.hasOwn(ratings,key)||!Number.isFinite(value)||value<0||value>10||!['self-report','observer','synthetic','published'].includes(source))throw Error('Enter a rating from 0 to 10 and a valid source.');
    return {timeH,key,value,source};
   }).sort((a,b)=>a.timeH-b.timeH);
  };
- return {events:check(value.events,'context'),ratings:check(value.ratings,'rating')};
+ const data={events:check(value.events,'context'),ratings:check(value.ratings,'rating')};
+ if(value.sources!=null){
+  const entries=Object.entries(value.sources);
+  if(entries.length>60||entries.some(([key,x])=>!/^([a-zA-Z]+)\.([a-zA-Z]+)$/.test(key)||key.length>100||!origins.includes(x?.source)||!Number.isFinite(x.score)||x.score<0||x.score>100))throw Error('Invalid facet provenance.');
+  data.sources=Object.fromEntries(entries.map(([key,{source,score}])=>[key,{source,score}]));
+ }
+ return data;
 }
 
 // Find independent passages at the same concentration. Exact knots count once.
@@ -66,7 +75,7 @@ export function oppositePassages(points,time,level){
 export function profileAt(profile,events,time){
  if(!profile.applied||!events.length)return profile;
  const context={...profile.context};
- for(const item of events){if(item.timeH>time)break;context[item.key]=item.value;}
+ for(const item of events){if(item.timeH>time)break;context[item.key]=item.durationH!=null&&time>=item.timeH+item.durationH?profile.context[item.key]:item.value;}
  return {...profile,context};
 }
 export function alternative(core,p,mode){
@@ -86,14 +95,14 @@ export function alternative(core,p,mode){
 
 // Preserve the historical kernel for portable comparisons. The interpretation
 // projects baseline-relative responses with continuous onset near zero exposure.
-export function responseContext(core,input,result,profile,events=[]){
+export function responseContext(core,input,result,profile,events=[],transform=null){
  const ctx=mechanismContext(core,input,result),subject=input.subject;
  const baseAlertness=100*subject.baselineAlertnessIndex;
  const baseControl=core.So((75+.25*(baseAlertness-50))*subject.perceivedControlCalibration);
  const cache=new Map();
  function at(t,mode='profile',compact=false){
   const selection=selectedState(ctx,t);if(!selection)return null;
-  const p=selection.state;
+  const p=transform?transform(selection.state,t):selection.state;
   const active=profileAt(profile,events,t);
   const key=mode+'|'+JSON.stringify(active.context);
   if(!cache.has(key)){
@@ -131,15 +140,36 @@ export function responseContext(core,input,result,profile,events=[]){
    decomposition:raw.axisDecomposition,phase:raw.phaseId,alertness,baseAlertness,baseControl,
    ethanolPresent:ethanol>0,exposed:exposure>0};
  }
- return {at,ctx};
+ return {at,ctx,profile,events,input,result};
 }
 
-export function responseSeries(context,end,events,mode='profile'){
- const times=new Set(Array.from({length:145},(_,i)=>end*i/144));
+// Anchor samples to the session clock. Search local extrema before reducing the plot.
+export function responseSeries(context,end,events,mode='profile',fields=Object.keys(axes)){
+ const times=new Set([0,end]);
+ for(let m=1;m<end*60;m++)times.add(m/60);
  for(const event of [...context.ctx.doses,...context.ctx.meals]){
   const start=event.startH??event.startTimeH,stop=event.endH??(start+event.durationH);
   for(const t of [start,stop])if(t>=0&&t<=end)times.add(t);
  }
- for(const e of events)if(e.timeH<=end){times.add(e.timeH);if(e.timeH>0)times.add(Math.max(0,e.timeH-1e-7));}
- return [...times].sort((a,b)=>a-b).map(t=>context.at(t,mode,true)).filter(Boolean);
+ for(const e of events)for(const t of [e.timeH,e.timeH+e.durationH])if(t>=0&&t<=end){
+  times.add(t);if(t>0)times.add(Math.max(0,t-1e-7));
+ }
+ const read=t=>context.at(t,mode,true);
+ const grid=[...times].sort((a,b)=>a-b).map(read).filter(Boolean);
+ const extra=new Map();
+ for(const key of fields){
+  let best=grid.reduce((a,b)=>a.values[key]>=b.values[key]?a:b);
+  for(let i=1;i<grid.length-1;i++){
+   const a=grid[i-1],b=grid[i],c=grid[i+1];
+   if(b.values[key]<best.values[key]-0.05||b.values[key]<=a.values[key]||b.values[key]<c.values[key])continue;
+   let lo=a.time,hi=c.time;
+   for(let j=0;j<14;j++){
+    const dx=(hi-lo)/3,x=read(lo+dx),y=read(hi-dx);
+    for(const z of [x,y])if(z.values[key]>best.values[key])best=z;
+    if(x.values[key]<y.values[key])lo+=dx;else hi-=dx;
+   }
+  }
+  if(!times.has(best.time))extra.set(best.time,best);
+ }
+ return [...grid,...extra.values()].sort((a,b)=>a.time-b.time);
 }
