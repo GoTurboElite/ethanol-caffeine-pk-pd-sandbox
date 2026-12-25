@@ -4,7 +4,8 @@ import {fileURLToPath} from 'node:url';
 import {V15_GUIDES,V15_GUIDE_COMMON} from '../src/content/guide.mjs';
 import {SCIENCE_GUIDES} from '../src/content/science-guide.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-let text='# How to use v2.6.0\n\nThis is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.\n\n';
+let text='# How to use v3.0.0\n\nThis is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.\n\n';
+text+='## New in 3.0\n\nSelect up to six Watch variables in Detailed or Expert. Pin a state and use Align time after an edit. Open Exposure to frame the active BAC or caffeine interval. Experience → Factors separates profile contributions from bounds and tests trait ranges. Dynamics compares the reference with an optional lagged response. Research → Model lab checks a parallel gastric model against the reference and two studies. These comparisons remain exploratory.\n\n';
 for(const [key,guide]of Object.entries(V15_GUIDES)){
  text+='## '+key[0].toUpperCase()+key.slice(1)+'\n\n'+guide.scope+'\n\n';
  text+='### Scientific workbench\n\n';for(const step of SCIENCE_GUIDES[key])text+='#### '+step[0]+'\n\nAction. '+step[1]+'\n\nExpected result. '+step[2]+'\n\nCheck. '+step[3]+'\n\n';

@@ -2,6 +2,7 @@ import {h,React,Fragment,bridge,controller,accepted,action} from './runtime.mjs'
 import {v15TimeLabel,v15Interpolate,v15Number,v15ChartSamples} from '../session/core.mjs';
 import {bacText,bacUnit,caffeineText} from './units.mjs';
 import {EXPERIENCE_ROUTES,SCIENTIFIC_VIEWS} from './routes.mjs';
+import {Watch} from './watch.jsx';
 import {mechanismContext,selectedState} from '../science/mechanism.mjs';
 
 export const destinations=[
@@ -23,7 +24,7 @@ export function subRoutes(group){
  if(group==='session')return [['Inputs','calculate',''],['Schedule','session','timeline'],['Observations','session','observations']];
  if(group==='analysis')return [['Overview','session','overview'],['Explain','session','explain'],['Parameters','session','parameters'],['Diagnostics','expert',''],['Numerical data','results','data']];
  if(group==='experience')return [...Object.entries(EXPERIENCE_ROUTES).map(([v,n])=>[n,'session',v])];
- if(group==='research')return [['Observations','session','observations'],['Evaluation','session','validation'],['Calibration','session','calibration'],['Uncertainty','session','uncertainty'],['Evidence','session','evidence']];
+ if(group==='research')return [['Observations','session','observations'],['Evaluation','session','validation'],['Calibration','session','calibration'],['Uncertainty','session','uncertainty'],['Evidence','session','evidence'],['Model lab','session','models']];
  if(group==='compare')return [['Experiments','session','experiment'],['Comparison','session','compare'],['Full editor','explore','compare'],['Legacy sensitivity','explore','sweep']];
  return [];
 }
@@ -37,7 +38,14 @@ export function Orientation({state,place,children}){
  const point=ctx&&selectedState(ctx,time)?.state;
  const totals=input&&ribbonData(input);
  const present=point&&(input.doseEvents.length||result.summary.peakBACGdL||result.summary.peakCaffeineMgL);
- const show=['experience','analysis','session'].includes(navGroup(place))&&!!present;
+ const show=(['experience','analysis','session'].includes(navGroup(place))||p.detailMode==='expert')&&!!present;
+ const ribbon=React.useRef(null);
+ React.useLayoutEffect(()=>{
+  const el=ribbon.current,root=el.closest('main');
+  if(!root)return;
+  const sync=()=>root.style.setProperty('--v3-header-h',Math.ceil(el.getBoundingClientRect().height+12)+'px');
+  const observer=new ResizeObserver(sync);observer.observe(el);sync();return ()=>{observer.disconnect();root.style.removeProperty('--v3-header-h');};
+ },[]);
  const stamp=()=>input&&bridge.referenceTime(p,input);
  const now=stamp(),jump=t=>action(()=>controller.inspect(t));
  const items=result&&[
@@ -45,14 +53,15 @@ export function Orientation({state,place,children}){
   ['Caffeine peak',result.summary.peakCaffeineMgL>0?result.summary.timeOfPeakCaffeineH:null],
   ...input.doseEvents.map(e=>[e.label||'Intake',e.startTimeH]),...controller.markers.map(m=>[m.label,m.timeH]),['Horizon',horizon]
  ].filter(([,t])=>Number.isFinite(t)&&t>=0&&t<=horizon);
- return <div className={'v26-ribbon'+(current?'':' flagged')} aria-label="Calculation and selected time">
+ return <div ref={ribbon} className={'v26-ribbon'+(current?'':' flagged')} aria-label="Calculation and selected time">
   {children}
   {input&&<span className="v26-dose">{!current?'Previous · ':''}{input.subject.bodyMassKg} kg · {totals.join(' · ')} · {horizon} h</span>}
   {show&&<div className="v26-instant">
-   <label>Inspect <select aria-label="Jump to time" value="" onChange={e=>jump(Number(e.target.value))}><option value="" disabled>{v15TimeLabel(time)}</option>{items.map(([name,t],i)=><option key={i} value={t}>{name} · {v15TimeLabel(t)}</option>)}</select></label>
+   <label>{['compare','research'].includes(navGroup(place))?'Inspect main':'Inspect'} <select aria-label="Jump to time" value="" onChange={e=>jump(Number(e.target.value))}><option value="" disabled>{v15TimeLabel(time)}</option>{items.map(([name,t],i)=><option key={i} value={t}>{name} · {v15TimeLabel(t)}</option>)}</select></label>
    <span className="et">BAC {bacText(point.bacGdL,p)} {bacUnit(p)} {point.bacRateGdLPerH>.00001?'↑':point.bacRateGdLPerH<-.00001?'↓':'→'}</span>
    <span className="cf">Caffeine {caffeineText(point.caffeineMgL)} mg/L</span>
   </div>}
+  <Watch state={state}/>
  </div>;
 }
 export function Trace({samples,field,end,time,colour,ceiling,onTime,label,markers=[]}){

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0 - 2026-12-25
+
+Select up to six Watch variables in Detailed or Expert. Pin a state and use Align time after an edit. Open Exposure to frame the active BAC or caffeine interval. Experience → Factors separates profile contributions from bounds and tests trait ranges. Dynamics compares the reference with an optional lagged response. Research → Model lab checks a parallel gastric model against the reference and two studies. These comparisons remain exploratory.
+
+Session schema 1.4.0 retains timed setting sources and durations, individual quick-trait annotations, and the latest record of each scientific job type. Previous sessions remain readable. The default kinetics remain at 0.4.4.
+
 ## 2.6.0 - 2026-12-13
 
 The five workspaces share a selected time and calculation status. Session provides direct peak inspection. Expert Exposure includes live mass balances. Experience adds an opt-in profile, timed situation changes, independent ratings, decomposition and matched-BAC comparisons.

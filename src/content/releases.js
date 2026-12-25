@@ -16,3 +16,5 @@ Dee.unshift({version:'2.4.0',summary:'Analytical coherence and scientific interp
 
 Dee.unshift({version:'2.5.0',summary:'Mechanistic inspection and scientific diagnostics.',bullets:['Inspect compartment transfers, mass balance and solver resolution.','Review repeated events and compare paired parameter grids.','Inspect fitted objective profiles and opt-in prospective observation uncertainty.']});
 Dee.unshift({version:'2.6.0',summary:'Experience, exposure and scientific interpretation.',bullets:['Inspect response hypotheses at a shared time or matched BAC.','Review changes to the situation separately from the intake schedule.','Inspect event-aware compartment states, empirical exposure and fit support.']});
+
+Dee.unshift({version:'3.0.0',summary:'Response history, factorial interpretation and model comparison.',bullets:['Pin selected model outputs and track changes across workspaces.','Inspect paired trajectories, lagged effects, scale limits and trait sensitivity in Experience.','Compare two gastric pools with the unchanged reference in Research.']});
