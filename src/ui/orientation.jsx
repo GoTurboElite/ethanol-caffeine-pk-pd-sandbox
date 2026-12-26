@@ -1,5 +1,5 @@
 import {h,React,Fragment,bridge,controller,accepted,action} from './runtime.mjs';
-import {v15TimeLabel,v15Interpolate,v15Number,v15ChartSamples} from '../session/core.mjs';
+import {v15TimeLabel,v15Interpolate,v15Number} from '../session/core.mjs';
 import {bacText,bacUnit,caffeineText} from './units.mjs';
 import {EXPERIENCE_ROUTES,SCIENTIFIC_VIEWS} from './routes.mjs';
 import {Watch} from './watch.jsx';
@@ -55,10 +55,10 @@ export function Orientation({state,place,children}){
  ].filter(([,t])=>Number.isFinite(t)&&t>=0&&t<=horizon);
  return <div ref={ribbon} className={'v26-ribbon'+(current?'':' flagged')} aria-label="Calculation and selected time">
   {children}
-  {input&&<span className="v26-dose">{!current?'Previous · ':''}{input.subject.bodyMassKg} kg · {totals.join(' · ')} · {horizon} h</span>}
-  {show&&<div className="v26-instant">
-   <label>{['compare','research'].includes(navGroup(place))?'Inspect main':'Inspect'} <select aria-label="Jump to time" value="" onChange={e=>jump(Number(e.target.value))}><option value="" disabled>{v15TimeLabel(time)}</option>{items.map(([name,t],i)=><option key={i} value={t}>{name} · {v15TimeLabel(t)}</option>)}</select></label>
-   <span className="et">BAC {bacText(point.bacGdL,p)} {bacUnit(p)} {point.bacRateGdLPerH>.00001?'↑':point.bacRateGdLPerH<-.00001?'↓':'→'}</span>
+  {current&&place.view==='inputs'&&p.detailMode==='default'?<span className="v26-dose">Model only</span>:input&&<span className="v26-dose">{!current?'Previous · ':''}{input.subject.bodyMassKg} kg · {totals.join(' · ')} · {horizon} h</span>}
+  {show&&(place.view!=='inputs'||p.detailMode==='expert')&&<div className="v26-instant">
+   <label>{['compare','research'].includes(navGroup(place))?'Inspect main':'Selected time'} <select aria-label="Jump to time" value="" onChange={e=>jump(Number(e.target.value))}><option value="" disabled>{v15TimeLabel(time)}</option>{items.map(([name,t],i)=><option key={i} value={t}>{name} · {v15TimeLabel(t)}</option>)}</select></label>
+   <span className="et">BAC {bacText(point.bacGdL,p,p.detailMode==='expert'?5:4)} {bacUnit(p)} {point.bacRateGdLPerH>.00001?'↑':point.bacRateGdLPerH<-.00001?'↓':'→'}</span>
    <span className="cf">Caffeine {caffeineText(point.caffeineMgL)} mg/L</span>
   </div>}
   <Watch state={state}/>
@@ -80,35 +80,4 @@ export function Trace({samples,field,end,time,colour,ceiling,onTime,label,marker
  </svg>
  <input aria-label={label+' inspection time'} type="range" min="0" max={end} step={Math.min(.01,end/200)} value={time} aria-valuetext={v15TimeLabel(time)} onChange={e=>onTime(+e.target.value)}/>
  </div>;
-}
-export function QuickExposure({state}){
- const {input,time,result,horizon,current}=accepted(),p=state.presentation;
- const samples=React.useMemo(()=>result?v15ChartSamples(result.analysisPoints??result.points,240):[],[result,horizon]);
- const visible=!!(result&&input&&(result.summary.peakBACGdL||result.summary.peakCaffeineMgL));
- const section=React.useRef(null),previous=React.useRef(null);
- React.useLayoutEffect(()=>{
-  if(!current)return;
-  const first=previous.current===false&&visible;
-  previous.current=visible;
-  if(!first||!matchMedia('(max-width:760px)').matches)return;
-  const id=requestAnimationFrame(()=>{
-   const el=section.current;
-   if(el&&el.getBoundingClientRect().top<0&&!document.querySelector('[aria-modal=true]')&&!document.activeElement?.matches('input,textarea,select'))el.scrollIntoView({block:'start',behavior:'instant'});
-  });
-  return ()=>cancelAnimationFrame(id);
- },[current,visible]);
- if(!visible)return null;
- const t=bridge.referenceTime(p,input),jump=h=>action(()=>controller.inspect(h)),s=result.summary;
- return <section ref={section} className="v26-quick" aria-label="Session time course">
-  <div className="v26-between"><strong>{current?'Selected time':'Previous result'} · {v15TimeLabel(time)}</strong>
-   <button className="v160-link" disabled={!Number.isFinite(t)||t<0||t>horizon} onClick={()=>jump(t)}>Inspect reference {t>=0&&t<=horizon?v15TimeLabel(t):'outside window'}</button>
-  </div>
-  <div className="v26-twins">
-  {[[s.peakBACGdL,s.timeOfPeakBACH,'bacGdL','BAC',bacText(s.peakBACGdL,p)+' '+bacUnit(p),'bac'],[s.peakCaffeineMgL,s.timeOfPeakCaffeineH,'caffeineMgL','Caffeine',caffeineText(s.peakCaffeineMgL)+' mg/L','caf']].map(([peak,peakTime,field,label,value,tone])=>peak>0?<div key={field}>
-   <button className="v26-peak" style={{color:'var(--v160-'+tone+')'}} onClick={()=>jump(peakTime)}>{label} peak · {value} at {v15TimeLabel(peakTime)}</button>
-   <Trace {...{samples,field,time,label}} end={horizon} ceiling={peak} colour={'var(--v160-'+tone+')'} onTime={jump}/>
-   <div className="v26-between"><small>0 h</small><small>{horizon} h</small></div>
-  </div>:null)}
-  </div><div className="v26-between"><a href="#session/overview">Explore exposure →</a><a href="#session/experience">Explore experience →</a></div>
- </section>;
 }

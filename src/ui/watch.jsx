@@ -32,12 +32,12 @@ export function Watch({state}){
  return <section className="v3-watch" aria-label="Main scenario watch">
  <div className="v3-pins"><div className="v3-tools"><button type="button" aria-expanded={config} onClick={()=>configure(!config)}>Watch · {keys.length} {config?'−':'+'}</button>
  <button type="button" onClick={lock}>{pin?'Replace pin':'Pin current state'}</button></div>
- {keys.map(k=><div key={k} className={'v3-read '+(k==='bac'||k==='net'?'et':k==='caffeine'?'cf':'')}>
+ {(p.detailMode==='expert'||config||pin)&&keys.map(k=><div key={k} className={'v3-read '+(k==='bac'||k==='net'?'et':k==='caffeine'?'cf':'')}>
  <span>{names[k]}{Object.hasOwn(axes,k)?' · model':''}</span>
  <b>{fmt(values[k],k)} {k==='bac'?bacUnit(p):k==='net'?'g/h':k==='caffeine'?'mg/L':''}</b>
- {pin&&<small>Δ {fmt(values[k]-pin.values[k],k,true)}</small>}</div>)}</div>
+ {pin&&<small className={fmt(values[k]-pin.values[k],k,true)==='0'?'':'q31-change'}>Δ {fmt(values[k]-pin.values[k],k,true)}</small>}</div>)}</div>
  {pin&&<div className="v3-pinned"><b>Δ from pinned main state · {v15TimeLabel(pin.time)}</b>
- <span>{pin.snapshot} · {differences.length} input changes{altered?' · profile or context changed':''}{pin.time!==time?' · time changed':''}</span>
+ <span>{pin.snapshot} · {differences.filter(r=>!r.summary).length} input changes{altered?' · profile or context changed':''}{pin.time!==time?' · time changed':''}</span>
  <button type="button" disabled={pin.time>input.subject.simulationDurationH} onClick={()=>action(()=>controller.inspect(pin.time))}>Align time</button>
  <button type="button" onClick={()=>setPin(null)}>Clear pin</button>
  {differences.length>0&&<details><summary>Review changes</summary>{differences.map((r,i)=><div key={i}>{r.label} · {r.accepted} → {r.draft} {r.unit}</div>)}</details>}</div>}

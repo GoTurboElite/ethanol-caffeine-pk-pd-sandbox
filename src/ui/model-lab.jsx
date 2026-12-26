@@ -36,7 +36,7 @@ function ModelResult({data:d,input}){
  <Disclosure id="low-dose-detail" title="Participant comparisons and sampling"><p>Venous whole blood · sampled at {d.lowDose.times.join(', ')} minutes. Simulated areas use trapezoids through 135 minutes. The publication gives summary areas without a complete integration specification. Age, measured body water and beverage-specific absorption remain unresolved. These rows are excluded from fitting.</p>
  <Table caption="Peak concentrations (mg/dL) and peak timing (min)" headers={['ID','Mass · kg','Reported sex','Observed peak','Reference','Candidate','Observed time','Ref. time','Cand. time']} rows={d.lowDose.rows.map(r=>[r.id,r.massKg,r.sex,fmt(r.observed.peak),fmt(r.reference.peak),fmt(r.candidate.peak),r.observed.minutes,r.reference.minutes,r.candidate.minutes])}/>
  <a href={d.lowDose.source} target="_blank" rel="noreferrer">Study methods and participant summaries ↗</a></Disclosure>
- <Button onClick={()=>download('pkpd-model-comparison-v3.0.0.json',JSON.stringify({input,build:bridge.versions.buildFingerprint,referenceVersion:bridge.versions.modelEngineVersion,scope:'Exploratory comparison. Plot samples are decimated.',...d},null,2))}>Export model comparison</Button>
+ <Button onClick={()=>download('pkpd-model-comparison-v3.1.0.json',JSON.stringify({input,build:bridge.versions.buildFingerprint,referenceVersion:bridge.versions.modelEngineVersion,scope:'Exploratory comparison. Plot samples are decimated.',...d},null,2))}>Export model comparison</Button>
  </Panel>;
 }
 export function ModelLab(){

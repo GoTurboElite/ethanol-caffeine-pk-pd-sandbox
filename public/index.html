@@ -3,7 +3,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111527'/%3E%3Cpath d='M13 43 26 17h8L21 43z' fill='%23ff5f72'/%3E%3Cpath d='M31 43 44 17h8L39 43z' fill='%238b5cf6'/%3E%3C/svg%3E">
-    <title>Ethanol + Caffeine PK/PD Sandbox v3.0.0</title>
+    <title>Ethanol + Caffeine PK/PD Sandbox v3.1.0</title>
 
 
 
@@ -471,6 +471,143 @@ html[data-v160-theme=dark] .v160-app{--v3-violet:#c9b0ff}
  .v160-app main :is(button,input,select,summary,a){scroll-margin-top:var(--v3-header-h,110px)}
 }
 @media(max-height:600px){.v26-ribbon:has(.v3-watch){position:static}}
+
+/* Time and validity are independent of concentration, direction and depth. */
+.v160-app .q31-depth{display:inline-flex;gap:7px;align-items:center;font-weight:650}
+.v160-app .q31-depth select{min-width:132px;font-weight:650;color:var(--v160-text)}
+.q31-card,.q31-empty,.q31-wait,.q31-form{line-height:1.42;overflow-wrap:anywhere;--q31-warning:#973524;--q31-ink:#3b4e72;--q31-clock:#195197}
+html[data-v160-theme=dark] :is(.q31-card,.q31-empty,.q31-wait,.q31-form){--q31-warning:#ffb7a4;--q31-ink:#c2d6fa;--q31-clock:#94c8ff}
+.q31-empty,.q31-wait{border:1px solid var(--v160-line);background:var(--v160-surface);border-radius:12px;margin:0 0 14px;padding:12px 16px}
+.q31-empty{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.q31-empty b{display:block;font-size:1.05em}
+.q31-empty span{color:var(--v160-muted);font-size:var(--v26-small)}
+.q31-empty .q31-safety{margin-left:auto;border:0;padding:0}
+.q31-wait{border-left:4px solid var(--q31-warning)}
+.q31-card .q31-top,.q31-steps{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.q31-label,.q31-actions,.q31-steps>div,.q31-options,.q31-submit{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.q31-label>strong{color:var(--q31-ink);padding:4px 9px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;background:var(--v160-soft);border:1px solid var(--v160-line);font-size:var(--v26-small)}
+.live .q31-label>strong{background:var(--q31-clock);color:var(--v160-surface);border-color:transparent}
+.q31-label>b{font-size:1.12em}
+.q31-hint{margin:5px 0;color:var(--v160-muted)}
+.v160-app :is(.q31-actions,.q31-options,.q31-steps) button,.v160-app button.q31-log-button,.q31-form :is(button,input,select){min-height:44px;background:var(--v160-surface);color:var(--v160-accent);border:1px solid var(--v160-line);padding:8px 14px;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}
+.v160-app :is(.q31-actions,.q31-options,.q31-steps) button:hover,.v160-app button.q31-log-button:hover{border-color:currentColor}
+.v160-app button.q31-primary,.v160-app .q31-empty button.q31-log-button,.q31-form button.primary,.q31-options button[aria-pressed=true]{background:var(--v160-accent);color:var(--v160-surface);border-color:transparent}
+.v160-app button.q31-primary:hover,.v160-app .q31-empty button.q31-log-button:hover{filter:brightness(.92)}
+.q31-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-block:12px}
+.q31-reading{--q31-agent:var(--v160-bac);min-width:0;border-top:3px solid var(--q31-agent);padding-top:8px}
+.q31-reading.caffeine{--q31-agent:var(--v160-caf);border-top-style:dashed}
+.q31-reading .q31-top strong,.q31-value>strong,.q31-direction{color:var(--q31-agent)}
+.q31-reading .q31-top strong{font-size:1.12em}
+.q31-direction{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:1.06em}
+.q31-direction>span{display:inline-block;font-size:1.4em;line-height:1.05}
+.q31-value{display:flex;flex-wrap:wrap;gap:0 7px;align-items:baseline;font-variant-numeric:tabular-nums}
+.q31-value>strong{letter-spacing:-.04em;font-size:calc(34px * var(--v160-scale,1));line-height:1.2}
+.q31-value>span{font-size:1.15em;font-weight:600}
+.q31-value>small{margin-left:6px;color:var(--v160-muted);font-size:1em}
+[data-depth=default] .q31-reading.ethanol .q31-value>strong{font-size:calc(42px * var(--v160-scale,1))}
+[data-depth=default] .q31-reading.ethanol+.q31-reading .q31-value>strong{font-size:calc(28px * var(--v160-scale,1))}
+.q31-safety{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:var(--v160-text);border-top:1px solid var(--v160-line);padding-top:9px;font-size:var(--v26-small)}
+.q31-safety summary{font-weight:700;color:var(--q31-warning);cursor:pointer;padding:5px 0}
+.q31-safety details[open]{flex:1 1 100%;max-width:72ch}
+.q31-safety details a{color:var(--v160-accent);font-weight:700;text-decoration:underline}
+.q31-meta{padding:5px 0 8px;color:var(--v160-muted)}
+.q31-explain,.q31-rates{font-size:var(--v26-small);margin-top:5px}
+.q31-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.q31-rates>div,.q31-change{background:var(--v160-soft);border-radius:5px;padding:5px 7px}
+.q31-rates>div:last-child{border-left:2px solid var(--q31-agent)}
+.q31-change{color:var(--v160-text);font-weight:700!important;border-bottom:2px solid var(--v160-accent)}
+.q31-steps{margin-top:5px;color:var(--v160-muted)}
+.q31-steps button:disabled,.q31-log-button:disabled{opacity:.55;cursor:default}
+.q31-footer{margin-top:8px}
+.q31-form{display:grid;gap:12px;color:var(--v160-text)}
+.q31-form fieldset{margin:0;min-width:0;padding:8px 12px 15px;border:1px solid var(--v160-line);border-radius:10px}
+.q31-form legend{padding:0 5px;font-weight:700}
+.q31-form p{margin:6px 0 9px;font-size:.92em}
+.q31-form label{display:grid;gap:5px;font-weight:600;font-size:.93em;margin-top:8px;align-content:end}
+.q31-form label.q31-check{display:flex;align-items:center;gap:8px}
+.q31-form input[type=checkbox]{min-height:24px;width:24px;flex:none}
+.q31-form input,.q31-form select{min-width:0;width:100%;font-size:16px;font-weight:500;cursor:auto;color:var(--v160-text);background:var(--v160-soft);padding:8px}
+.q31-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:4px 10px}
+.q31-options{margin:8px 0 3px}
+.q31-options button{flex:1 1 70px;padding:8px 5px}
+.q31-options button small{display:block;font-weight:500}
+.q31-submit{padding:10px 0;background:var(--v160-surface);border-top:1px solid var(--v160-line)}
+.q31-submit button.primary{flex:1 0 60%}
+.q31-submit p{flex-basis:100%}
+.q31-log{max-height:160px;overflow:auto;line-height:1.45}
+.q31-log>div{display:grid;gap:1px;padding:8px 0;font-size:.9em}
+.q31-log>div+div{border-top:1px solid var(--v160-line)}
+.v160-app[data-depth=default] .calculation-intake-column .intake-zero-copy{display:none!important}
+@media(min-width:1001px){
+ .v160-app[data-depth=expert] .q31-card{padding:10px 14px}
+ .v160-app[data-depth=expert] .q31-reading{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 10px}
+ .v160-app[data-depth=expert] .q31-reading>.q31-top:first-child{grid-column:1/3}
+ .v160-app[data-depth=expert] .q31-rates{grid-column:1;align-self:start;margin:0}
+ .v160-app[data-depth=expert] .q31-reading .v26-trace{grid-column:2;grid-row:2}
+ .v160-app[data-depth=expert] .q31-rates>div{display:grid;font-size:.92em;line-height:1.3}
+ .v160-app[data-depth=expert] .q31-reading>.q31-top:last-child{display:grid}
+ .v160-app[data-depth=expert] .q31-steps button{min-height:32px}
+}
+@media(max-width:760px){
+ .v160-app .v160-page-heading{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px}
+ .v160-app[data-group=session] .v160-page-heading h1{font-size:16px;margin:2px 0}
+ .v160-app[data-group=session] .v160-page-heading nav a{padding:6px 4px}
+ .v160-app .q31-depth select{min-width:118px}
+ .q31-empty{display:grid;grid-template-columns:1fr auto;gap:3px 6px;padding:7px 10px;margin-bottom:8px}
+ .q31-empty>div:first-child>span{display:none}
+ .q31-empty .q31-safety{grid-column:1/-1;margin:0}
+ .q31-empty>b,.q31-empty b{font-size:14px}
+ .q31-empty button.q31-log-button{font-size:14px;padding-inline:9px}
+ .q31-card .q31-clock{gap:7px}
+ .q31-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .q31-actions button{padding-inline:6px!important}
+ .q31-readings{gap:10px;margin-block:9px}
+ .q31-label{gap:6px}
+ .q31-label>b{font-size:1em}
+ .q31-card .q31-meta{gap:3px 8px}
+ .q31-card .q31-reading .q31-top strong{font-size:1em}
+ .q31-form .q31-options button:has(small){flex-basis:35%}
+ .q31-form .q31-ago button{flex-basis:19%;font-size:14px}
+ .q31-steps>div{gap:4px}
+ .q31-steps>div button{font-size:12px!important;padding:5px!important}
+}
+
+
+.v160-app .q31-safety details{border:none;margin:0;padding:0}
+.v160-app .q31-safety summary{min-height:36px;padding:8px 0}
+.q31-form input,.q31-form button{scroll-margin-block:14px}
+.q31-form .q31-ago button{padding-inline:4px}
+.q31-form .q31-check{padding-block:8px}
+.q31-form .q31-check input{width:24px;min-height:24px}
+.q31-form .q31-options button[aria-pressed=true]{background:var(--v160-accent);color:var(--v160-surface)}
+.q31-form .q31-options button[aria-pressed=true] small{color:inherit}
+.v160-app[data-depth=default] :is(.browse-intakes-button,.add-intake-button){background:var(--v160-soft)!important;border:1px solid var(--v160-line)!important;color:var(--v160-text)!important;box-shadow:none!important}
+.v160-app .time-shortcuts button small{color:var(--v160-text)!important}
+.v160-app main:has(>.q31-wait) #calculator-estimate .result-preview:not(.invalid-preview){border-inline-start:4px solid currentColor;padding-inline-start:10px}
+.v160-app main:has(>.q31-wait) #calculator-estimate .selected-state-hero{filter:grayscale(1)}
+.v160-app[data-depth=default] .result-empty :is(.time-reference-control,.time-shortcuts){display:none}
+.v160-app[data-depth=default] .q31-reading>.q31-top{justify-content:flex-start;gap:8px 18px}
+.v160-app[data-depth=default] .q31-direction{font-size:1.04em}
+.v160-app[data-depth=default] .q31-safety span{font-size:1.09em}
+@media(max-width:760px){
+ .v160-app[data-group=session] main:has(>.q31-empty,>.q31-card,>.q31-wait)>.v160-page-heading h1:not(:focus){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .v160-app[data-group=session] main>.v160-page-heading nav{justify-content:space-evenly}
+ .v160-app .q31-empty .q31-safety summary{min-height:34px;padding-block:6px}
+ .v160-app .q31-empty .q31-safety{justify-content:center}
+ .v160-app .q31-empty{padding-block:6px 3px}
+ .v160-app .q31-empty button.q31-log-button{font-size:15px;padding-inline:8px}
+ .v160-app .q31-card{font-size:calc(14px * var(--v160-scale,1))}
+ .v160-app[data-depth=default] .q31-card .q31-reading .q31-top{justify-content:space-between}
+ .v160-app .q31-card .q31-actions button{font-size:15px}
+ .v160-app .q31-card .q31-readings{gap:7px}
+ .v160-app .q31-card .q31-safety span{font-size:14px}
+ .v160-app[data-depth=default] #calculator-drinks:has(.intake-zero-state) .calculator-card-heading h2{color:var(--v160-muted);font-size:14px}
+}
+
+.q31-simple-effects section{border-top:3px solid var(--v160-line)}
+.q31-axis-key{font-size:var(--v26-small);padding:8px 10px;background:var(--v160-soft);border-inline-start:3px solid var(--v160-accent)}
+.q31-deltas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:3px;color:var(--v160-muted);font-size:.92em;font-variant-numeric:tabular-nums}
+.q31-deltas b{color:var(--v160-text)}
 </style>
 <script id="pk-kernel-source" type="text/plain">var PKCore=(()=>{
 const Vv = "0.3.0";
@@ -4940,7 +5077,7 @@ function kj(e, t, n, a, acceptedNumerical, acceptedBehavioural) {
     validationMessages: []
   };
 }
-const Vi = "3.0.0";
+const Vi = "3.1.0";
 const tg = "ethanol-caffeine-pk-scenario";
 const Cr = "0.8.2";
 const zp = "0.8.3";
@@ -4956,7 +5093,7 @@ const qt = {
   scenarioSchemaVersion: Cr,
   modelEngineVersion: Pj,
   maintenanceRelease: "1.0.1",
-  buildFingerprint: "4d1f9ae4dfb70fffb16d15611c0abc844d04c951e1be2f3b075726611788e1e3",
+  buildFingerprint: "e4c3d2bb8ac4cd232a46927c51055c5a9c4f38a6eecdaee3c8329eb260a559ae",
   engineCompatibility: Pj,
   constantsVersion: TB,
   presetSetVersion: NB,
@@ -7702,19 +7839,19 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       return { id: m.id, label: m.label, kind: ["bedtime", "waking", "activity", "custom"].includes(m.kind) ? m.kind : "custom", timeH };
     });
   }
-  function v15ChartSamples(points, max = 700, signed4 = false) {
+  function v15ChartSamples(points, max = 700, signed5 = false) {
     if (points.length <= max) return points;
-    const out = [points[0]], width = Math.ceil((points.length - 2) / Math.max(1, Math.floor((max - 2) / (signed4 ? 6 : 4))));
+    const out = [points[0]], width = Math.ceil((points.length - 2) / Math.max(1, Math.floor((max - 2) / (signed5 ? 6 : 4))));
     for (let start = 1; start < points.length - 1; start += width) {
       const bucket = points.slice(start, Math.min(points.length - 1, start + width)), indices = /* @__PURE__ */ new Set([0, bucket.length - 1]);
       for (const key of ["bacGdL", "caffeineMgL"]) {
         let high = 0, low = 0;
         for (let i = 1; i < bucket.length; i++) {
           if (bucket[i][key] > bucket[high][key]) high = i;
-          if (signed4 && bucket[i][key] < bucket[low][key]) low = i;
+          if (signed5 && bucket[i][key] < bucket[low][key]) low = i;
         }
         indices.add(high);
-        if (signed4) indices.add(low);
+        if (signed5) indices.add(low);
       }
       for (const i of [...indices].sort((a, b) => a - b)) out.push(bucket[i]);
     }
@@ -7734,7 +7871,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   var V15_VERSION, V15_PROJECT_SCHEMA, V15_PROJECT_SCHEMA_VERSION, V15_HISTORY_LIMIT, V15_MAX_PROJECT_BYTES, v15Clone, V15History;
   var init_core = __esm({
     "src/session/core.mjs"() {
-      V15_VERSION = "3.0.0";
+      V15_VERSION = "3.1.0";
       V15_PROJECT_SCHEMA = "ethanol-caffeine-session";
       V15_PROJECT_SCHEMA_VERSION = "1.4.0";
       V15_HISTORY_LIMIT = 60;
@@ -8123,7 +8260,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     return points;
   }
   function differenceMetrics(points, key, unit2, aucUnit) {
-    const signed4 = compensatedSum(), absolute = compensatedSum(), crossings = [], zeroIntervals = [];
+    const signed5 = compensatedSum(), absolute = compensatedSum(), crossings = [], zeroIntervals = [];
     let positive = null, negative = null, previousSign = 0, zeroStart = null;
     for (let i = 0; i < points.length; i++) {
       const point = points[i], value2 = point[key], sign2 = Math.sign(value2), before = points[i - 1];
@@ -8131,7 +8268,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       if (sign2 < 0 && (!negative || value2 < negative.value)) negative = { time: point.tH, value: value2 };
       if (before) {
         const prior = before[key], width = point.tH - before.tH;
-        signed4.add(trapezoid(prior, value2, width));
+        signed5.add(trapezoid(prior, value2, width));
         if (Math.sign(prior) * sign2 === -1) {
           const fraction = Math.abs(prior) / (Math.abs(prior) + Math.abs(value2));
           const time = before.tH + width * fraction;
@@ -8153,7 +8290,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       }
     }
     if (zeroStart != null) zeroIntervals.push({ start: zeroStart, end: points.at(-1).tH });
-    return { signedAuc: signed4.value, absoluteAuc: absolute.value, unit: unit2, aucUnit, positive, negative, crossings, zeroIntervals, identical: !positive && !negative };
+    return { signedAuc: signed5.value, absoluteAuc: absolute.value, unit: unit2, aucUnit, positive, negative, crossings, zeroIntervals, identical: !positive && !negative };
   }
   function compareExposure(a, b, start = commonCoverage(a, b).start, end = commonCoverage(a, b).end, trajectory = differenceTrajectory(a, b)) {
     const reference = exposure(a, start, end), experiment = exposure(b, start, end), rows = [];
@@ -10458,6 +10595,28 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     return acceptedState(bridge.store.state, bridge.snapshot(), bridge.parameters);
   }
 
+  // src/ui/dialog.jsx
+  function Dialog({ title, onClose, children, wide = false }) {
+    const ref = React.useRef(null), previous = React.useRef(document.activeElement);
+    React.useEffect(() => {
+      const el = ref.current;
+      if (!el.open) el.showModal();
+      (el.querySelector("[data-initial-focus]") ?? el.querySelector('[autofocus],input:not([type="hidden"]),select,textarea'))?.focus();
+      const onCancel = (e) => {
+        e.preventDefault();
+        onClose();
+      };
+      el.addEventListener("cancel", onCancel);
+      return () => {
+        el.removeEventListener("cancel", onCancel);
+        el.close();
+        if (previous.current?.isConnected && !previous.current.disabled && previous.current.getClientRects().length) previous.current.focus();
+        else (document.querySelector("#main-content > .v160-page-heading h1") ?? document.querySelector('[aria-label="Find a control or parameter"]'))?.focus();
+      };
+    }, []);
+    return /* @__PURE__ */ h("dialog", { ref, className: "v160-dialog" + (wide ? " wide" : ""), "aria-labelledby": "v160-dialog-title" }, /* @__PURE__ */ h("header", null, /* @__PURE__ */ h("h2", { id: "v160-dialog-title" }, title), /* @__PURE__ */ h("button", { type: "button", className: "v15-button icon-button", "aria-label": "Close " + title, onClick: onClose }, "\xD7")), /* @__PURE__ */ h("div", { className: "v160-dialog-body" }, children));
+  }
+
   // src/ui/inspection.mjs
   init_core();
 
@@ -10472,9 +10631,9 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   function bacText(value2, presentation, digits = 4) {
     if (!Number.isFinite(value2)) return "Unavailable";
     const factor = presentation.bacDisplayUnit === "g/L" || presentation.bacDisplayUnit === "permille" ? 10 : 1;
-    const number3 = value2 * factor, places = Math.min(6, digits + (factor === 1 ? 0 : 0));
-    if (number3 > 0 && number3 < Math.pow(10, -places)) return "<" + Math.pow(10, -places).toFixed(places);
-    return number3.toFixed(places);
+    const number4 = value2 * factor, places = Math.min(6, digits + (factor === 1 ? 0 : 0));
+    if (number4 > 0 && number4 < Math.pow(10, -places)) return "<" + Math.pow(10, -places).toFixed(places);
+    return number4.toFixed(places);
   }
   function parameterLabel(id) {
     const overrides = { "subject.bodyMassKg": "Body mass", "subject.simulationDurationH": "Observation horizon", "subject.caffeineHalfLifeH": "Effective caffeine half-life", "subject.referenceCaffeineHalfLifeH": "Reference caffeine half-life", "subject.ethanolVmaxGPerH": "Ethanol Vmax", "constants.ethanolVmaxGPerH": "Ethanol Vmax", "subject.solverInternalStepMin": "Internal solver step", "subject.timeStepMin": "Output sampling step" };
@@ -10565,6 +10724,263 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   }
   function EmptyResult() {
     return /* @__PURE__ */ h(Panel, { title: "A calculation is required" }, /* @__PURE__ */ h("p", null, "Open Session inputs, finish the inputs and wait for an accepted result."), /* @__PURE__ */ h(Button, { primary: true, onClick: () => navigate("calculate") }, "Open Session inputs"));
+  }
+
+  // src/ui/clock-dialog.jsx
+  init_core();
+
+  // src/ui/session-clock.mjs
+  init_core();
+  var HOUR = 36e5;
+  function clockKey(state) {
+    const p = state.presentation;
+    return v15Stable(v15Clone([p.scenarioAnchorInstant, p.scenarioTimeZone, state.document.mainScenario]));
+  }
+  function elapsed(anchor, now, horizon) {
+    const t = (now - Date.parse(anchor)) / HOUR;
+    return Number.isFinite(t) && t >= 0 && t <= horizon ? t : null;
+  }
+  function canMoveClock(frame) {
+    const s = frame.document.mainScenario.subject;
+    return !(s.mealEvents?.length || frame.markers?.length || frame.experience?.events?.length || frame.experience?.ratings?.length || frame.science?.observations?.length || frame.science?.datasetContext || frame.document.comparisonEnabled || frame.experiment || Object.values(s.initialConditions ?? {}).some((v) => v > 0));
+  }
+  function prepareClock(source, inputs, now, id) {
+    const frame = v15Clone(source), p = frame.presentation, { subject, doseEvents } = frame.document.mainScenario;
+    const horizon = subject.simulationDurationH;
+    const first = doseEvents.reduce((v, d) => Math.min(v, d.startTimeH), Infinity);
+    let anchor = Date.parse(p.scenarioAnchorInstant);
+    if (!Number.isFinite(anchor) || !Number.isFinite(now)) throw Error("Check the session date and time in Schedule.");
+    const number4 = (s, label, min, max) => {
+      if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(String(s).trim())) throw Error("Use a decimal number for " + label.toLowerCase() + ".");
+      const n2 = v15Finite(s, label);
+      if (n2 < min || n2 > max) throw Error(label + " must be between " + min + " and " + max + ".");
+      return n2;
+    };
+    const move = canMoveClock(frame);
+    if (inputs.shift) {
+      if (!move || !Number.isFinite(first)) throw Error("Use Schedule to review linked times before moving this session.");
+      const ago = number4(inputs.firstAgo, "Minutes since the first intake", 0, horizon * 60);
+      anchor = now - (first + ago / 60) * HOUR;
+    }
+    if (inputs.add) {
+      if (doseEvents.length >= 256) throw Error("This session already has 256 intakes.");
+      const ago = number4(inputs.ago, "Minutes since starting this drink", 0, horizon * 60);
+      const started = now - ago * 6e4;
+      if (move && !doseEvents.length) anchor = started;
+      if (started < anchor) {
+        if (!move) throw Error("This starts before the session. Review the calendar and linked records in Schedule.");
+        const shift = (anchor - started) / HOUR;
+        for (const event of doseEvents) event.startTimeH += shift;
+        anchor = started;
+      }
+      const ml = number4(inputs.ml, "Volume in mL", 1, 5e3), abv = number4(inputs.abv, "Alcohol by volume (%)", 0, 100);
+      const caffeine = number4(inputs.caffeine, "Caffeine in mg", 0, 3e3);
+      const duration = number4(inputs.duration, "Drink duration in minutes", 1, horizon * 60);
+      if (!abv && !caffeine) throw Error("Enter the alcohol strength or caffeine content.");
+      if (duration > ago) throw Error("For a finished drink, the duration cannot exceed the time since you started. For a drink in progress, enter only the amount already consumed and elapsed minutes.");
+      doseEvents.push({
+        id: id ?? v15Id("dose"),
+        label: ml + " mL \xB7 " + abv + "% ABV" + (caffeine ? " \xB7 " + caffeine + " mg caffeine" : ""),
+        startTimeH: (started - anchor) / HOUR,
+        durationMin: duration,
+        servings: 1,
+        beverageType: "custom",
+        servingVolumeMl: ml,
+        ethanolVolumeMl: ml,
+        abvPercent: abv,
+        doseBasis: "volume x ABV x density",
+        caffeineDoseMode: "direct",
+        caffeineMg: caffeine
+      });
+    }
+    const timeH = (now - anchor) / HOUR;
+    if (timeH < 0 || timeH > horizon) throw Error("Now falls outside this session. Review the start and duration in Schedule.");
+    if (!doseEvents.some((d) => d.startTimeH <= timeH)) throw Error("All intakes are in the future. Check the first intake time.");
+    if (doseEvents.some((d) => d.startTimeH + d.durationMin / 60 > horizon + 1e-8)) throw Error("An intake extends beyond the calculation. Extend the session window first.");
+    if (inputs.mass != null) subject.bodyMassKg = number4(inputs.mass, "Body mass", 1, Number.MAX_SAFE_INTEGER);
+    if (inputs.food) subject.foodState = inputs.food;
+    if (inputs.physiology) subject.sexOrPhysiologyMode = inputs.physiology;
+    Object.assign(p, { scenarioAnchorInstant: new Date(anchor).toISOString(), selectedTimeH: timeH, selectedTimeProvenance: "manual", selectedLandmarkId: null, followNow: false });
+    return frame;
+  }
+  function changeLabel(n2, limit = 1e-5) {
+    return n2 > limit ? "Rising" : n2 < -limit ? "Falling" : "Nearly flat";
+  }
+  function nextLandmarks(ctx, end, time) {
+    const times = /* @__PURE__ */ new Set([0, end]);
+    for (const d of [...ctx.doses, ...ctx.meals]) {
+      const start = d.startH ?? d.startTimeH, stop = d.endH ?? start + d.durationH;
+      if (start >= 0 && start <= end) times.add(start);
+      if (stop >= 0 && stop <= end) times.add(stop);
+    }
+    const sorted = [...times].sort((a, b) => a - b);
+    return [sorted.filter((v) => v < time - 1e-7).at(-1), sorted.find((v) => v > time + 1e-7)];
+  }
+
+  // src/ui/clock-dialog.jsx
+  function ClockDialog({ add, onClose, onConfirm }) {
+    const [initial] = React.useState(() => ({ frame: controller.capture(), key: clockKey(bridge.store.state) }));
+    const frame = initial.frame, p = frame.presentation, { doseEvents, subject, constants } = frame.document.mainScenario;
+    const move = canMoveClock(frame), simple = subject.bodyCompositionMode === "default demographic TBW fraction" && ["male default", "female default"].includes(subject.sexOrPhysiologyMode);
+    const [data, set] = React.useState({
+      add,
+      shift: false,
+      firstAgo: "",
+      ago: "",
+      duration: "",
+      ml: "",
+      abv: "",
+      caffeine: "0",
+      mass: simple ? String(subject.bodyMassKg) : null,
+      food: subject.foodState,
+      physiology: subject.sexOrPhysiologyMode
+    });
+    const [error, warn] = React.useState("");
+    const update = (changes) => {
+      set((v) => ({ ...v, ...changes, checked: false }));
+      warn("");
+    };
+    const first = doseEvents.reduce((v, d) => Math.min(v, d.startTimeH), Infinity);
+    const stamp = (date) => v15FormatInstant(date, p.scenarioTimeZone);
+    const anchor = data.shift && data.firstAgo !== "" && Number.isFinite(+data.firstAgo) ? Date.now() - first * HOUR - 6e4 * Number(data.firstAgo) : Date.parse(p.scenarioAnchorInstant);
+    const field = (k, title, placeholder = "") => /* @__PURE__ */ h("label", null, title, /* @__PURE__ */ h("input", { type: "text", inputMode: "decimal", autoComplete: "off", placeholder, value: data[k], required: true, onChange: (e) => update({ [k]: e.target.value.replace(",", ".") }) }));
+    const minutes = (k, title, times = [15, 30, 60, 120]) => /* @__PURE__ */ h("div", { className: "q31-ago" }, field(k, title, "Minutes"), /* @__PURE__ */ h("div", { className: "q31-options" }, times.map((n2) => /* @__PURE__ */ h("button", { type: "button", "aria-pressed": data[k] === String(n2), key: n2, onClick: () => update({ [k]: String(n2) }) }, n2 < 60 ? n2 + " min" : n2 / 60 + " h"))));
+    function apply(e) {
+      e.preventDefault();
+      try {
+        if (!controller.canSave() || initial.key !== clockKey(bridge.store.state)) throw Error("The session has changed. Close this window and review it again.");
+        if (data.shift && !data.firstAgo.trim()) throw Error("Enter when the first intake began.");
+        const next = prepareClock(controller.capture(), data, Date.now());
+        controller.restore(next, add ? "Logged a drink at clock time" : "Confirmed session timing and person", true, false, true);
+        onConfirm(clockKey(bridge.store.state), next.presentation.selectedTimeH);
+      } catch (err) {
+        warn(err.message);
+      }
+    }
+    return /* @__PURE__ */ h(Dialog, { title: add ? "Log a drink" : "Check the session clock", onClose }, /* @__PURE__ */ h("form", { className: "q31-form", onSubmit: apply }, add && /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("fieldset", null, /* @__PURE__ */ h("legend", null, "What did you drink?"), /* @__PURE__ */ h("p", null, "Use the amount already consumed. Check the strength on the label."), /* @__PURE__ */ h("div", { className: "q31-options" }, [["Pint", 568, 5], ["Can", 330, 5], ["Wine", 175, 12], ["Spirit", 25, 40]].map(([label, volume, strength]) => /* @__PURE__ */ h("button", { type: "button", "data-initial-focus": label === "Pint" || void 0, key: label, "aria-pressed": data.ml === String(volume) && data.abv === String(strength), onClick: () => update({ ml: String(volume), abv: String(strength) }) }, label, /* @__PURE__ */ h("small", null, volume, " mL \xB7 ", strength, "%")))), /* @__PURE__ */ h("div", { className: "q31-fields" }, field("ml", "Volume (mL)"), field("abv", "Alcohol (% ABV)"), field("caffeine", "Caffeine (mg)")), +data.ml > 0 && +data.abv > 0 && +data.abv <= 100 && /* @__PURE__ */ h("p", null, "One entry \xB7 ", v15Number(+data.ml * data.abv / 100 * constants.ethanolDensityGPerMl, 1), " g ethanol. For a mixed drink, use the spirit volume and its strength.")), /* @__PURE__ */ h("fieldset", null, /* @__PURE__ */ h("legend", null, "When?"), minutes("ago", "Started how many minutes ago?"), minutes("duration", "Minutes spent drinking it", [5, 10, 15, 30]))), doseEvents.length > 0 && /* @__PURE__ */ h("fieldset", null, /* @__PURE__ */ h("legend", null, "Check existing entries"), !add && move && /* @__PURE__ */ h("label", { className: "q31-check" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: data.shift, onChange: () => update({ shift: !data.shift }) }), "Set the first intake relative to now"), data.shift && /* @__PURE__ */ h(Fragment, null, minutes("firstAgo", "Minutes since the first intake started"), /* @__PURE__ */ h("p", null, "This moves the whole intake schedule together.")), !move && /* @__PURE__ */ h("p", null, "Linked records lock the session start here. Use Schedule to review the calendar."), /* @__PURE__ */ h("div", { className: "q31-log" }, [...doseEvents].sort((a, b) => a.startTimeH - b.startTimeH).map((d) => /* @__PURE__ */ h("div", { key: d.id }, /* @__PURE__ */ h("b", null, d.servings ?? 1, " \xD7 ", d.label), /* @__PURE__ */ h("span", null, stamp(anchor + d.startTimeH * HOUR), " \xB7 ", d.durationMin, " min"), /* @__PURE__ */ h("span", null, v15Number(bridge.ethanolAmount(d, constants), 1), " g alcohol \xB7 ", v15Number(bridge.caffeineAmount(d), 1), " mg caffeine", anchor + d.startTimeH * HOUR > Date.now() ? " \xB7 Future entry" : anchor + (d.startTimeH + d.durationMin / 60) * HOUR > Date.now() ? " \xB7 In progress" : ""))))), /* @__PURE__ */ h("fieldset", null, /* @__PURE__ */ h("legend", null, "Check your details"), simple ? /* @__PURE__ */ h("div", { className: "q31-fields" }, field("mass", "Weight (kg)"), /* @__PURE__ */ h("label", null, "Body water model", /* @__PURE__ */ h("select", { value: data.physiology, onChange: (e) => update({ physiology: e.target.value }) }, /* @__PURE__ */ h("option", { value: "male default" }, "Male default"), /* @__PURE__ */ h("option", { value: "female default" }, "Female default"))), /* @__PURE__ */ h("label", null, "Food at start", /* @__PURE__ */ h("select", { value: data.food, onChange: (e) => update({ food: e.target.value }) }, [.../* @__PURE__ */ new Set(["fasted", "light meal", "heavy meal", subject.foodState])].map((s) => /* @__PURE__ */ h("option", { key: s }, s))))) : /* @__PURE__ */ h("p", null, subject.bodyMassKg, " kg \xB7 ", subject.bodyCompositionMode, " \xB7 ", subject.foodState, ". Review advanced assumptions in Person."), /* @__PURE__ */ h("p", null, "The model can substantially underestimate blood alcohol. Check the starting settings, including any defaults."), /* @__PURE__ */ h("label", { className: "q31-check" }, /* @__PURE__ */ h("input", { type: "checkbox", required: true, checked: !!data.checked, onChange: (e) => set((v) => ({ ...v, checked: e.target.checked })) }), "I checked the amounts, times and personal settings.")), /* @__PURE__ */ h("div", { className: "q31-submit" }, error && /* @__PURE__ */ h("p", { className: "v160-error", role: "alert" }, error), /* @__PURE__ */ h(Button, { primary: true, type: "submit" }, add ? "Save drink and check now" : "Confirm times and check now"), /* @__PURE__ */ h(Button, { onClick: onClose }, "Cancel"))));
+  }
+
+  // src/ui/depth.jsx
+  init_core();
+  var modes = [
+    ["default", "Quick check", "Record drinks and see the estimated concentrations at a confirmed time."],
+    ["detailed", "Detailed", "Follow absorption, clearance and changes over time."],
+    ["expert", "Expert", "Inspect rates, model provenance and differences from a pinned state."]
+  ];
+  function DepthChoice({ depth }) {
+    return /* @__PURE__ */ h("label", { className: "q31-depth", title: modes.find((v) => v[0] === depth)?.[2] }, /* @__PURE__ */ h("span", null, "View"), /* @__PURE__ */ h("select", { "aria-label": "Scientific depth", value: depth, onChange: (e) => controller.setDetailMode(e.target.value) }, modes.map(([id, label, help2]) => /* @__PURE__ */ h("option", { key: id, value: id, title: help2 }, label))));
+  }
+  function Safety({ empty = false }) {
+    return /* @__PURE__ */ h("div", { className: "q31-safety" }, !empty && /* @__PURE__ */ h("span", null, /* @__PURE__ */ h("b", null, "Estimate only."), " Blood alcohol can be much higher. Do not use this to decide whether to drive or drink more."), /* @__PURE__ */ h("details", null, /* @__PURE__ */ h("summary", null, "Suspect alcohol poisoning? Call 999 in the UK"), /* @__PURE__ */ h("p", null, "Get emergency help immediately for unconsciousness, a seizure or slow or irregular breathing. Stay with the person and follow the call handler\u2019s instructions. Outside the UK, call your local emergency number. ", /* @__PURE__ */ h("a", { href: "https://www.nhs.uk/conditions/alcohol-poisoning/", rel: "noreferrer", target: "_blank" }, "NHS guidance \u2197")), /* @__PURE__ */ h("a", { href: "tel:999" }, "Call 999 (UK)")));
+  }
+  var number2 = (v) => v15Number(v, 3);
+  var signed = (v, d = 3) => Math.abs(v) < 0.5 * 10 ** -d ? "0" : (v > 0 ? "+" : "") + v15Number(v, d);
+  function Direction({ label }) {
+    return /* @__PURE__ */ h("span", { className: "q31-direction" }, /* @__PURE__ */ h("span", { "aria-hidden": "true" }, label === "Rising" ? "\u2197" : label === "Falling" ? "\u2198" : "\u2192"), " ", label);
+  }
+  function Reading({ alcohol, selection, ctx, time, end, p, peak, peakTime, samples, Trace: Trace2, inspect }) {
+    const quick = p.detailMode === "default", expert = p.detailMode === "expert";
+    const field = alcohol ? "bacGdL" : "caffeineMgL", key = alcohol ? "ethanol" : "caffeine";
+    const { rates, state } = selection, a = rates[key + "Appearance"], b = rates[key + "Elimination"], net = a - b;
+    const value2 = state[field], unit2 = alcohol ? bacUnit(p) : "mg/L", rate = alcohol ? "g/h" : "mg/h";
+    const shown = (v) => alcohol ? bacText(v, p, quick ? 3 : expert ? 5 : 4) : caffeineText(v);
+    const direction = changeLabel(alcohol ? state.bacRateGdLPerH : net, alcohol ? 1e-5 : 1e-3);
+    const t = Math.max(0, time - 0.5), previous = !quick && time > 0 ? selectedState(ctx, t).state[field] : null;
+    const scheduled = alcohol ? !selection.expected.ethanolG && !value2 && !state.gastricEthanolG && !state.intestinalEthanolG : !selection.expected.caffeineMg && !value2 && !state.caffeineGutMg;
+    const equivalent = alcohol && quick && unit2 !== "mg/dL" ? (value2 > 0 && value2 < 1e-3 ? "<1" : v15Number(1e3 * value2, 0)) + " mg/dL" : "";
+    return /* @__PURE__ */ h("section", { className: "q31-reading " + (alcohol ? "ethanol" : "caffeine"), "aria-label": alcohol ? "Blood alcohol estimate" : "Caffeine estimate" }, /* @__PURE__ */ h("div", { className: "q31-top" }, /* @__PURE__ */ h("strong", null, alcohol ? "Estimated BAC" : quick ? "Estimated caffeine" : "Caffeine \xB7 plasma"), scheduled ? /* @__PURE__ */ h("span", { className: "q31-direction" }, "No intake yet") : /* @__PURE__ */ h(Direction, { label: direction })), /* @__PURE__ */ h("div", { className: "q31-value" }, scheduled && quick ? /* @__PURE__ */ h("strong", null, "\u2014") : /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("strong", null, shown(value2)), " ", /* @__PURE__ */ h("span", null, unit2), equivalent && /* @__PURE__ */ h("small", null, "\u2248 ", equivalent))), !quick && /* @__PURE__ */ h(Fragment, null, expert ? /* @__PURE__ */ h("div", { className: "q31-rates" }, [["In", a], ["Out", -b], ["Net", net]].map(([label, v]) => /* @__PURE__ */ h("div", { key: label }, label, " ", /* @__PURE__ */ h("b", null, signed(v)), " ", rate))) : /* @__PURE__ */ h("div", { className: "q31-explain" }, /* @__PURE__ */ h("div", null, scheduled ? "The selected time precedes absorption." : direction === "Nearly flat" ? "Entry and removal are close to balance." : direction === "Rising" ? "Absorption is outpacing elimination." : "Elimination is outpacing absorption."), /* @__PURE__ */ h("b", null, number2(a), " ", rate), " entering circulation \xB7 ", /* @__PURE__ */ h("b", null, number2(b), " ", rate), " leaving.", previous != null && /* @__PURE__ */ h(Fragment, null, " Change over ", v15Number((time - t) * 60, 1), " min ", /* @__PURE__ */ h("b", null, signed(alcohol ? bacValue(value2 - previous, p) : value2 - previous, alcohol ? 4 : 2), " ", unit2), ".")), /* @__PURE__ */ h(Trace2, { samples, field, end, time, colour: alcohol ? "var(--v160-bac)" : "var(--v160-caf)", ceiling: peak, onTime: inspect, label: alcohol ? "BAC" : "Caffeine" }), /* @__PURE__ */ h("div", { className: "q31-top" }, /* @__PURE__ */ h("small", null, "0\u2013", end, " h"), /* @__PURE__ */ h("button", { type: "button", className: "v160-link", onClick: () => inspect(peakTime) }, "Peak ", shown(peak), " ", unit2, " \xB7 ", v15TimeLabel(peakTime)))));
+  }
+  function SessionReadout({ state, Trace: Trace2 }) {
+    const { input, time, result, horizon, current, snapshot } = accepted(), p = state.presentation;
+    const quick = p.detailMode === "default", expert = p.detailMode === "expert";
+    const [modal, open] = React.useState(null), [clock, track] = React.useState(null), [message, notice] = React.useState("");
+    const ref = React.useRef(null), before = React.useRef(false);
+    const s = result?.summary, has = !!(s && (s.peakBACGdL || s.peakCaffeineMgL || input?.doseEvents?.length));
+    const ctx = React.useMemo(() => result && input ? mechanismContext(bridge.scienceCore, input, result) : null, [result, input]);
+    const samples = React.useMemo(() => ctx && !quick ? v15ChartSamples(ctx.points, 300) : [], [ctx, quick]);
+    const selection = ctx && current ? selectedState(ctx, time) : null;
+    const key = clock ? clockKey(state) : null;
+    const matches = clock && clock.key === key;
+    const active = !!(current && matches && clock.ready && Math.abs(time - clock.time) < 1e-8);
+    function stop(reason = "") {
+      track(null);
+      notice(reason);
+    }
+    function inspect(t) {
+      stop();
+      action(() => controller.inspect(t));
+    }
+    function confirm(identity, t) {
+      open(null);
+      notice("");
+      track({ key: identity, time: t, ready: false });
+    }
+    React.useEffect(() => {
+      if (!clock) return;
+      if (!matches || !current && clock.ready) {
+        stop("Inputs changed. Check the times again.");
+        return;
+      }
+      if (!current) return;
+      if (clock.ready && Math.abs(time - clock.time) > 1e-8) {
+        stop();
+        return;
+      }
+      const tick = () => {
+        const live = accepted();
+        if (!live.current || clockKey(bridge.store.state) !== clock.key) {
+          stop("Check the edited inputs before using the clock.");
+          return;
+        }
+        if (clock.ready && Math.abs(live.time - clock.time) > 1e-8) {
+          stop();
+          return;
+        }
+        const t = elapsed(p.scenarioAnchorInstant, Date.now(), horizon);
+        if (t == null) {
+          stop("The clock is outside the simulated window. Review Schedule.");
+          return;
+        }
+        track({ key: clock.key, time: t, ready: true });
+        controller.inspect(t);
+      };
+      if (!clock.ready) {
+        tick();
+        return;
+      }
+      const id = setInterval(tick, 15e3);
+      const resume = () => {
+        if (!document.hidden) tick();
+      };
+      document.addEventListener("visibilitychange", resume);
+      window.addEventListener("pageshow", resume);
+      return () => {
+        clearInterval(id);
+        document.removeEventListener("visibilitychange", resume);
+        window.removeEventListener("pageshow", resume);
+      };
+    }, [clock, matches, current, time, horizon, p.scenarioAnchorInstant]);
+    React.useLayoutEffect(() => {
+      if (!current) return;
+      const first = !before.current && has;
+      before.current = has;
+      if (!first || !matchMedia("(max-width:760px)").matches) return;
+      const id = requestAnimationFrame(() => {
+        const el = ref.current;
+        if (el && (el.getBoundingClientRect().top < 0 || el.getBoundingClientRect().bottom > window.innerHeight - 64) && !document.querySelector("dialog[open],[aria-modal=true]") && !document.activeElement?.matches("input,textarea,select")) el.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+      return () => cancelAnimationFrame(id);
+    }, [current, has]);
+    const controls = modal && /* @__PURE__ */ h(ClockDialog, { add: modal === "add", onClose: () => open(null), onConfirm: confirm });
+    const log = /* @__PURE__ */ h("button", { type: "button", className: "q31-log-button", disabled: !current || !controller.canSave(), onClick: () => open("add") }, "\uFF0B Log a drink");
+    if (!current || !selection) return /* @__PURE__ */ h("section", { className: "q31-wait", role: "status" }, /* @__PURE__ */ h("b", null, "Estimate paused"), " \xB7 Complete the inputs and recalculate before checking the time.", /* @__PURE__ */ h(Safety, { empty: true }), controls);
+    if (!has) return /* @__PURE__ */ h("section", { className: "q31-empty", "aria-label": "Start a clock check" }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("b", null, quick ? "Blood alcohol (BAC)" : "Start a timed session"), /* @__PURE__ */ h("span", null, quick ? "Log what you drank and when." : expert ? "Inspect an event, then pin quantities to compare." : "Follow how absorption and clearance change the curves.")), log, /* @__PURE__ */ h(Safety, { empty: true }), controls);
+    const eth = !!(s.peakBACGdL || input.doseEvents.some((d) => bridge.ethanolAmount(d, input.constants) > 0)), caf = !!(s.peakCaffeineMgL || input.doseEvents.some((d) => bridge.caffeineAmount(d) > 0));
+    const [prev, next] = nextLandmarks(ctx, horizon, time);
+    const at = Date.parse(p.scenarioAnchorInstant) + time * HOUR;
+    const underway = input.doseEvents.filter((d) => d.startTimeH <= time && d.startTimeH + d.durationMin / 60 > time).length;
+    const future = input.doseEvents.filter((d) => d.startTimeH > time + 1e-8).length;
+    return /* @__PURE__ */ h("section", { className: "v26-quick q31-card" + (active ? " live" : ""), "aria-label": "Session time course", ref }, /* @__PURE__ */ h("div", { className: "q31-top q31-clock" }, /* @__PURE__ */ h("div", { className: "q31-label", role: "status" }, /* @__PURE__ */ h("strong", null, active ? "\u25F7 Now" : "\u25C7 Simulation"), /* @__PURE__ */ h("b", null, active ? v15FormatInstant(at, p.scenarioTimeZone) : v15TimeLabel(time)), !quick && active && /* @__PURE__ */ h("small", null, v15TimeLabel(time))), /* @__PURE__ */ h("div", { className: "q31-actions" }, active ? /* @__PURE__ */ h("button", { type: "button", onClick: () => stop("Clock paused. The selected time is fixed.") }, "Pause clock") : /* @__PURE__ */ h("button", { type: "button", className: "q31-primary", disabled: !controller.canSave(), onClick: () => open("check") }, "Check now"), log)), message && /* @__PURE__ */ h("div", { role: "status" }, message), !active && quick && /* @__PURE__ */ h("div", { className: "q31-hint" }, "Selected time after session start. Check your entries to use the clock."), /* @__PURE__ */ h("div", { className: "q31-readings" }, eth && /* @__PURE__ */ h(Reading, { alcohol: true, ...{ ctx, p, time, samples, selection, Trace: Trace2, inspect }, end: horizon, peak: s.peakBACGdL, peakTime: s.timeOfPeakBACH }), caf && /* @__PURE__ */ h(Reading, { ...{ ctx, p, time, samples, selection, Trace: Trace2, inspect }, end: horizon, peak: s.peakCaffeineMgL, peakTime: s.timeOfPeakCaffeineH }), !eth && !caf && /* @__PURE__ */ h("p", null, "No active dose entered.")), expert && /* @__PURE__ */ h("div", { className: "q31-steps" }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("b", null, snapshot.snapshotId), " \xB7 reference ", bridge.versions.modelEngineVersion, " \xB7 ", input.subject.solverInternalStepMin, " min solver setting"), /* @__PURE__ */ h("div", null, [[prev, prev === 0 ? "\u2190 Start" : "\u2190 Event"], [Math.max(0, time - 5 / 60), "\u22125 min"], [Math.min(horizon, time + 5 / 60), "+5 min"], [next, next === horizon ? "End \u2192" : "Event \u2192"]].map(([t, label]) => /* @__PURE__ */ h("button", { type: "button", key: label, title: t == null ? void 0 : v15TimeLabel(t), disabled: t == null || time === t, onClick: () => inspect(t) }, label)))), /* @__PURE__ */ h("div", { className: "q31-top q31-meta" }, /* @__PURE__ */ h("span", null, input.doseEvents.length, " ", input.doseEvents.length === 1 ? "entry" : "entries", underway ? " \xB7 " + underway + " in progress" : "", future ? " \xB7 " + future + " later" : "", " \xB7 ", input.subject.bodyMassKg, " kg \xB7 ", input.subject.foodState, active ? " \xB7 Clock updates every 15 s" : ""), /* @__PURE__ */ h("a", { href: "#session/timeline" }, "Review times \u2192")), eth && /* @__PURE__ */ h(Safety, null), !quick && /* @__PURE__ */ h("div", { className: "q31-top q31-footer" }, /* @__PURE__ */ h("a", { href: "#session/overview" }, "Explore exposure \u2192"), /* @__PURE__ */ h("a", { href: "#session/experience" }, "Explore experience \u2192")), controls);
   }
 
   // src/science/candidate.mjs
@@ -10712,7 +11128,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     return /* @__PURE__ */ h(Panel, { title: "Parallel pools against reference", kicker: "Research only \xB7 " + candidateVersion }, /* @__PURE__ */ h(Overlay, { series: d.series }), /* @__PURE__ */ h(Table, { caption: "Accepted session \xB7 AUC uses minutes and the stated concentration units", headers: ["Analyte", "Quantity", "Reference", "Candidate", "\u0394"], rows: Object.entries(units).flatMap(([key, unit2]) => [["peak", "Peak \xB7 " + unit2], ["minutes", "Peak time \xB7 min"], ["early", "AUC 0\u201360 min"], ["auc", "AUC full window"]].map(([metric2, title]) => {
       const a = d.reference[key][metric2], b = d.candidate[key][metric2];
       return [key, title, fmt(a), fmt(b), diff(b, a)];
-    })) }), /* @__PURE__ */ h("p", null, "Maximum ethanol mass residual \xB7 ", d.maxResidual.toExponential(2), " g. Plot reduced for display. Summary values use the full integration grid."), /* @__PURE__ */ h("h3", null, "Published study check"), /* @__PURE__ */ h("p", null, "Jones et al. (1997) \xB7 the same nine men in both conditions. One representative 75.8 kg participant, 15-minute intake, published sampling times and a heavy-meal proxy. Group means and peak-time ranges are descriptive checks. No fitting occurs."), /* @__PURE__ */ h(Table, { caption: "Jones crossover \xB7 group observations and simulated samples", headers: ["Condition", "Quantity", "Published", "Reference", "Candidate", "Candidate error"], rows: d.study.flatMap((row) => [["peak", "Cmax \xB7 mg/dL"], ["minutes", "Tmax \xB7 min"], ["auc", "AUC \xB7 mg\xB7min/dL"]].map(([k, label]) => [row.condition, label, fmt(row.observed[k]), fmt(row.reference[k]), fmt(row.candidate[k]), k === "minutes" ? "Range" : diff(row.candidate[k], row.observed[k])])) }), /* @__PURE__ */ h("p", null, /* @__PURE__ */ h("a", { href: "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x", target: "_blank", rel: "noreferrer" }, "Study methods and Table 1 \u2197")), /* @__PURE__ */ h("h3", null, "Independent low-dose check \xB7 12 participants"), /* @__PURE__ */ h("p", null, "Magn\xFAsd\xF3ttir and J\xF3hannesson (2000) \xB7 fasted, approximately 8.7 g over 15 minutes. Each simulation uses the published body mass and sex with the reference distribution assumptions. Bias is simulated minus observed. MAE is the mean absolute error across people."), /* @__PURE__ */ h(Table, { caption: "Mean observed and participant-level errors", headers: ["Quantity", "Observed", "Reference bias", "Candidate bias", "Reference MAE", "Candidate MAE"], rows: d.lowDose.summary.map((r) => [{ peak: "Cmax \xB7 mg/dL", minutes: "Tmax \xB7 min", auc: "AUC \xB7 mg\xB7min/dL" }[r.key], fmt(r.observed), fmt(r.reference.bias), fmt(r.candidate.bias), fmt(r.reference.mae), fmt(r.candidate.mae)]) }), /* @__PURE__ */ h(Disclosure, { id: "low-dose-detail", title: "Participant comparisons and sampling" }, /* @__PURE__ */ h("p", null, "Venous whole blood \xB7 sampled at ", d.lowDose.times.join(", "), " minutes. Simulated areas use trapezoids through 135 minutes. The publication gives summary areas without a complete integration specification. Age, measured body water and beverage-specific absorption remain unresolved. These rows are excluded from fitting."), /* @__PURE__ */ h(Table, { caption: "Peak concentrations (mg/dL) and peak timing (min)", headers: ["ID", "Mass \xB7 kg", "Reported sex", "Observed peak", "Reference", "Candidate", "Observed time", "Ref. time", "Cand. time"], rows: d.lowDose.rows.map((r) => [r.id, r.massKg, r.sex, fmt(r.observed.peak), fmt(r.reference.peak), fmt(r.candidate.peak), r.observed.minutes, r.reference.minutes, r.candidate.minutes]) }), /* @__PURE__ */ h("a", { href: d.lowDose.source, target: "_blank", rel: "noreferrer" }, "Study methods and participant summaries \u2197")), /* @__PURE__ */ h(Button, { onClick: () => download("pkpd-model-comparison-v3.0.0.json", JSON.stringify({ input, build: bridge.versions.buildFingerprint, referenceVersion: bridge.versions.modelEngineVersion, scope: "Exploratory comparison. Plot samples are decimated.", ...d }, null, 2)) }, "Export model comparison"));
+    })) }), /* @__PURE__ */ h("p", null, "Maximum ethanol mass residual \xB7 ", d.maxResidual.toExponential(2), " g. Plot reduced for display. Summary values use the full integration grid."), /* @__PURE__ */ h("h3", null, "Published study check"), /* @__PURE__ */ h("p", null, "Jones et al. (1997) \xB7 the same nine men in both conditions. One representative 75.8 kg participant, 15-minute intake, published sampling times and a heavy-meal proxy. Group means and peak-time ranges are descriptive checks. No fitting occurs."), /* @__PURE__ */ h(Table, { caption: "Jones crossover \xB7 group observations and simulated samples", headers: ["Condition", "Quantity", "Published", "Reference", "Candidate", "Candidate error"], rows: d.study.flatMap((row) => [["peak", "Cmax \xB7 mg/dL"], ["minutes", "Tmax \xB7 min"], ["auc", "AUC \xB7 mg\xB7min/dL"]].map(([k, label]) => [row.condition, label, fmt(row.observed[k]), fmt(row.reference[k]), fmt(row.candidate[k]), k === "minutes" ? "Range" : diff(row.candidate[k], row.observed[k])])) }), /* @__PURE__ */ h("p", null, /* @__PURE__ */ h("a", { href: "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x", target: "_blank", rel: "noreferrer" }, "Study methods and Table 1 \u2197")), /* @__PURE__ */ h("h3", null, "Independent low-dose check \xB7 12 participants"), /* @__PURE__ */ h("p", null, "Magn\xFAsd\xF3ttir and J\xF3hannesson (2000) \xB7 fasted, approximately 8.7 g over 15 minutes. Each simulation uses the published body mass and sex with the reference distribution assumptions. Bias is simulated minus observed. MAE is the mean absolute error across people."), /* @__PURE__ */ h(Table, { caption: "Mean observed and participant-level errors", headers: ["Quantity", "Observed", "Reference bias", "Candidate bias", "Reference MAE", "Candidate MAE"], rows: d.lowDose.summary.map((r) => [{ peak: "Cmax \xB7 mg/dL", minutes: "Tmax \xB7 min", auc: "AUC \xB7 mg\xB7min/dL" }[r.key], fmt(r.observed), fmt(r.reference.bias), fmt(r.candidate.bias), fmt(r.reference.mae), fmt(r.candidate.mae)]) }), /* @__PURE__ */ h(Disclosure, { id: "low-dose-detail", title: "Participant comparisons and sampling" }, /* @__PURE__ */ h("p", null, "Venous whole blood \xB7 sampled at ", d.lowDose.times.join(", "), " minutes. Simulated areas use trapezoids through 135 minutes. The publication gives summary areas without a complete integration specification. Age, measured body water and beverage-specific absorption remain unresolved. These rows are excluded from fitting."), /* @__PURE__ */ h(Table, { caption: "Peak concentrations (mg/dL) and peak timing (min)", headers: ["ID", "Mass \xB7 kg", "Reported sex", "Observed peak", "Reference", "Candidate", "Observed time", "Ref. time", "Cand. time"], rows: d.lowDose.rows.map((r) => [r.id, r.massKg, r.sex, fmt(r.observed.peak), fmt(r.reference.peak), fmt(r.candidate.peak), r.observed.minutes, r.reference.minutes, r.candidate.minutes]) }), /* @__PURE__ */ h("a", { href: d.lowDose.source, target: "_blank", rel: "noreferrer" }, "Study methods and participant summaries \u2197")), /* @__PURE__ */ h(Button, { onClick: () => download("pkpd-model-comparison-v3.1.0.json", JSON.stringify({ input, build: bridge.versions.buildFingerprint, referenceVersion: bridge.versions.modelEngineVersion, scope: "Exploratory comparison. Plot samples are decimated.", ...d }, null, 2)) }, "Export model comparison"));
   }
   function ModelLab() {
     const { input, snapshot, current } = accepted(), science2 = useScience(), [params, set] = React.useState(defaultCandidate);
@@ -10846,7 +11262,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   }
   var fieldList = (labels, lo, hi) => (v) => Array.isArray(v) && v.length >= lo && v.length <= hi && new Set(v).size === v.length && v.every((k) => typeof k === "string" && Object.hasOwn(labels, k));
   var names2 = { bac: "BAC", caffeine: "Caffeine", net: "Net ethanol", ...axes };
-  var signed = (n2, d = 2) => Math.abs(n2) < 0.5 * 10 ** -d ? "0" : (n2 > 0 ? "+" : "") + v15Number(n2, d);
+  var signed2 = (n2, d = 2) => Math.abs(n2) < 0.5 * 10 ** -d ? "0" : (n2 > 0 ? "+" : "") + v15Number(n2, d);
   function Watch({ state }) {
     const { result, input, time, current, snapshot } = accepted(), p = state.presentation, profile = state.document.behaviourProfile;
     const events = controller.experience.events;
@@ -10861,9 +11277,9 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     const lock = () => setPin({ time, values, input, profileKey: v15Stable([profile, events]), snapshot: snapshot.snapshotId });
     const fmt5 = (v, k, delta = false) => {
       const n2 = k === "bac" ? bacValue(v, p) : v, d = k === "bac" ? 4 : k === "net" ? 3 : 2;
-      return delta || k === "net" ? signed(n2, d) : v15Number(n2, d);
+      return delta || k === "net" ? signed2(n2, d) : v15Number(n2, d);
     };
-    return /* @__PURE__ */ h("section", { className: "v3-watch", "aria-label": "Main scenario watch" }, /* @__PURE__ */ h("div", { className: "v3-pins" }, /* @__PURE__ */ h("div", { className: "v3-tools" }, /* @__PURE__ */ h("button", { type: "button", "aria-expanded": config, onClick: () => configure(!config) }, "Watch \xB7 ", keys.length, " ", config ? "\u2212" : "+"), /* @__PURE__ */ h("button", { type: "button", onClick: lock }, pin ? "Replace pin" : "Pin current state")), keys.map((k) => /* @__PURE__ */ h("div", { key: k, className: "v3-read " + (k === "bac" || k === "net" ? "et" : k === "caffeine" ? "cf" : "") }, /* @__PURE__ */ h("span", null, names2[k], Object.hasOwn(axes, k) ? " \xB7 model" : ""), /* @__PURE__ */ h("b", null, fmt5(values[k], k), " ", k === "bac" ? bacUnit(p) : k === "net" ? "g/h" : k === "caffeine" ? "mg/L" : ""), pin && /* @__PURE__ */ h("small", null, "\u0394 ", fmt5(values[k] - pin.values[k], k, true))))), pin && /* @__PURE__ */ h("div", { className: "v3-pinned" }, /* @__PURE__ */ h("b", null, "\u0394 from pinned main state \xB7 ", v15TimeLabel(pin.time)), /* @__PURE__ */ h("span", null, pin.snapshot, " \xB7 ", differences.length, " input changes", altered ? " \xB7 profile or context changed" : "", pin.time !== time ? " \xB7 time changed" : ""), /* @__PURE__ */ h("button", { type: "button", disabled: pin.time > input.subject.simulationDurationH, onClick: () => action(() => controller.inspect(pin.time)) }, "Align time"), /* @__PURE__ */ h("button", { type: "button", onClick: () => setPin(null) }, "Clear pin"), differences.length > 0 && /* @__PURE__ */ h("details", null, /* @__PURE__ */ h("summary", null, "Review changes"), differences.map((r, i) => /* @__PURE__ */ h("div", { key: i }, r.label, " \xB7 ", r.accepted, " \u2192 ", r.draft, " ", r.unit)))), config && /* @__PURE__ */ h("div", { className: "v3-choices" }, /* @__PURE__ */ h("p", null, "Choose up to six. Selection order sets position. A pin keeps the main values in this open tab. Behavioural scales are exploratory."), Object.entries(names2).map(([k, label]) => /* @__PURE__ */ h("label", { key: k }, /* @__PURE__ */ h("input", { type: "checkbox", checked: keys.includes(k), disabled: keys.includes(k) ? keys.length === 1 : keys.length >= 6, onChange: () => choose(keys.includes(k) ? keys.filter((x) => x !== k) : [...keys, k]) }), label))));
+    return /* @__PURE__ */ h("section", { className: "v3-watch", "aria-label": "Main scenario watch" }, /* @__PURE__ */ h("div", { className: "v3-pins" }, /* @__PURE__ */ h("div", { className: "v3-tools" }, /* @__PURE__ */ h("button", { type: "button", "aria-expanded": config, onClick: () => configure(!config) }, "Watch \xB7 ", keys.length, " ", config ? "\u2212" : "+"), /* @__PURE__ */ h("button", { type: "button", onClick: lock }, pin ? "Replace pin" : "Pin current state")), (p.detailMode === "expert" || config || pin) && keys.map((k) => /* @__PURE__ */ h("div", { key: k, className: "v3-read " + (k === "bac" || k === "net" ? "et" : k === "caffeine" ? "cf" : "") }, /* @__PURE__ */ h("span", null, names2[k], Object.hasOwn(axes, k) ? " \xB7 model" : ""), /* @__PURE__ */ h("b", null, fmt5(values[k], k), " ", k === "bac" ? bacUnit(p) : k === "net" ? "g/h" : k === "caffeine" ? "mg/L" : ""), pin && /* @__PURE__ */ h("small", { className: fmt5(values[k] - pin.values[k], k, true) === "0" ? "" : "q31-change" }, "\u0394 ", fmt5(values[k] - pin.values[k], k, true))))), pin && /* @__PURE__ */ h("div", { className: "v3-pinned" }, /* @__PURE__ */ h("b", null, "\u0394 from pinned main state \xB7 ", v15TimeLabel(pin.time)), /* @__PURE__ */ h("span", null, pin.snapshot, " \xB7 ", differences.filter((r) => !r.summary).length, " input changes", altered ? " \xB7 profile or context changed" : "", pin.time !== time ? " \xB7 time changed" : ""), /* @__PURE__ */ h("button", { type: "button", disabled: pin.time > input.subject.simulationDurationH, onClick: () => action(() => controller.inspect(pin.time)) }, "Align time"), /* @__PURE__ */ h("button", { type: "button", onClick: () => setPin(null) }, "Clear pin"), differences.length > 0 && /* @__PURE__ */ h("details", null, /* @__PURE__ */ h("summary", null, "Review changes"), differences.map((r, i) => /* @__PURE__ */ h("div", { key: i }, r.label, " \xB7 ", r.accepted, " \u2192 ", r.draft, " ", r.unit)))), config && /* @__PURE__ */ h("div", { className: "v3-choices" }, /* @__PURE__ */ h("p", null, "Choose up to six. Selection order sets position. A pin keeps the main values in this open tab. Behavioural scales are exploratory."), Object.entries(names2).map(([k, label]) => /* @__PURE__ */ h("label", { key: k }, /* @__PURE__ */ h("input", { type: "checkbox", checked: keys.includes(k), disabled: keys.includes(k) ? keys.length === 1 : keys.length >= 6, onChange: () => choose(keys.includes(k) ? keys.filter((x) => x !== k) : [...keys, k]) }), label))));
   }
 
   // src/ui/orientation.jsx
@@ -10924,7 +11340,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       ...controller.markers.map((m) => [m.label, m.timeH]),
       ["Horizon", horizon]
     ].filter(([, t]) => Number.isFinite(t) && t >= 0 && t <= horizon);
-    return /* @__PURE__ */ h("div", { ref: ribbon, className: "v26-ribbon" + (current ? "" : " flagged"), "aria-label": "Calculation and selected time" }, children, input && /* @__PURE__ */ h("span", { className: "v26-dose" }, !current ? "Previous \xB7 " : "", input.subject.bodyMassKg, " kg \xB7 ", totals.join(" \xB7 "), " \xB7 ", horizon, " h"), show && /* @__PURE__ */ h("div", { className: "v26-instant" }, /* @__PURE__ */ h("label", null, ["compare", "research"].includes(navGroup(place)) ? "Inspect main" : "Inspect", " ", /* @__PURE__ */ h("select", { "aria-label": "Jump to time", value: "", onChange: (e) => jump(Number(e.target.value)) }, /* @__PURE__ */ h("option", { value: "", disabled: true }, v15TimeLabel(time)), items.map(([name, t], i) => /* @__PURE__ */ h("option", { key: i, value: t }, name, " \xB7 ", v15TimeLabel(t))))), /* @__PURE__ */ h("span", { className: "et" }, "BAC ", bacText(point.bacGdL, p), " ", bacUnit(p), " ", point.bacRateGdLPerH > 1e-5 ? "\u2191" : point.bacRateGdLPerH < -1e-5 ? "\u2193" : "\u2192"), /* @__PURE__ */ h("span", { className: "cf" }, "Caffeine ", caffeineText(point.caffeineMgL), " mg/L")), /* @__PURE__ */ h(Watch, { state }));
+    return /* @__PURE__ */ h("div", { ref: ribbon, className: "v26-ribbon" + (current ? "" : " flagged"), "aria-label": "Calculation and selected time" }, children, current && place.view === "inputs" && p.detailMode === "default" ? /* @__PURE__ */ h("span", { className: "v26-dose" }, "Model only") : input && /* @__PURE__ */ h("span", { className: "v26-dose" }, !current ? "Previous \xB7 " : "", input.subject.bodyMassKg, " kg \xB7 ", totals.join(" \xB7 "), " \xB7 ", horizon, " h"), show && (place.view !== "inputs" || p.detailMode === "expert") && /* @__PURE__ */ h("div", { className: "v26-instant" }, /* @__PURE__ */ h("label", null, ["compare", "research"].includes(navGroup(place)) ? "Inspect main" : "Selected time", " ", /* @__PURE__ */ h("select", { "aria-label": "Jump to time", value: "", onChange: (e) => jump(Number(e.target.value)) }, /* @__PURE__ */ h("option", { value: "", disabled: true }, v15TimeLabel(time)), items.map(([name, t], i) => /* @__PURE__ */ h("option", { key: i, value: t }, name, " \xB7 ", v15TimeLabel(t))))), /* @__PURE__ */ h("span", { className: "et" }, "BAC ", bacText(point.bacGdL, p, p.detailMode === "expert" ? 5 : 4), " ", bacUnit(p), " ", point.bacRateGdLPerH > 1e-5 ? "\u2191" : point.bacRateGdLPerH < -1e-5 ? "\u2193" : "\u2192"), /* @__PURE__ */ h("span", { className: "cf" }, "Caffeine ", caffeineText(point.caffeineMgL), " mg/L")), /* @__PURE__ */ h(Watch, { state }));
   }
   function Trace({ samples, field, end, time, colour, ceiling, onTime, label, markers = [] }) {
     const width = 520, height = 58, x = (t) => Math.max(0, Math.min(width, width * t / end));
@@ -10932,26 +11348,6 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     const coordinates = samples.map((p) => x(p.tH).toFixed(2) + "," + y(p[field]).toFixed(2)).join(" ");
     const point = v15Interpolate(samples, time);
     return /* @__PURE__ */ h("div", { className: "v26-trace", style: { color: colour } }, /* @__PURE__ */ h("svg", { role: "img", "aria-label": label, viewBox: "0 0 " + width + " " + height, preserveAspectRatio: "none" }, [0.25, 0.5, 0.75].map((f2) => /* @__PURE__ */ h("path", { key: f2, d: "M" + width * f2 + " 0v58", stroke: "var(--v160-line)", fill: "none" })), /* @__PURE__ */ h("polygon", { points: "0,58 " + coordinates + " 520,58", fill: "currentColor", opacity: ".08" }), /* @__PURE__ */ h("polyline", { points: coordinates, fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinejoin: "round", vectorEffect: "non-scaling-stroke" }), markers.map((m, i) => /* @__PURE__ */ h("path", { key: i, d: "M" + x(m.timeH) + " 0v58", stroke: "var(--v160-muted)", strokeDasharray: "3 3" })), /* @__PURE__ */ h("path", { d: "M" + x(time) + " 0v58", stroke: "var(--v160-text)", strokeWidth: "1.5", vectorEffect: "non-scaling-stroke" }), point && /* @__PURE__ */ h("circle", { cx: x(time), cy: y(point[field]), r: "3.5", fill: "var(--v160-text)" })), /* @__PURE__ */ h("input", { "aria-label": label + " inspection time", type: "range", min: "0", max: end, step: Math.min(0.01, end / 200), value: time, "aria-valuetext": v15TimeLabel(time), onChange: (e) => onTime(+e.target.value) }));
-  }
-  function QuickExposure({ state }) {
-    const { input, time, result, horizon, current } = accepted(), p = state.presentation;
-    const samples = React.useMemo(() => result ? v15ChartSamples(result.analysisPoints ?? result.points, 240) : [], [result, horizon]);
-    const visible = !!(result && input && (result.summary.peakBACGdL || result.summary.peakCaffeineMgL));
-    const section = React.useRef(null), previous = React.useRef(null);
-    React.useLayoutEffect(() => {
-      if (!current) return;
-      const first = previous.current === false && visible;
-      previous.current = visible;
-      if (!first || !matchMedia("(max-width:760px)").matches) return;
-      const id = requestAnimationFrame(() => {
-        const el = section.current;
-        if (el && el.getBoundingClientRect().top < 0 && !document.querySelector("[aria-modal=true]") && !document.activeElement?.matches("input,textarea,select")) el.scrollIntoView({ block: "start", behavior: "instant" });
-      });
-      return () => cancelAnimationFrame(id);
-    }, [current, visible]);
-    if (!visible) return null;
-    const t = bridge.referenceTime(p, input), jump = (h2) => action(() => controller.inspect(h2)), s = result.summary;
-    return /* @__PURE__ */ h("section", { ref: section, className: "v26-quick", "aria-label": "Session time course" }, /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("strong", null, current ? "Selected time" : "Previous result", " \xB7 ", v15TimeLabel(time)), /* @__PURE__ */ h("button", { className: "v160-link", disabled: !Number.isFinite(t) || t < 0 || t > horizon, onClick: () => jump(t) }, "Inspect reference ", t >= 0 && t <= horizon ? v15TimeLabel(t) : "outside window")), /* @__PURE__ */ h("div", { className: "v26-twins" }, [[s.peakBACGdL, s.timeOfPeakBACH, "bacGdL", "BAC", bacText(s.peakBACGdL, p) + " " + bacUnit(p), "bac"], [s.peakCaffeineMgL, s.timeOfPeakCaffeineH, "caffeineMgL", "Caffeine", caffeineText(s.peakCaffeineMgL) + " mg/L", "caf"]].map(([peak, peakTime, field, label, value2, tone]) => peak > 0 ? /* @__PURE__ */ h("div", { key: field }, /* @__PURE__ */ h("button", { className: "v26-peak", style: { color: "var(--v160-" + tone + ")" }, onClick: () => jump(peakTime) }, label, " peak \xB7 ", value2, " at ", v15TimeLabel(peakTime)), /* @__PURE__ */ h(Trace, { ...{ samples, field, time, label }, end: horizon, ceiling: peak, colour: "var(--v160-" + tone + ")", onTime: jump }), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("small", null, "0 h"), /* @__PURE__ */ h("small", null, horizon, " h"))) : null)), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("a", { href: "#session/overview" }, "Explore exposure \u2192"), /* @__PURE__ */ h("a", { href: "#session/experience" }, "Explore experience \u2192")));
   }
 
   // src/science/dynamics.mjs
@@ -11077,7 +11473,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       scope: "Exploratory scenario indices. Includes potentially sensitive assumptions. No measured individual performance.",
       ...data
     };
-    download("pkpd-" + name + "-v3.0.0.json", JSON.stringify(record, null, 2));
+    download("pkpd-" + name + "-v3.1.0.json", JSON.stringify(record, null, 2));
   }
   function SourceFields({ profile, change: change2 }) {
     const entered = facets.filter(([group, key]) => Number.isFinite(profile.traits.bigFiveFacets[group]?.[key]));
@@ -11166,7 +11562,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   // src/ui/experience.jsx
   init_core();
   var fmt2 = (v) => v15Number(v, 2);
-  var signed2 = (v) => (v > 0 ? "+" : "") + fmt2(v);
+  var signed3 = (v) => (v > 0 ? "+" : "") + fmt2(v);
   var change = (label, fn) => action(() => {
     if (!controller.canSave()) throw Error("Complete pending edits before changing this session.");
     const next = controller.capture();
@@ -11214,6 +11610,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     const effects = Object.keys(axes).filter((id) => Math.abs(delta(id)) >= 5e-3).sort((a, b) => Math.abs(delta(b)) - Math.abs(delta(a)));
     const strongest = effects[0];
     const v = s.values, detailed = depth !== "default";
+    const earlier = depth === "expert" && s.time >= 5 / 60 ? context.at(s.time - 5 / 60)?.values : null;
     const lead = v.wakefulActivation >= v.sedativeFatigueLoad ? "Activation" : "Sedative load";
     const headline = !s.exposed ? "No active exposure at this time" : s.ethanolPresent && v.wakefulActivation > v.sedativeFatigueLoad ? "Activation and alcohol-related task load coexist" : lead + " is the larger arousal signal";
     const drive = v.continuationPressure, restraint = v.protectiveRegulatoryStrength;
@@ -11225,7 +11622,8 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       ["Motivation", !s.ethanolPresent ? "Task persistence can vary independently of alcohol exposure." : drive > 0 && restraint > 0 ? "The rules give weight to both continued intake and restraint." : drive > 0 ? "The model assigns some continuation pressure. No counterweight is active on the restraint axis." : "No net pressure to continue intake is assigned.", ["taskPersistenceDrive", "continuationPressure", "protectiveRegulatoryStrength", "stoppingRuleResistance"]],
       ["Affect and expression", s.profile.applied ? "These estimates combine the active situation, mapped traits and pharmacological inputs." : "The profile is off. Only reference assumptions are active.", ["socialExpressivity", "affectiveVolatility", "conflictReactivity"]]
     ];
-    return /* @__PURE__ */ h("div", { className: "v15-stack" }, /* @__PURE__ */ h(Panel, { title: headline, kicker: "Conditional interpretation" }, /* @__PURE__ */ h("div", { className: "v26-effect" }, /* @__PURE__ */ h("span", null, "Alertness proxy ", /* @__PURE__ */ h("b", null, detailed ? fmt2(s.alertness) : Math.round(s.alertness), " / 100"), " \xB7 ", signed2(s.alertness - s.baseAlertness), " from baseline"), s.profile.applied && /* @__PURE__ */ h("span", null, strongest ? /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("b", null, axes[strongest], " ", signed2(delta(strongest))), " \xB7 largest numerical shift \xB7 independent scales") : "Profile on \xB7 no change at displayed precision")), detailed && /* @__PURE__ */ h("p", null, "Bars show 0\u2013100 model indices. ", s.profile.applied ? "Ticks mark the profile-off value at the same time. Signed changes show the profile contribution." : "", " These are separate scales, without probability or clinical cut-offs."), !detailed && /* @__PURE__ */ h("p", null, "These are model assumptions. The ratings you record stay separate. ", /* @__PURE__ */ h(Go, { href: "trajectory" }, "Review reported experience")), /* @__PURE__ */ h("div", { className: "v26-stategrid" }, rows.map(([label, body, keys]) => /* @__PURE__ */ h("section", { key: label }, /* @__PURE__ */ h("h3", null, label), /* @__PURE__ */ h("p", null, body), detailed && keys.map((id) => /* @__PURE__ */ h("div", { className: "v26-axis", key: id }, /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("span", null, axes[id]), /* @__PURE__ */ h("strong", null, s.profile.applied && Math.abs(delta(id)) >= 5e-3 && /* @__PURE__ */ h("small", { "aria-label": "Change with profile" }, signed2(delta(id))), " ", fmt2(v[id]))), /* @__PURE__ */ h("div", { className: "v26-meter", "aria-hidden": "true" }, /* @__PURE__ */ h("div", { style: { width: v[id] + "%" } }), s.profile.applied && /* @__PURE__ */ h("i", { style: { left: ref[id] + "%" } })))))))), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h(Go, { href: "profile" }, "Edit assumptions"), /* @__PURE__ */ h(Go, { href: "trajectory" }, "Inspect the timeline"), /* @__PURE__ */ h(Go, { href: "contrast" }, "Compare profiles"), /* @__PURE__ */ h(Go, { href: "dynamics" }, "Follow two responses")));
+    if (!detailed) return /* @__PURE__ */ h("div", { className: "v15-stack" }, /* @__PURE__ */ h(Panel, { title: s.ethanolPresent ? "Feeling alert can coexist with impairment" : s.exposed ? "What might you notice?" : "Before any modelled effect", kicker: "Possible effects \xB7 speculative" }, /* @__PURE__ */ h("p", null, "These are illustrations based on the entries at this time. The app cannot assess your judgement, coordination or fitness to drive."), /* @__PURE__ */ h("div", { className: "v26-stategrid q31-simple-effects" }, /* @__PURE__ */ h("section", null, /* @__PURE__ */ h("h3", null, "Alertness"), /* @__PURE__ */ h("p", null, !s.exposed ? "The model is at baseline." : lead === "Activation" ? "Wakefulness is the leading signal in this scenario." : "Drowsiness is the leading signal in this scenario.")), /* @__PURE__ */ h("section", null, /* @__PURE__ */ h("h3", null, "Attention and reactions"), /* @__PURE__ */ h("p", null, s.ethanolPresent ? "Alcohol can affect divided attention and reaction time, even if you feel awake." : "This scenario shows no current alcohol contribution. Other influences on attention may be missing.")), /* @__PURE__ */ h("section", null, /* @__PURE__ */ h("h3", null, "Assumptions"), /* @__PURE__ */ h("p", null, s.profile.applied ? "Your profile and situation affect this illustration." : "This illustration uses the model\u2019s reference assumptions.", " Your own observations stay separate."))), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h(Go, { href: "trajectory" }, "Record how you feel"), /* @__PURE__ */ h(Go, { href: "profile" }, "Review assumptions"))));
+    return /* @__PURE__ */ h("div", { className: "v15-stack" }, /* @__PURE__ */ h(Panel, { title: headline, kicker: "Speculative response model" }, /* @__PURE__ */ h("div", { className: "v26-effect" }, /* @__PURE__ */ h("span", null, "Alertness proxy ", /* @__PURE__ */ h("b", null, fmt2(s.alertness), " / 100"), " \xB7 ", signed3(s.alertness - s.baseAlertness), " from baseline"), s.profile.applied && /* @__PURE__ */ h("span", null, strongest ? /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("b", null, axes[strongest], " ", signed3(delta(strongest))), " \xB7 largest numerical shift \xB7 independent scales") : "Profile on \xB7 no change at displayed precision")), /* @__PURE__ */ h("p", null, "Bars show 0\u2013100 model indices. ", s.profile.applied ? "Ticks mark the profile-off value at the same time. Signed changes show the profile contribution." : "", " These are separate scales, without probability or clinical cut-offs."), depth === "expert" && /* @__PURE__ */ h("div", { className: "q31-axis-key" }, "\u03945 = change over the preceding five minutes, including any context changes. ", earlier ? "" : "A full interval is unavailable. ", s.profile.applied ? "\u0394P = change against the profile-off state at the selected time." : ""), /* @__PURE__ */ h("div", { className: "v26-stategrid" }, rows.map(([label, body, keys]) => /* @__PURE__ */ h("section", { key: label }, /* @__PURE__ */ h("h3", null, label), /* @__PURE__ */ h("p", null, body), keys.map((id) => /* @__PURE__ */ h("div", { className: "v26-axis", key: id }, /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("span", null, axes[id]), /* @__PURE__ */ h("strong", null, depth !== "expert" && s.profile.applied && Math.abs(delta(id)) >= 5e-3 && /* @__PURE__ */ h("small", { "aria-label": "Change with profile" }, signed3(delta(id))), " ", fmt2(v[id]))), /* @__PURE__ */ h("div", { className: "v26-meter", "aria-hidden": "true" }, /* @__PURE__ */ h("div", { style: { width: v[id] + "%" } }), s.profile.applied && /* @__PURE__ */ h("i", { style: { left: ref[id] + "%" } })), depth === "expert" && /* @__PURE__ */ h("div", { className: "q31-deltas" }, /* @__PURE__ */ h("span", null, "\u03945 ", /* @__PURE__ */ h("b", null, earlier ? signed3(v[id] - earlier[id]) : "\u2014")), s.profile.applied && /* @__PURE__ */ h("span", null, "\u0394P ", /* @__PURE__ */ h("b", null, signed3(delta(id))))))))))), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h(Go, { href: "profile" }, "Edit assumptions"), /* @__PURE__ */ h(Go, { href: "trajectory" }, "Inspect the timeline"), /* @__PURE__ */ h(Go, { href: "contrast" }, "Compare profiles"), /* @__PURE__ */ h(Go, { href: "dynamics" }, "Follow two responses")));
   }
   function Trajectory({ context, time, end, selected, events }) {
     const [chosen, setChosen] = useChoice("traces", ["wakefulActivation", "sedativeFatigueLoad", "dividedAttentionLoad"], fieldList(axes, 2, 4));
@@ -11249,7 +11647,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     const ordered = b ? Object.entries(axes).map(([k, name]) => ({ name, k, before: a.values[k], after: b.values[k], delta: b.values[k] - a.values[k] })) : [];
     const rows = ordered.slice().sort((a2, b2) => Math.abs(b2.delta) - Math.abs(a2.delta));
     const changed = rows.filter((r) => Math.abs(r.delta) > 5e-3), p = state.presentation;
-    return /* @__PURE__ */ h(Panel, { title: "What changes under a different assumption?", kicker: "A \xB7 Session   /   B \xB7 Temporary comparison" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Change in B", /* @__PURE__ */ h("select", { "aria-label": "Experience comparison", value: mode, onChange: (e) => setMode(e.target.value) }, Object.entries(comparisons).map(([key, name]) => /* @__PURE__ */ h("option", { key, value: key }, name)))), paired ? /* @__PURE__ */ h("p", null, "Matching BAC leaves elapsed time, concentration slope, caffeine and context free to differ. The comparison cannot isolate one causal effect.") : /* @__PURE__ */ h("p", null, "The original dose and concentration curves are locked. ", ["stress", "plan", "deliberation"].includes(mode) && !a.profile.applied ? "B applies this single assumption to a blank profile." : ""), paired && times.length > 1 && /* @__PURE__ */ h("label", { className: "v15-field" }, "Other passage", /* @__PURE__ */ h("select", { value: match, onChange: (e) => choose(Number(e.target.value)) }, times.map((t) => /* @__PURE__ */ h("option", { key: t, value: t }, v15Number(t, 5), " h")))), !b ? /* @__PURE__ */ h("p", { role: "status" }, "No distinct opposite crossing in this window. Inspect a point between the start and the BAC peak.") : /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("div", { className: "v26-twins" }, [a, b].map((item, i) => /* @__PURE__ */ h("div", { key: i, className: "v26-case" }, /* @__PURE__ */ h("b", null, i ? "B \xB7 Comparison" : "A \xB7 Reference", " \xB7 ", v15TimeLabel(item.time)), /* @__PURE__ */ h("span", { className: "et" }, "BAC ", bacText(item.point.bacGdL, p), " ", bacUnit(p), " \xB7 ", item.point.bacRateGdLPerH > 0 ? "rising" : item.point.bacRateGdLPerH < 0 ? "falling" : "flat"), /* @__PURE__ */ h("span", { className: "cf" }, "Caffeine ", fmt2(item.point.caffeineMgL), " mg/L")))), /* @__PURE__ */ h("h3", { "aria-live": "polite" }, changed.length ? changed[0].name + " \xB7 largest numerical shift \xB7 " + signed2(changed[0].delta) + " points" : "No change at the displayed precision"), /* @__PURE__ */ h(Table, { caption: "Response indices \xB7 0\u2013100, independent scales", headers: ["Dimension", "A", "B", "B \u2212 A"], rows: (p.detailMode === "default" ? rows.slice(0, 5) : ordered).map((r) => [r.name, fmt2(r.before), fmt2(r.after), Math.abs(r.delta) < 5e-3 ? "\u2014" : signed2(r.delta)]) }), paired && /* @__PURE__ */ h(Button, { onClick: () => controller.inspect(match) }, "Inspect B time")));
+    return /* @__PURE__ */ h(Panel, { title: "What changes under a different assumption?", kicker: "A \xB7 Session   /   B \xB7 Temporary comparison" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Change in B", /* @__PURE__ */ h("select", { "aria-label": "Experience comparison", value: mode, onChange: (e) => setMode(e.target.value) }, Object.entries(comparisons).map(([key, name]) => /* @__PURE__ */ h("option", { key, value: key }, name)))), paired ? /* @__PURE__ */ h("p", null, "Matching BAC leaves elapsed time, concentration slope, caffeine and context free to differ. The comparison cannot isolate one causal effect.") : /* @__PURE__ */ h("p", null, "The original dose and concentration curves are locked. ", ["stress", "plan", "deliberation"].includes(mode) && !a.profile.applied ? "B applies this single assumption to a blank profile." : ""), paired && times.length > 1 && /* @__PURE__ */ h("label", { className: "v15-field" }, "Other passage", /* @__PURE__ */ h("select", { value: match, onChange: (e) => choose(Number(e.target.value)) }, times.map((t) => /* @__PURE__ */ h("option", { key: t, value: t }, v15Number(t, 5), " h")))), !b ? /* @__PURE__ */ h("p", { role: "status" }, "No distinct opposite crossing in this window. Inspect a point between the start and the BAC peak.") : /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("div", { className: "v26-twins" }, [a, b].map((item, i) => /* @__PURE__ */ h("div", { key: i, className: "v26-case" }, /* @__PURE__ */ h("b", null, i ? "B \xB7 Comparison" : "A \xB7 Reference", " \xB7 ", v15TimeLabel(item.time)), /* @__PURE__ */ h("span", { className: "et" }, "BAC ", bacText(item.point.bacGdL, p), " ", bacUnit(p), " \xB7 ", item.point.bacRateGdLPerH > 0 ? "rising" : item.point.bacRateGdLPerH < 0 ? "falling" : "flat"), /* @__PURE__ */ h("span", { className: "cf" }, "Caffeine ", fmt2(item.point.caffeineMgL), " mg/L")))), /* @__PURE__ */ h("h3", { "aria-live": "polite" }, changed.length ? changed[0].name + " \xB7 largest numerical shift \xB7 " + signed3(changed[0].delta) + " points" : "No change at the displayed precision"), /* @__PURE__ */ h(Table, { caption: "Response indices \xB7 0\u2013100, independent scales", headers: ["Dimension", "A", "B", "B \u2212 A"], rows: (p.detailMode === "default" ? rows.slice(0, 5) : ordered).map((r) => [r.name, fmt2(r.before), fmt2(r.after), Math.abs(r.delta) < 5e-3 ? "\u2014" : signed3(r.delta)]) }), paired && /* @__PURE__ */ h(Button, { onClick: () => controller.inspect(match) }, "Inspect B time")));
   }
   function Mechanisms({ selected: s }) {
     const resolution = s.resolution;
@@ -11271,35 +11669,13 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     if (!result.summary.peakBACGdL && !result.summary.peakCaffeineMgL && !input.subject.initialConditions.paraxanthineCentralMg) return /* @__PURE__ */ h(Panel, { title: "Start with a scenario" }, /* @__PURE__ */ h("p", null, "Add an intake to see the response projection."), /* @__PURE__ */ h("a", { href: "#calculate" }, "Open Session \u2192"));
     const selected = context.at(time);
     if (!selected) return /* @__PURE__ */ h(EmptyResult, null);
-    const save = () => action(() => download("pkpd-experience-v3.0.0.json", JSON.stringify({ version: responseVersion, build: bridge.versions.buildFingerprint, snapshot: snapshot.snapshotId, input, profile, experience: controller.experience, time, values: selected.values, referencePD: selected.point, adjustments: selected.adjustments, interpretation: "Exploratory indices. Individual performance and behaviour are unmeasured." }, null, 2)));
+    const save = () => action(() => download("pkpd-experience-v3.1.0.json", JSON.stringify({ version: responseVersion, build: bridge.versions.buildFingerprint, snapshot: snapshot.snapshotId, input, profile, experience: controller.experience, time, values: selected.values, referencePD: selected.point, adjustments: selected.adjustments, interpretation: "Exploratory indices. Individual performance and behaviour are unmeasured." }, null, 2)));
     return /* @__PURE__ */ h("div", { className: "v26-workspace" }, /* @__PURE__ */ h("div", { className: "v26-mobile-summary" }, /* @__PURE__ */ h("b", null, "Exploratory \xB7 Profile ", profile.applied ? "on" : "off"), /* @__PURE__ */ h("span", null, "Hypotheses only. Cannot establish impairment or fitness.")), /* @__PURE__ */ h("aside", { className: "v26-side" }, /* @__PURE__ */ h("strong", null, "Exploratory model"), /* @__PURE__ */ h("p", null, "These indices describe assumptions. They cannot establish personal impairment, behaviour or fitness for an activity."), /* @__PURE__ */ h(Inspector, { state, result }), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("span", null, "Profile"), /* @__PURE__ */ h("b", null, profile.applied ? "On" : "Off")), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("span", null, "Context changes"), /* @__PURE__ */ h("b", null, profile.applied ? events.filter((e) => e.timeH <= time).length : 0, " / ", events.length)), profile.applied && /* @__PURE__ */ h("div", null, Object.entries(selected.profile.context).filter(([, v]) => v !== "unknown").map(([key, v]) => /* @__PURE__ */ h("div", { key, className: "v26-between" }, /* @__PURE__ */ h("span", null, words(key)), /* @__PURE__ */ h("b", null, words(v))))), /* @__PURE__ */ h(Go, { href: "profile" }, "Profile and context"), /* @__PURE__ */ h(Button, { onClick: save }, "Export state and profile")), /* @__PURE__ */ h("div", { className: "v26-main" }, view === "dynamics" ? /* @__PURE__ */ h(Dynamics, { ...{ context, time }, end: horizon }) : view === "factors" ? /* @__PURE__ */ h(Factors, { ...{ context, time } }) : view === "trajectory" ? /* @__PURE__ */ h(Trajectory, { ...{ context, time, selected }, end: horizon, events: profile.applied ? events : noEvents }) : view === "contrast" ? /* @__PURE__ */ h(Contrast, { ...{ context, time, mode, setMode, state, selected } }) : view === "mechanisms" ? /* @__PURE__ */ h(Mechanisms, { selected }) : /* @__PURE__ */ h(State, { selected, depth, context })));
   }
 
   // src/ui/calculation-context.jsx
   function CalculationContext({ name, className = "", kind, label, description, metadata, actions, children }) {
     return /* @__PURE__ */ h("section", { className, "aria-label": name, "data-calculation-state": kind }, /* @__PURE__ */ h("span", { role: "status", "aria-atomic": "true" }, /* @__PURE__ */ h("i", { "aria-hidden": "true" }), /* @__PURE__ */ h("strong", { className: kind === "current" ? "v21-accepted" : void 0 }, label)), description && /* @__PURE__ */ h("span", { className: kind === "current" ? "v21-current-description" : void 0 }, description), metadata, actions, children);
-  }
-
-  // src/ui/dialog.jsx
-  function Dialog({ title, onClose, children, wide = false }) {
-    const ref = React.useRef(null), previous = React.useRef(document.activeElement);
-    React.useEffect(() => {
-      const el = ref.current;
-      if (!el.open) el.showModal();
-      el.querySelector('[autofocus],input:not([type="hidden"]),select,textarea')?.focus();
-      const onCancel = (e) => {
-        e.preventDefault();
-        onClose();
-      };
-      el.addEventListener("cancel", onCancel);
-      return () => {
-        el.removeEventListener("cancel", onCancel);
-        el.close();
-        if (previous.current?.isConnected && !previous.current.disabled && previous.current.getClientRects().length) previous.current.focus();
-        else (document.querySelector("#main-content > .v160-page-heading h1") ?? document.querySelector('[aria-label="Find a control or parameter"]'))?.focus();
-      };
-    }, []);
-    return /* @__PURE__ */ h("dialog", { ref, className: "v160-dialog" + (wide ? " wide" : ""), "aria-labelledby": "v160-dialog-title" }, /* @__PURE__ */ h("header", null, /* @__PURE__ */ h("h2", { id: "v160-dialog-title" }, title), /* @__PURE__ */ h("button", { type: "button", className: "v15-button icon-button", "aria-label": "Close " + title, onClick: onClose }, "\xD7")), /* @__PURE__ */ h("div", { className: "v160-dialog-body" }, children));
   }
 
   // src/ui/editors.jsx
@@ -11526,7 +11902,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   var thresholdLabels = { vehicleThresholdOutcome: "BAC reference", legalThresholdOutcome: "BAC legal reference", negligibleThresholdOutcome: "BAC negligible reference", caffeineDisplayThresholdOutcome: "Caffeine reference" };
   var sustained = (outcome) => outcome.windowEpisodes.filter((episode) => !episode.boundaryContact).length;
   var status = (outcome) => outcome.rightCensored ? "Unresolved at horizon" : outcome.status === "never-exceeded" ? "Never exceeded" : Number.isFinite(outcome.finalReturnH) ? tickText(outcome.finalReturnH) + " h" : "Not observed";
-  var signed3 = (value2) => (value2 > 0 ? "+" : "") + tickText(value2);
+  var signed4 = (value2) => (value2 > 0 ? "+" : "") + tickText(value2);
   var period = ({ start, end }) => start === end ? tickText(start) : tickText(start) + "\u2013" + tickText(end);
   function TrajectorySummary({ value: value2, full, presentation, onInspect }) {
     const depth = presentation.detailMode;
@@ -11538,13 +11914,13 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       return peak2 === min ? value3 + " throughout" : value3 + " at " + tickText(peakTime) + " h";
     };
     const area = (analyte, n2) => tickText(convert(analyte, n2)) + " " + areaUnit(analyte);
-    const extreme = (analyte, item) => item ? /* @__PURE__ */ h("button", { type: "button", className: "v160-link", "aria-label": "Inspect " + analyte + " difference at " + tickText(item.time) + " h", onClick: () => onInspect(item.time) }, signed3(convert(analyte, item.value)), " ", concentrationUnit(analyte), " at ", tickText(item.time), " h") : "None";
+    const extreme = (analyte, item) => item ? /* @__PURE__ */ h("button", { type: "button", className: "v160-link", "aria-label": "Inspect " + analyte + " difference at " + tickText(item.time) + " h", onClick: () => onInspect(item.time) }, signed4(convert(analyte, item.value)), " ", concentrationUnit(analyte), " at ", tickText(item.time), " h") : "None";
     return /* @__PURE__ */ h("section", { className: "v240-summary", "aria-label": "Comparative analytical summary" }, /* @__PURE__ */ h("h3", null, "Comparative analytical summary"), /* @__PURE__ */ h("p", null, "Selected common window ", period(value2), " h. Positive differences indicate higher concentrations in B. Absolute divergence measures the separation in either direction over time."), /* @__PURE__ */ h("dl", { className: "v240-results" }, analytes.map(([analyte, label]) => {
       const d = value2.temporal[analyte], largest = [d.positive, d.negative].filter(Boolean).sort((a, b) => Math.abs(b.value) - Math.abs(a.value) || a.time - b.time)[0];
-      return /* @__PURE__ */ h("div", { key: analyte }, /* @__PURE__ */ h("dt", null, label), /* @__PURE__ */ h("dd", null, "A peak ", peak(analyte, value2.reference), " \xB7 B peak ", peak(analyte, value2.experiment)), /* @__PURE__ */ h("dd", null, "A exposure ", area(analyte, value2.reference[analyte].auc), " \xB7 B exposure ", area(analyte, value2.experiment[analyte].auc)), /* @__PURE__ */ h("dd", null, "Signed \u0394AUC ", /* @__PURE__ */ h("b", null, signed3(convert(analyte, d.signedAuc)), " ", areaUnit(analyte)), " \xB7 Absolute divergence ", /* @__PURE__ */ h("b", null, area(analyte, d.absoluteAuc))), /* @__PURE__ */ h("dd", null, d.identical ? "Identical throughout this window" : /* @__PURE__ */ h(Fragment, null, "Largest concentration difference ", largest && Math.abs(largest.value) > d.roundoffTolerance ? extreme(analyte, largest) : "within roundoff tolerance")), /* @__PURE__ */ h("dd", null, "Integrated exposure is ", d.exposureDirection, ". ", d.orderReversed ? "Concentration ordering reverses in this window." : "No resolved reversal of concentration order."), depth !== "default" && /* @__PURE__ */ h("dd", null, "Mean absolute difference ", tickText(convert(analyte, d.meanAbsoluteDifference)), " ", concentrationUnit(analyte), " \xB7 divergence / A exposure ", d.referenceNormalisedDivergence == null ? "undefined at zero reference exposure" : tickText(d.referenceNormalisedDivergence), ". Individual peaks can occur at different times."));
+      return /* @__PURE__ */ h("div", { key: analyte }, /* @__PURE__ */ h("dt", null, label), /* @__PURE__ */ h("dd", null, "A peak ", peak(analyte, value2.reference), " \xB7 B peak ", peak(analyte, value2.experiment)), /* @__PURE__ */ h("dd", null, "A exposure ", area(analyte, value2.reference[analyte].auc), " \xB7 B exposure ", area(analyte, value2.experiment[analyte].auc)), /* @__PURE__ */ h("dd", null, "Signed \u0394AUC ", /* @__PURE__ */ h("b", null, signed4(convert(analyte, d.signedAuc)), " ", areaUnit(analyte)), " \xB7 Absolute divergence ", /* @__PURE__ */ h("b", null, area(analyte, d.absoluteAuc))), /* @__PURE__ */ h("dd", null, d.identical ? "Identical throughout this window" : /* @__PURE__ */ h(Fragment, null, "Largest concentration difference ", largest && Math.abs(largest.value) > d.roundoffTolerance ? extreme(analyte, largest) : "within roundoff tolerance")), /* @__PURE__ */ h("dd", null, "Integrated exposure is ", d.exposureDirection, ". ", d.orderReversed ? "Concentration ordering reverses in this window." : "No resolved reversal of concentration order."), depth !== "default" && /* @__PURE__ */ h("dd", null, "Mean absolute difference ", tickText(convert(analyte, d.meanAbsoluteDifference)), " ", concentrationUnit(analyte), " \xB7 divergence / A exposure ", d.referenceNormalisedDivergence == null ? "undefined at zero reference exposure" : tickText(d.referenceNormalisedDivergence), ". Individual peaks can occur at different times."));
     })), /* @__PURE__ */ h(Disclosure, { id: "window-exposure-reference", title: "Window exposure and extrema", defaultOpen: depth !== "default" }, /* @__PURE__ */ h(Table, { caption: "Selected-window trajectory differences", headers: ["Analyte / metric", "Reference A", "Experiment B", "Signed difference", "Relative difference", "Unit"], rows: value2.rows.map((r) => {
       const display = bacMetric({ a: r.reference, b: r.experiment, delta: r.absolute, unit: r.unit }, presentation);
-      return [r.analyte + " / " + r.metric, tickText(display.a), tickText(display.b), signed3(display.delta), r.percent == null ? "Undefined (zero reference)" : tickText(r.percent) + "%", display.unit];
+      return [r.analyte + " / " + r.metric, tickText(display.a), tickText(display.b), signed4(display.delta), r.percent == null ? "Undefined (zero reference)" : tickText(r.percent) + "%", display.unit];
     }) }), /* @__PURE__ */ h(Table, { caption: "Selected-window temporal differences", headers: ["Analyte", "Maximum positive", "Most negative", "Sign reversals (h)"], rows: analytes.map(([analyte, label]) => {
       const d = value2.temporal[analyte];
       return [label, extreme(analyte, d.positive), extreme(analyte, d.negative), d.identical ? "Zero throughout" : d.crossings.map(period).join(", ") || "None"];
@@ -11553,7 +11929,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       if (!b) return [];
       const analyte = key.startsWith("caffeine") ? "caffeine" : "bac";
       const count = (o) => o.windowEpisodes.length - sustained(o);
-      return [[thresholdLabels[key], tickText(convert(analyte, a.threshold)) + " / " + tickText(convert(analyte, b.threshold)) + " " + concentrationUnit(analyte), sustained(a) + " / " + sustained(b), count(a) + " / " + count(b), tickText(a.windowExceedanceDurationH) + " / " + tickText(b.windowExceedanceDurationH), a.threshold === b.threshold ? signed3(b.windowExceedanceDurationH - a.windowExceedanceDurationH) : "Different levels"]];
+      return [[thresholdLabels[key], tickText(convert(analyte, a.threshold)) + " / " + tickText(convert(analyte, b.threshold)) + " " + concentrationUnit(analyte), sustained(a) + " / " + sustained(b), count(a) + " / " + count(b), tickText(a.windowExceedanceDurationH) + " / " + tickText(b.windowExceedanceDurationH), a.threshold === b.threshold ? signed4(b.windowExceedanceDurationH - a.windowExceedanceDurationH) : "Different levels"]];
     }) }), depth === "expert" && /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("p", null, value2.method, " ", value2.differenceMethod), /* @__PURE__ */ h("p", null, "Zero contacts and intervals without sign reversal remain separate from crossings. A crossing through a zero plateau is reported as a time range. Exact zero contacts and the canonical-unit results are included in the analytical view export."))), /* @__PURE__ */ h("details", { open: value2.referenceHorizon !== value2.experimentHorizon || void 0 }, /* @__PURE__ */ h("summary", null, "Full-horizon exposure and threshold status"), /* @__PURE__ */ h(Table, { caption: "Separate full-horizon exposure", headers: ["Trajectory", "Horizon (h)", "BAC AUC", "Caffeine AUC"], rows: full.map(([label, ex]) => [label, tickText(ex.end), area("bac", ex.bac.auc), area("caffeine", ex.caffeine.auc)]) }), /* @__PURE__ */ h(Table, { caption: "Full-horizon threshold status by trajectory", headers: ["Trajectory / reference", "Final return"], rows: full.flatMap(([label, ex]) => Object.entries(ex.thresholds).map(([key, o]) => [label + " / " + thresholdLabels[key], status(o)])) })));
   }
 
@@ -11759,7 +12135,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       const name = bac ? "BAC" : "Caffeine", key = bac ? "bacGdL" : "caffeineMgL", u = bac ? unit2 : "mg/L", r = differenceRange(bac);
       return /* @__PURE__ */ h("section", { className: "v160-plot v2-science-plot " + (bac ? "bac ethanol" : "caffeine"), "aria-label": name + " signed concentration difference" }, /* @__PURE__ */ h("header", null, /* @__PURE__ */ h("span", { className: "v160-series-label" }, name, " B \u2212 A ", /* @__PURE__ */ h("small", null, u)), /* @__PURE__ */ h("strong", null, deltaAt(bac), " ", u)), /* @__PURE__ */ h("svg", { viewBox: "0 0 " + W + " 174", "aria-label": name + " difference over elapsed time; shared inspection cursor", ...interaction }, /* @__PURE__ */ h("title", null, name, " difference in ", u, ". The horizontal dashed line marks zero."), grid(r, bac), /* @__PURE__ */ h("line", { x1: L, x2: R, y1: y(0, r), y2: y(0, r), className: "v240-zero-line" }), /* @__PURE__ */ h("path", { d: path(shownDifference, key, r), className: "v160-trace " + (bac ? "bac" : "caffeine"), fill: "none" }), marks(), point && otherPoint && time >= start && time <= finish && /* @__PURE__ */ h("circle", { cx: x(time), cy: y(otherPoint[key] - point[key], r), r: "4", className: "v21-inspection-dot " + (bac ? "bac" : "caffeine") })));
     };
-    const exportView = () => download("pkpd-analytical-view-v3.0.0.json", JSON.stringify({ release: "3.0.0", identity, provenance, label, window: { start, end: finish }, plotView: differenceView ? "difference" : "concentration", axisMode, axes: { bac: bacRange, caffeine: cafRange }, differenceAxes: differenceView ? { bac: differenceRange(true), caffeine: differenceRange(false) } : null, inspectionTime: time, mechanism: dense && input?.subject ? mechanismAt(mechanismContext(bridge.scienceCore, input, result), time) : null, experimentalMechanism: comparison && comparisonInput ? mechanismAt(mechanismContext(bridge.scienceCore, comparisonInput, comparison), time) : null, selected: { reference: point, experiment: otherPoint, difference: point && otherPoint ? { bacGdL: otherPoint.bacGdL - point.bacGdL, caffeineMgL: otherPoint.caffeineMgL - point.caffeineMgL } : null }, metrics: selectedExposure, fullHorizons: denseMetrics?.fullComparison ?? null, method: !dense ? "Captured scientific display grid; no window exposure computed from downsampled points." : "Dense accepted numerical trajectory." }, null, 2));
+    const exportView = () => download("pkpd-analytical-view-v3.1.0.json", JSON.stringify({ release: "3.1.0", identity, provenance, label, window: { start, end: finish }, plotView: differenceView ? "difference" : "concentration", axisMode, axes: { bac: bacRange, caffeine: cafRange }, differenceAxes: differenceView ? { bac: differenceRange(true), caffeine: differenceRange(false) } : null, inspectionTime: time, mechanism: dense && input?.subject ? mechanismAt(mechanismContext(bridge.scienceCore, input, result), time) : null, experimentalMechanism: comparison && comparisonInput ? mechanismAt(mechanismContext(bridge.scienceCore, comparisonInput, comparison), time) : null, selected: { reference: point, experiment: otherPoint, difference: point && otherPoint ? { bacGdL: otherPoint.bacGdL - point.bacGdL, caffeineMgL: otherPoint.caffeineMgL - point.caffeineMgL } : null }, metrics: selectedExposure, fullHorizons: denseMetrics?.fullComparison ?? null, method: !dense ? "Captured scientific display grid; no window exposure computed from downsampled points." : "Dense accepted numerical trajectory." }, null, 2));
     const episodes = [result, ...comparison ? [comparison] : []].flatMap((r, side) => Object.entries(r.summary ?? {}).filter(([k, v]) => /ThresholdOutcome$/.test(k) && Array.isArray(v?.intervals)).flatMap(([k, v]) => v.intervals.map((i, n2) => ({ id: side + "-" + k + "-" + n2, start: Math.max(0, i.startH), end: Math.min(end, i.endH), label: (side ? "Experiment" : "Reference") + " " + k.replace("ThresholdOutcome", "") + " episode " + (n2 + 1) + (i.rightCensored ? " (open at horizon)" : "") })))).filter((i) => i.end > i.start);
     const windowControls = /* @__PURE__ */ h(Disclosure, { id: "plot-controls-" + label.toLowerCase().replace(/[^a-z0-9-]/g, "-"), title: "Time window and axes" }, /* @__PURE__ */ h("div", { className: "v230-window-controls" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Window start (h)", /* @__PURE__ */ h("input", { "aria-label": "Plot window start", inputMode: "decimal", value: draft.start, onChange: (e) => setDraft({ ...draft, start: e.target.value }), "aria-invalid": !!error, "aria-describedby": error ? uid + "-error" : void 0 })), /* @__PURE__ */ h("label", { className: "v15-field" }, "Window end (h)", /* @__PURE__ */ h("input", { "aria-label": "Plot window end", inputMode: "decimal", value: draft.end, onChange: (e) => setDraft({ ...draft, end: e.target.value }), "aria-invalid": !!error, "aria-describedby": error ? uid + "-error" : void 0 })), /* @__PURE__ */ h(Button, { onClick: () => {
       try {
@@ -11906,7 +12282,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       const draft = v15Clone(result.source);
       for (const [id, value2] of Object.entries(m.values)) setParameter(draft, id, value2);
       experiments.edit(draft, "Promoted sweep member " + (m.index + 1));
-    }, "Sweep member is now the uncalculated experimental draft.") }, "Use member ", m.index + 1)]) }), /* @__PURE__ */ h(Button, { onClick: () => download("pkpd-parameter-sweep-v3.0.0.json", JSON.stringify(result, null, 2)) }, "Export sweep")));
+    }, "Sweep member is now the uncalculated experimental draft.") }, "Use member ", m.index + 1)]) }), /* @__PURE__ */ h(Button, { onClick: () => download("pkpd-parameter-sweep-v3.1.0.json", JSON.stringify(result, null, 2)) }, "Export sweep")));
   }
   function GuidedExperiment({ api, ready, record, result, dirty }) {
     const snapshot = bridge.snapshot();
@@ -11965,7 +12341,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       setParameterDirty(false);
       setIntakeDirty(false);
       setMealDirty(false);
-    }, "Experimental draft restored to its original reference.") }, "Restore reference inputs"), /* @__PURE__ */ h(Button, { disabled: dirty || !api.current || ["running", "sweeping"].includes(api.status) || !controller.canSave(), onClick: () => action(() => api.apply(), "Experiment applied as one undoable main-scenario edit.") }, "Apply experiment to main scenario"), ["running", "sweeping"].includes(api.status) && /* @__PURE__ */ h(Button, { onClick: () => api.cancel() }, "Cancel experimental job"), /* @__PURE__ */ h(Button, { disabled: dirty, onClick: () => download("pkpd-experiment-v3.0.0.json", JSON.stringify({ schema: "pkpd-experiment", schemaVersion: "1.0.0", release: "3.0.0", record, changes, result: result ? { sourceKey: result.key, computedAt: result.computedAt, fingerprint: result.fingerprint, summaries: { reference: result.A.numerical.summary, experiment: result.B.numerical.summary } } : null }, null, 2)) }, "Export experiment")), dirty && /* @__PURE__ */ h("p", { role: "status" }, "Finish or restore unapplied experimental fields before calculating or applying."), /* @__PURE__ */ h("p", null, "Apply replaces the complete main scenario with the calculated experimental draft. Undo restores its prior inputs. Session JSON preserves this reference and draft; calculations must be rerun after restoration."), /* @__PURE__ */ h(Disclosure, { id: "experimental-differences", title: "Reference \u2192 draft changes (" + changes.length + ")" }, changes.length ? /* @__PURE__ */ h(Table, { caption: "Experimental input changes", headers: ["Category", "Quantity", "Reference", "Draft", "Unit"], rows: changes.map((c) => [c.category, c.label, c.accepted, c.draft, c.unit]) }) : /* @__PURE__ */ h("p", null, "No input differences from the reference.")), state.presentation.detailMode !== "default" && /* @__PURE__ */ h(SweepWorkspace, null)), result && /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h(Panel, { title: "Captured reference and experimental trajectories" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Trajectory coverage", /* @__PURE__ */ h("select", { "aria-label": "Experimental trajectory coverage", value: plotSelection, onChange: (event) => setPlotSelection(event.target.value) }, /* @__PURE__ */ h("option", { value: "comparison" }, "Common-interval reference and experiment"), /* @__PURE__ */ h("option", { value: "reference" }, "Full reference horizon"), /* @__PURE__ */ h("option", { value: "experiment" }, "Full experimental horizon"))), /* @__PURE__ */ h(AnalyticalPlot, { state, result: plotSelection === "experiment" ? result.B.numerical : result.A.numerical, comparison: plotSelection === "comparison" ? result.B.numerical : null, comparisonInput: result.record.draft, input: plotSelection === "experiment" ? result.record.draft : result.record.reference.scenario, local: true, dense: true, label: plotSelection === "experiment" ? "Experiment" : "Reference", identity: result.key + plotSelection, provenance: { referenceSnapshot: result.A.snapshotId, experimentSnapshot: result.B.snapshotId, originSnapshot: result.record.reference.snapshotId, computedAt: result.computedAt, fingerprint: result.fingerprint } })), /* @__PURE__ */ h(Disclosure, { id: "experimental-thresholds", title: "Reference and experiment threshold episodes" }, /* @__PURE__ */ h("h3", null, "Reference"), /* @__PURE__ */ h(Intervals, { result: result.A.numerical }), /* @__PURE__ */ h("h3", null, "Experiment"), /* @__PURE__ */ h(Intervals, { result: result.B.numerical }), /* @__PURE__ */ h("p", null, "Open intervals are right-censored; a final return is unresolved beyond the horizon. Thresholds do not establish individual recovery or operational fitness.")))));
+    }, "Experimental draft restored to its original reference.") }, "Restore reference inputs"), /* @__PURE__ */ h(Button, { disabled: dirty || !api.current || ["running", "sweeping"].includes(api.status) || !controller.canSave(), onClick: () => action(() => api.apply(), "Experiment applied as one undoable main-scenario edit.") }, "Apply experiment to main scenario"), ["running", "sweeping"].includes(api.status) && /* @__PURE__ */ h(Button, { onClick: () => api.cancel() }, "Cancel experimental job"), /* @__PURE__ */ h(Button, { disabled: dirty, onClick: () => download("pkpd-experiment-v3.1.0.json", JSON.stringify({ schema: "pkpd-experiment", schemaVersion: "1.0.0", release: "3.1.0", record, changes, result: result ? { sourceKey: result.key, computedAt: result.computedAt, fingerprint: result.fingerprint, summaries: { reference: result.A.numerical.summary, experiment: result.B.numerical.summary } } : null }, null, 2)) }, "Export experiment")), dirty && /* @__PURE__ */ h("p", { role: "status" }, "Finish or restore unapplied experimental fields before calculating or applying."), /* @__PURE__ */ h("p", null, "Apply replaces the complete main scenario with the calculated experimental draft. Undo restores its prior inputs. Session JSON preserves this reference and draft; calculations must be rerun after restoration."), /* @__PURE__ */ h(Disclosure, { id: "experimental-differences", title: "Reference \u2192 draft changes (" + changes.length + ")" }, changes.length ? /* @__PURE__ */ h(Table, { caption: "Experimental input changes", headers: ["Category", "Quantity", "Reference", "Draft", "Unit"], rows: changes.map((c) => [c.category, c.label, c.accepted, c.draft, c.unit]) }) : /* @__PURE__ */ h("p", null, "No input differences from the reference.")), state.presentation.detailMode !== "default" && /* @__PURE__ */ h(SweepWorkspace, null)), result && /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h(Panel, { title: "Captured reference and experimental trajectories" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Trajectory coverage", /* @__PURE__ */ h("select", { "aria-label": "Experimental trajectory coverage", value: plotSelection, onChange: (event) => setPlotSelection(event.target.value) }, /* @__PURE__ */ h("option", { value: "comparison" }, "Common-interval reference and experiment"), /* @__PURE__ */ h("option", { value: "reference" }, "Full reference horizon"), /* @__PURE__ */ h("option", { value: "experiment" }, "Full experimental horizon"))), /* @__PURE__ */ h(AnalyticalPlot, { state, result: plotSelection === "experiment" ? result.B.numerical : result.A.numerical, comparison: plotSelection === "comparison" ? result.B.numerical : null, comparisonInput: result.record.draft, input: plotSelection === "experiment" ? result.record.draft : result.record.reference.scenario, local: true, dense: true, label: plotSelection === "experiment" ? "Experiment" : "Reference", identity: result.key + plotSelection, provenance: { referenceSnapshot: result.A.snapshotId, experimentSnapshot: result.B.snapshotId, originSnapshot: result.record.reference.snapshotId, computedAt: result.computedAt, fingerprint: result.fingerprint } })), /* @__PURE__ */ h(Disclosure, { id: "experimental-thresholds", title: "Reference and experiment threshold episodes" }, /* @__PURE__ */ h("h3", null, "Reference"), /* @__PURE__ */ h(Intervals, { result: result.A.numerical }), /* @__PURE__ */ h("h3", null, "Experiment"), /* @__PURE__ */ h(Intervals, { result: result.B.numerical }), /* @__PURE__ */ h("p", null, "Open intervals are right-censored; a final return is unresolved beyond the horizon. Thresholds do not establish individual recovery or operational fitness.")))));
   }
 
   // src/ui/timeline.jsx
@@ -12203,13 +12579,13 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     return /* @__PURE__ */ h("div", { className: "v21-ring-guide" }, /* @__PURE__ */ h("p", null, /* @__PURE__ */ h("b", null, "Ring quantity: modelled BAC."), " The outer ring fills from zero to ", bacText(0.25, state.presentation), " ", unit2, "; the inner ring spans ", bacText(0.25, state.presentation), "\u2013", bacText(0.4, state.presentation), " ", unit2, "."), /* @__PURE__ */ h("p", null, "Severity names describe interpretive concentration bands. Ring fill represents a concentration scale; it conveys no probability of impairment or safety."), state.presentation.detailMode !== "default" && /* @__PURE__ */ h("p", null, "Normalisation: outer = clamp(BAC / 0.25, 0, 1); inner = clamp((BAC \u2212 0.25) / 0.15, 0, 1), with BAC in g/dL. Band boundaries and the reference equations are retained."));
   }
   function PreviewCaption() {
-    const state = useSession();
-    return /* @__PURE__ */ h("p", { className: "v21-preview-caption" }, "Simulated BAC and caffeine at the shared inspection time. Heuristic interpretation is not individually validated; threshold crossings do not establish recovery or fitness for an activity. ", /* @__PURE__ */ h("a", { href: "#session/overview" }, "Open aligned plots"), state.presentation.detailMode !== "default" && /* @__PURE__ */ h(Fragment, null, " \xB7 ", /* @__PURE__ */ h("a", { href: "#session/parameters" }, "Inspect parameters")));
+    const state = useSession(), { current } = accepted(), quick = state.presentation.detailMode === "default";
+    return /* @__PURE__ */ h("p", { className: "v21-preview-caption" }, !current && /* @__PURE__ */ h("strong", null, "Previous calculation only. The graph excludes your latest edits. "), quick ? "These estimates cannot tell you whether it is safe to drive." : "The simulation uses the selected time. Threshold crossings cannot establish recovery or fitness for an activity.", " ", /* @__PURE__ */ h("a", { href: "#session/overview" }, "Open aligned plots"), !quick && /* @__PURE__ */ h(Fragment, null, " \xB7 ", /* @__PURE__ */ h("a", { href: "#session/parameters" }, "Inspect parameters")));
   }
 
   // src/ui/kinetics.jsx
   init_core();
-  var number2 = (x) => Math.abs(x) > 0 && Math.abs(x) < 1e-3 ? x.toExponential(2) : v15Number(x, 3);
+  var number3 = (x) => Math.abs(x) > 0 && Math.abs(x) < 1e-3 ? x.toExponential(2) : v15Number(x, 3);
   var flow = {
     ethanol: [
       ["Stomach", "gastricEthanolG", "Oral input enters here. Emptying transfers material to the intestine. Both sites can absorb ethanol."],
@@ -12227,7 +12603,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     const input = v[agent + "Appearance"], output2 = v[agent + "Elimination"], net = input - output2;
     const [pool, select] = React.useState(et ? 2 : 1), nodes = flow[agent].filter(([, key]) => Number.isFinite(v[key]));
     const direction = Math.abs(net) < 1e-8 ? "\u2192 Stable" : net > 0 ? "\u2191 Rising" : "\u2193 Falling";
-    return /* @__PURE__ */ h("section", { className: "v26-flow " + (et ? "et" : "cf") }, /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("strong", null, et ? "Ethanol" : "Caffeine"), /* @__PURE__ */ h("b", null, direction)), /* @__PURE__ */ h("div", { className: "v26-pools", style: nodes.length === 2 ? { gridTemplateColumns: "1fr auto 1fr" } : void 0 }, nodes.map(([title, key], i) => /* @__PURE__ */ h(Fragment, { key }, i > 0 && /* @__PURE__ */ h("span", { "aria-hidden": "true" }, "\u2192"), /* @__PURE__ */ h("button", { type: "button", "aria-pressed": i === pool, onClick: () => select(i) }, /* @__PURE__ */ h("span", null, title), /* @__PURE__ */ h("b", null, number2(v[key]), " ", unit2))))), /* @__PURE__ */ h("div", { className: "v26-rate" }, /* @__PURE__ */ h("span", null, "Appearance"), /* @__PURE__ */ h("strong", null, "+", number2(input), " ", u), /* @__PURE__ */ h("span", null, "Elimination"), /* @__PURE__ */ h("strong", null, "\u2212", number2(output2), " ", u), /* @__PURE__ */ h("b", null, "Net systemic"), /* @__PURE__ */ h("strong", null, net > 0 ? "+" : "", number2(net), " ", u)), /* @__PURE__ */ h("p", null, (nodes[pool] ?? nodes[1])[2]), /* @__PURE__ */ h("button", { type: "button", className: "v160-link", onClick: () => controller.inspect(peak) }, "Inspect ", agent, " peak \xB7 ", v15TimeLabel(peak)));
+    return /* @__PURE__ */ h("section", { className: "v26-flow " + (et ? "et" : "cf") }, /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("strong", null, et ? "Ethanol" : "Caffeine"), /* @__PURE__ */ h("b", null, direction)), /* @__PURE__ */ h("div", { className: "v26-pools", style: nodes.length === 2 ? { gridTemplateColumns: "1fr auto 1fr" } : void 0 }, nodes.map(([title, key], i) => /* @__PURE__ */ h(Fragment, { key }, i > 0 && /* @__PURE__ */ h("span", { "aria-hidden": "true" }, "\u2192"), /* @__PURE__ */ h("button", { type: "button", "aria-pressed": i === pool, onClick: () => select(i) }, /* @__PURE__ */ h("span", null, title), /* @__PURE__ */ h("b", null, number3(v[key]), " ", unit2))))), /* @__PURE__ */ h("div", { className: "v26-rate" }, /* @__PURE__ */ h("span", null, "Appearance"), /* @__PURE__ */ h("strong", null, "+", number3(input), " ", u), /* @__PURE__ */ h("span", null, "Elimination"), /* @__PURE__ */ h("strong", null, "\u2212", number3(output2), " ", u), /* @__PURE__ */ h("b", null, "Net systemic"), /* @__PURE__ */ h("strong", null, net > 0 ? "+" : "", number3(net), " ", u)), /* @__PURE__ */ h("p", null, (nodes[pool] ?? nodes[1])[2]), /* @__PURE__ */ h("button", { type: "button", className: "v160-link", onClick: () => controller.inspect(peak) }, "Inspect ", agent, " peak \xB7 ", v15TimeLabel(peak)));
   }
   function Kinetics({ input, result, time, dock = false, current }) {
     const ctx = React.useMemo(() => mechanismContext(bridge.scienceCore, input, result), [input, result]);
@@ -12300,7 +12676,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       }
       await action(async () => controller.importText(await file.text()), "Session imported and validated.");
     };
-    const exportSession = () => action(() => download("pkpd-session-v3.0.0.json", JSON.stringify(controller.project(includeHistory), null, 2)), "Session JSON prepared for download.");
+    const exportSession = () => action(() => download("pkpd-session-v3.1.0.json", JSON.stringify(controller.project(includeHistory), null, 2)), "Session JSON prepared for download.");
     return /* @__PURE__ */ h("div", { className: "v15-stack" }, /* @__PURE__ */ h(Panel, { title: "Portable session documents", kicker: "Saved states and recovery" }, /* @__PURE__ */ h("p", null, "A session document contains the committed scenario, comparison state, absolute anchor, time zone, analysis markers and optional bounded editing history. Existing 0.8.2 scenario JSON files can also be imported."), /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h(Button, { primary: true, disabled: !controller.canSave(), onClick: exportSession }, "Export session JSON"), /* @__PURE__ */ h(Button, { onClick: () => fileRef.current.click() }, "Import session or legacy scenario"), /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: includeHistory, onChange: (e) => setIncludeHistory(e.target.checked) }), "Include editing history"), /* @__PURE__ */ h("input", { ref: fileRef, type: "file", accept: ".json,application/json", hidden: true, onChange: imported })), !controller.canSave() && /* @__PURE__ */ h("p", null, "Finish or correct incomplete inputs before saving or exporting the current session.")), /* @__PURE__ */ h(Panel, { title: "Session recovery" }, /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: controller.recoveryEnabled, onChange: (e) => action(() => controller.setRecovery(e.target.checked)) }), "Enable session recovery in this browser"), /* @__PURE__ */ h("p", { role: "status" }, /* @__PURE__ */ h("strong", null, controller.storageStatus), " \xB7 ", controller.message || "Choose a recovery setting. Saved states and exported files are available separately."), /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h(Button, { disabled: !controller.canSave(), onClick: () => action(() => controller.flushRecovery(true), "Recovery copy saved.") }, "Save recovery copy now"), /* @__PURE__ */ h(Button, { disabled: !controller.recovery, onClick: () => action(() => controller.restoreRecovery(), "Recovery copy restored.") }, "Restore recovery copy"), /* @__PURE__ */ h(Button, { disabled: !controller.recovery, onClick: () => action(() => controller.clearRecovery(), "Recovery copy cleared.") }, "Clear recovery copy")), controller.recovery && /* @__PURE__ */ h("p", { className: "v15-note" }, "Available copy: ", new Date(controller.recovery.updatedAt).toLocaleString(), " \xB7 ", controller.recovery.project.frame.document.title || "Untitled scenario"), /* @__PURE__ */ h("p", { className: "v15-note" }, "Storage backend: ", controller.storage.mode, ". Keep an exported session file for restoration in another browser or device. Earlier scenario autosaves remain available through the compatibility control below.")), /* @__PURE__ */ h(Panel, { title: "Named saved states" }, /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Saved-state name", /* @__PURE__ */ h("input", { value: name, maxLength: "160", onChange: (e) => setName(e.target.value), placeholder: "Baseline before timing change" })), /* @__PURE__ */ h(Button, { primary: true, disabled: !controller.canSave(), onClick: () => action(async () => {
       await controller.saveNamed(name);
       setName("");
@@ -12357,7 +12733,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     const make = () => action(() => {
       if (!ready) throw Error("Wait for current accepted main and comparison results before generating the report.");
       const frame = controller.validateFrame(controller.capture()), html = v15BuildReport({ frame, result, mechanism: mechanismAt(mechanismContext(bridge.scienceCore, snapshot.canonicalScenario, result), frame.presentation.selectedTimeH), snapshotId: snapshot.snapshotId, versions: { ...bridge.versions }, depth, scienceResults: science.exportRecords(), eventAmounts: Object.fromEntries(frame.document.mainScenario.doseEvents.map((e) => [e.id, { ethanolGrams: bridge.ethanolAmount(e, frame.document.mainScenario.constants), caffeineMg: bridge.caffeineAmount(e) }])), comparison: state.document.comparisonEnabled ? comparison : null });
-      download("pkpd-analysis-v3.0.0.html", html, "text/html;charset=utf-8");
+      download("pkpd-analysis-v3.1.0.html", html, "text/html;charset=utf-8");
       setGenerated({ snapshotId: snapshot.snapshotId, time: (/* @__PURE__ */ new Date()).toLocaleString(), bytes: new TextEncoder().encode(html).byteLength });
     }, "Analysis report prepared for download.");
     return /* @__PURE__ */ h("div", { className: "v15-stack" }, /* @__PURE__ */ h(SnapshotNotice, { state, snapshot }), /* @__PURE__ */ h(Panel, { title: "A frozen, readable analysis document", kicker: "Report" }, /* @__PURE__ */ h("p", null, "The report freezes the accepted calculation, chronology and provenance. Concentrations use explicitly labelled canonical units. Detailed and Expert depth add assumptions, compartments and numerical provenance."), /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Report depth", /* @__PURE__ */ h("select", { value: depth, onChange: (e) => setDepth(e.target.value) }, ["default", "detailed", "expert"].map((v) => /* @__PURE__ */ h("option", { key: v, value: v }, v[0].toUpperCase() + v.slice(1))))), /* @__PURE__ */ h(Button, { primary: true, disabled: !ready, onClick: make }, "Download analysis report"), /* @__PURE__ */ h(Button, { onClick: () => navigate("session", "projects") }, "Export editable session")), !current && /* @__PURE__ */ h("p", null, "Finish input editing and wait for a Current accepted result."), !comparisonReady && /* @__PURE__ */ h("p", null, "Waiting for the enabled A/B comparison to finish."), /* @__PURE__ */ h("p", { className: "v15-note" }, "Open the downloaded HTML in a browser. Use the browser\u2019s Print command to produce a PDF. The separate session JSON preserves editable state and history."), generated && /* @__PURE__ */ h("p", { role: "status" }, "Prepared ", generated.time, " \xB7 ", v15Number(generated.bytes), " bytes \xB7 snapshot ", generated.snapshotId, ".")), /* @__PURE__ */ h(Panel, { title: "Report contents" }, /* @__PURE__ */ h(Table, { headers: ["Depth", "Included content"], rows: [
@@ -12370,12 +12746,17 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   // src/content/guide.mjs
   var V15_GUIDES = {
     default: {
-      title: "Default: enter a scenario and read its results",
+      title: "Default: Quick check",
       scope: "Use this level for intake entry, the concentration timeline, selected-time inspection and saving. The model calculates the same trajectories at every detail level.",
       sections: [
+        { id: "quick-check", title: "Check a time or explore a scenario", steps: [
+          ["Record one drink", "In Session choose Log a drink. Enter the volume consumed, strength, minutes since starting and minutes spent drinking it. Review the personal assumptions and tick the check box.", "Save drink and check now adds a timed entry. Now indicates the device clock in the session time zone. The model updates the selected time every 15 seconds while this view is open.", "Missing drinks or incorrect assumptions can lead to serious underestimation. A calculated value cannot establish sobriety or fitness to drive."],
+          ["Use existing entries", "Choose Check now. Review the time of each entry. To move a simple schedule, set the minutes since the first intake began. Confirm after checking all entries.", "Each existing intake keeps its spacing. Adding an earlier drink preserves the existing clock times when the start can move.", "Use Schedule to review linked records. Edits and navigation away from Session inputs end the clock check."],
+          ["Read a simulation", "Choose a sample drink in Simulate an intake or pause the clock and move the time cursor.", "Simulation displays elapsed time from the scenario start. The arrow shows the local direction of change.", "Current calculation describes whether the calculator has finished processing your edits."]
+        ] },
         { id: "orientation", title: "Orient the interface before editing", steps: [
           ["Choose the working area", "Use Session for inputs, Exposure for concentration plots, Experience for conditional response hypotheses, Experiments for A/B scenarios and Research for empirical checks. Saved sessions is in the toolbar.", "The selected workspace and its secondary views stay visible above the content.", "Report, Export, Help and Settings are always available in the top toolbar."],
-          ["Choose analytical depth independently", "Use Scientific depth above the workspace. Choose Default, Detailed or Expert according to the controls you need.", "The numerical model and entered scenario are retained.", "An experienced user can choose Expert and retain comfortable spacing and concise explanations."],
+          ["Choose analytical depth independently", "Use View above the workspace. Choose Quick check, Detailed or Expert according to the controls you need.", "The numerical model and entered scenario are retained.", "An experienced user can choose Expert and retain comfortable spacing and concise explanations."],
           ["Set reading support", "Choose Settings \u2192 Reading. Select Explanation support, Spacing, Text size and Line spacing. Choose Done to close the dialog.", "The interface previews each selection immediately.", "These preferences apply to the interface. They do not edit physiological assumptions or intake amounts."],
           ["Reduce optional context", "Choose Settings \u2192 Reading and enable Focus layout. Open an optional panel when needed. To return, disable Focus layout or reset remembered panels under Profiles.", "Optional panels begin collapsed. Errors, calculation status, units and horizon information remain available.", "Collapsed panels retain their headings. Standard and Focus layouts remember their open panels separately."],
           ["Find an exact control", "Choose Find control, or press Ctrl+K on Windows/Linux or Command+K on macOS. Type a task, parameter name or unit. Select a result.", "A task opens its workspace; a parameter opens its value, units, applicability and supported range.", "A parameter change is applied only after validation and becomes one Undo operation. Escape closes the dialog."],
@@ -12390,7 +12771,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
           ["Add the remaining events", "Repeat intake entry for each distinct consumption period. Review servings, amounts, start times and durations.", "The list contains the complete schedule you intend to calculate.", "Events after the configured horizon require an extended horizon to be observed."],
           ["Wait for a current result", "Automatic recalculation is enabled by default. If you have disabled it, use Update calculation. Wait until the result status is Current calculation.", "The accepted snapshot matches the committed inputs.", "A previous-result or pending label means that a displayed result belongs to an earlier input state."],
           ["Open Session", "Choose Session, then Schedule. Expand Calendar anchor. Read the model-zero anchor and time zone. The observation horizon is available through Exposure \u2192 Edit person.", "Intakes, curves and threshold intervals share one elapsed-time axis.", "The wall-clock labels derive from the saved anchor and time zone."],
-          ["Inspect one time", "Use the input graph slider, or choose Inspect in Exposure. In Exposure tap or drag a curve, move Inspection time, enter elapsed hours, or focus a graph and press arrow keys. Choose Inspect peak for a peak time.", "The shared cursor and both selected-time concentrations move together.", "The current-time marker is a separate clock reference, available under Clock reference and current estimate in Inputs. It may lie outside this hypothetical scenario."],
+          ["Inspect one time", "Use the input graph slider, or choose Inspect in Exposure. In Exposure tap or drag a curve, move Inspection time, enter elapsed hours, or focus a graph and press arrow keys. Choose Inspect peak for a peak time.", "The shared cursor and both selected-time concentrations move together.", "Only the Now badge in Session follows a checked clock. The Time reference shortcut is an independent location in the scenario."],
           ["Understand the BAC ring", "In Inputs expand BAC bands and ring scale. Read the concentration units and the normalisation reference. Open Effects and interpretation for the longer interpretation.", "The ring and input graph remain attached to the accepted simulation.", "Outer fill spans 0 to 0.25 g/dL; inner fill spans 0.25 to 0.40 g/dL. Severity labels are interpretive concentration bands; the ring is not an individual impairment probability."],
           ["Use Exposure on a small screen", "Open Exposure. Read the compact scenario summary above the graphs. Use + Add intake, Edit person, Full input editor or Schedule from that region.", "Primary input actions remain available above the concentration display.", "Full input editing remains in Session, Inputs. The accepted-result label identifies results retained while an edit is pending or invalid."],
           ["Read the units", "Choose Exposure \u2192 Overview. Read BAC and caffeine in the units written beside each plot. Read the selected-time value above each plot and the whole-session peak below it. To change BAC units, choose Settings \u2192 Units.", "You can identify the concentration at the selected time and the maximum across the full horizon.", "A peak time and a selected time refer to different questions."],
@@ -12600,7 +12981,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     const field = (label, key, options) => /* @__PURE__ */ h("label", { className: "v15-field" }, label, /* @__PURE__ */ h("select", { value: p[key], onChange: (e) => set(key, key === "textSize" ? Number(e.target.value) : e.target.value) }, options.map(([v, l]) => /* @__PURE__ */ h("option", { key: v, value: v }, l))));
     const check = (label, key) => /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: p[key], onChange: (e) => set(key, e.target.checked) }), label);
     const setting = (key, value2) => bridge.store.field("settings", { ...bridge.store.state.presentation, [key]: value2 });
-    return /* @__PURE__ */ h(Dialog, { title: "Interface preferences", onClose, wide: true }, /* @__PURE__ */ h("p", { className: "v160-help" }, "Changes preview immediately. Scientific depth, explanation support and spacing can be selected independently."), /* @__PURE__ */ h("div", { className: "v160-settings-tabs", role: "group", "aria-label": "Preference categories" }, ["Reading", "Appearance", "Interaction", "Units", "Profiles"].map((t) => /* @__PURE__ */ h(Button, { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))), tab === "Reading" && /* @__PURE__ */ h("section", { "aria-label": "Reading preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Scientific depth", /* @__PURE__ */ h("select", { value: state.presentation.detailMode, onChange: (e) => controller.setDetailMode(e.target.value) }, /* @__PURE__ */ h("option", { value: "default" }, "Default"), /* @__PURE__ */ h("option", { value: "detailed" }, "Detailed"), /* @__PURE__ */ h("option", { value: "expert" }, "Expert"))), field("Explanation support", "explanations", [["concise", "Concise"], ["expanded", "Expanded"], ["guided", "Step-by-step support"]]), field("Spacing", "density", [["comfortable", "Comfortable"], ["compact", "Compact"]]), field("Text size", "textSize", [[16, "Standard \xB7 16 px"], [18, "Large \xB7 18 px"], [20, "Larger \xB7 20 px"]]), field("Line spacing", "lineSpacing", [["standard", "Standard"], ["relaxed", "Relaxed"]])), check("Focus layout: collapse optional context", "focus"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Focus layout preserves calculation status, errors, units and result scope. Browser zoom remains available."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("reading") }, "Reset reading preferences")), tab === "Appearance" && /* @__PURE__ */ h("section", { "aria-label": "Appearance preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, field("Colour theme", "theme", themes), field("Chart traces", "palette", [["standard", "Distinct colour and line pattern"], ["restrained", "Restrained colour and line pattern"]]), field("Concentration layout", "chartLayout", [["stacked", "Aligned separate plots"], ["overlay", "Overlay with two labelled scales"]])), check("Enhanced interface contrast", "contrast"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Plot identities and units remain consistent across themes. Additional palettes from previous releases remain selectable."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("appearance") }, "Reset appearance preferences")), tab === "Interaction" && /* @__PURE__ */ h("section", { "aria-label": "Interaction preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, field("Interface motion", "motion", [["system", "Follow device preference"], ["reduced", "Reduce motion"]]), field("Routine notifications", "notifications", [["quiet", "Quiet"], ["all", "Show confirmations"]])), /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: state.presentation.autoRecalculate, onChange: (e) => setting("autoRecalculate", e.target.checked) }), "Recalculate automatically after committed edits"), /* @__PURE__ */ h("p", { className: "v160-help" }, "With automatic recalculation off, choose Update calculation after editing. Previous results remain explicitly labelled."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("interaction") }, "Reset interaction preferences"), /* @__PURE__ */ h("div", { className: "v160-disclosure" }, /* @__PURE__ */ h("h3", null, "Installation and updates"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Offline status: ", offline.status, ". ", offline.message), /* @__PURE__ */ h("div", { className: "v15-actions" }, offline.prompt && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.install()) }, "Install app"), offline.registration && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.check()) }, "Check for update"), offline.waiting && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.activate()) }, "Save session and update")))), tab === "Units" && /* @__PURE__ */ h("section", { "aria-label": "Unit preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "BAC display", /* @__PURE__ */ h("select", { value: state.presentation.bacDisplayUnit, onChange: (e) => setting("bacDisplayUnit", e.target.value) }, ["g/dL", "% BAC", "g/L", "permille"].map((u) => /* @__PURE__ */ h("option", { key: u, value: u }, u === "permille" ? "\u2030" : u)))), /* @__PURE__ */ h("label", { className: "v15-field" }, "Body and volume units", /* @__PURE__ */ h("select", { value: state.presentation.unitDisplay, onChange: (e) => setting("unitDisplay", e.target.value) }, /* @__PURE__ */ h("option", { value: "metric" }, "Metric"), /* @__PURE__ */ h("option", { value: "metric-plus-imperial" }, "Metric + imperial reference"))), /* @__PURE__ */ h("label", { className: "v15-field" }, "Time display", /* @__PURE__ */ h("select", { value: state.presentation.timeDisplayMode, onChange: (e) => setting("timeDisplayMode", e.target.value) }, /* @__PURE__ */ h("option", { value: "elapsed" }, "Elapsed time"), /* @__PURE__ */ h("option", { value: "clock" }, "Calendar and elapsed time")))), /* @__PURE__ */ h("p", { className: "v160-help" }, "Interactive BAC values follow this selection. Numerical exports and frozen reports declare their own canonical units. Change model zero and time zone in Session \u2192 Schedule."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("units") }, "Reset unit preferences")), tab === "Profiles" && /* @__PURE__ */ h("section", { "aria-label": "Interface profiles" }, /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h(Button, { onClick: () => {
+    return /* @__PURE__ */ h(Dialog, { title: "Interface preferences", onClose, wide: true }, /* @__PURE__ */ h("p", { className: "v160-help" }, "Changes preview immediately. Scientific depth, explanation support and spacing can be selected independently."), /* @__PURE__ */ h("div", { className: "v160-settings-tabs", role: "group", "aria-label": "Preference categories" }, ["Reading", "Appearance", "Interaction", "Units", "Profiles"].map((t) => /* @__PURE__ */ h(Button, { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))), tab === "Reading" && /* @__PURE__ */ h("section", { "aria-label": "Reading preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Scientific depth", /* @__PURE__ */ h("select", { value: state.presentation.detailMode, onChange: (e) => controller.setDetailMode(e.target.value) }, /* @__PURE__ */ h("option", { value: "default" }, "Quick check"), /* @__PURE__ */ h("option", { value: "detailed" }, "Detailed"), /* @__PURE__ */ h("option", { value: "expert" }, "Expert"))), field("Explanation support", "explanations", [["concise", "Concise"], ["expanded", "Expanded"], ["guided", "Step-by-step support"]]), field("Spacing", "density", [["comfortable", "Comfortable"], ["compact", "Compact"]]), field("Text size", "textSize", [[16, "Standard \xB7 16 px"], [18, "Large \xB7 18 px"], [20, "Larger \xB7 20 px"]]), field("Line spacing", "lineSpacing", [["standard", "Standard"], ["relaxed", "Relaxed"]])), check("Focus layout: collapse optional context", "focus"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Focus layout preserves calculation status, errors, units and result scope. Browser zoom remains available."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("reading") }, "Reset reading preferences")), tab === "Appearance" && /* @__PURE__ */ h("section", { "aria-label": "Appearance preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, field("Colour theme", "theme", themes), field("Chart traces", "palette", [["standard", "Distinct colour and line pattern"], ["restrained", "Restrained colour and line pattern"]]), field("Concentration layout", "chartLayout", [["stacked", "Aligned separate plots"], ["overlay", "Overlay with two labelled scales"]])), check("Enhanced interface contrast", "contrast"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Plot identities and units remain consistent across themes. Additional palettes from previous releases remain selectable."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("appearance") }, "Reset appearance preferences")), tab === "Interaction" && /* @__PURE__ */ h("section", { "aria-label": "Interaction preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, field("Interface motion", "motion", [["system", "Follow device preference"], ["reduced", "Reduce motion"]]), field("Routine notifications", "notifications", [["quiet", "Quiet"], ["all", "Show confirmations"]])), /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: state.presentation.autoRecalculate, onChange: (e) => setting("autoRecalculate", e.target.checked) }), "Recalculate automatically after committed edits"), /* @__PURE__ */ h("p", { className: "v160-help" }, "With automatic recalculation off, choose Update calculation after editing. Previous results remain explicitly labelled."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("interaction") }, "Reset interaction preferences"), /* @__PURE__ */ h("div", { className: "v160-disclosure" }, /* @__PURE__ */ h("h3", null, "Installation and updates"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Offline status: ", offline.status, ". ", offline.message), /* @__PURE__ */ h("div", { className: "v15-actions" }, offline.prompt && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.install()) }, "Install app"), offline.registration && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.check()) }, "Check for update"), offline.waiting && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.activate()) }, "Save session and update")))), tab === "Units" && /* @__PURE__ */ h("section", { "aria-label": "Unit preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "BAC display", /* @__PURE__ */ h("select", { value: state.presentation.bacDisplayUnit, onChange: (e) => setting("bacDisplayUnit", e.target.value) }, ["g/dL", "% BAC", "g/L", "permille"].map((u) => /* @__PURE__ */ h("option", { key: u, value: u }, u === "permille" ? "\u2030" : u)))), /* @__PURE__ */ h("label", { className: "v15-field" }, "Body and volume units", /* @__PURE__ */ h("select", { value: state.presentation.unitDisplay, onChange: (e) => setting("unitDisplay", e.target.value) }, /* @__PURE__ */ h("option", { value: "metric" }, "Metric"), /* @__PURE__ */ h("option", { value: "metric-plus-imperial" }, "Metric + imperial reference"))), /* @__PURE__ */ h("label", { className: "v15-field" }, "Time display", /* @__PURE__ */ h("select", { value: state.presentation.timeDisplayMode, onChange: (e) => setting("timeDisplayMode", e.target.value) }, /* @__PURE__ */ h("option", { value: "elapsed" }, "Elapsed time"), /* @__PURE__ */ h("option", { value: "clock" }, "Calendar and elapsed time")))), /* @__PURE__ */ h("p", { className: "v160-help" }, "Interactive BAC values follow this selection. Numerical exports and frozen reports declare their own canonical units. Change model zero and time zone in Session \u2192 Schedule."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("units") }, "Reset unit preferences")), tab === "Profiles" && /* @__PURE__ */ h("section", { "aria-label": "Interface profiles" }, /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h(Button, { onClick: () => {
       preferences.set({ explanations: "concise", focus: true, density: "comfortable", motion: "reduced" });
       controller.setDetailMode("expert");
       setMessage("Expert focus profile applied.");
@@ -13284,7 +13665,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
         document.body.dataset.v160Page = place.view;
         document.body.dataset.v21State = calc.kind;
         delete document.body.dataset.v15Workspace;
-        document.title = place.title + " \xB7 PK/PD Sandbox v3.0.0";
+        document.title = place.title + " \xB7 PK/PD Sandbox v3.1.0";
       }, [prefs, systemDark, native, place.view, place.title, calc.kind]);
       React.useEffect(() => {
         const fn = (e) => {
@@ -13325,7 +13706,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
         setParameter2(e);
         setDialog("parameter");
       };
-      const exportSession = () => action(() => download("pkpd-session-v3.0.0.json", JSON.stringify(controller.project(true), null, 2)), "Session JSON prepared.");
+      const exportSession = () => action(() => download("pkpd-session-v3.1.0.json", JSON.stringify(controller.project(true), null, 2)), "Session JSON prepared.");
       const status2 = offline.status === "ready" ? offline.online ? "Offline ready" : "Offline \xB7 cached release" : offline.status === "standalone" ? "Standalone build" : offline.status === "failed" ? "Offline setup unavailable" : "Preparing offline cache";
       const notification = controller.notice, showNotification = notification && (notification.kind === "error" || prefs.notifications === "all");
       const group = navGroup(place), subnav = subRoutes(group);
@@ -13344,11 +13725,11 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       return /* @__PURE__ */ h("div", { className: "v160-app", "data-depth": depth, "data-group": group }, /* @__PURE__ */ h("a", { className: "v160-skip", href: "#main-content", onClick: (e) => {
         e.preventDefault();
         document.getElementById("main-content")?.focus();
-      } }, "Skip to workspace"), /* @__PURE__ */ h("header", { className: "v160-header" }, /* @__PURE__ */ h("div", { className: "v160-brand" }, /* @__PURE__ */ h("a", { href: "#calculate", "aria-label": "PK/PD Sandbox session home" }, /* @__PURE__ */ h("span", { className: "v160-mark", "aria-hidden": "true" }, "pk"), /* @__PURE__ */ h("span", null, "PK/PD Sandbox ", /* @__PURE__ */ h("small", null, "3.0.0"))), /* @__PURE__ */ h("span", { className: "v160-session-name", title: state.document.title }, state.document.title || "Untitled session")), /* @__PURE__ */ h("div", { className: "v160-header-actions" }, /* @__PURE__ */ h(Button, { "aria-label": "Find a control or parameter", onClick: () => setDialog("search") }, /* @__PURE__ */ h("span", { "aria-hidden": "true" }, "\u2315"), " Find", /* @__PURE__ */ h("span", { className: "v26-long" }, " control"), " ", /* @__PURE__ */ h("kbd", null, "Ctrl K")), /* @__PURE__ */ h("a", { className: "v26-saved", href: "#session/projects", "aria-current": place.group === "saved" ? "page" : void 0, "aria-label": "Saved sessions" }, "Saved", /* @__PURE__ */ h("span", { className: "v26-long" }, " sessions")), /* @__PURE__ */ h(Button, { onClick: () => navigate("session", "report") }, "Report"), /* @__PURE__ */ h("details", { className: "v160-document-menu" }, /* @__PURE__ */ h("summary", null, "Export"), /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("button", { type: "button", disabled: !controller.canSave(), onClick: exportSession }, "Session JSON"), /* @__PURE__ */ h("a", { href: "#export" }, "Analytical data"), /* @__PURE__ */ h("a", { href: "./standalone-v3.0.0.html", download: true }, "Standalone HTML"))), /* @__PURE__ */ h(Button, { onClick: () => navigate("help", depth) }, "Help"), /* @__PURE__ */ h(Button, { onClick: () => setDialog("settings") }, "Settings"))), /* @__PURE__ */ h("div", { className: "v160-navigation" }, /* @__PURE__ */ h(WorkspaceNav, { group }), /* @__PURE__ */ h("div", { className: "v160-view-controls" }, /* @__PURE__ */ h("div", { className: "v160-undo-controls", role: "group", "aria-label": "Editing history" }, /* @__PURE__ */ h(Button, { "aria-label": "Undo committed scenario edit", "aria-disabled": !controller.history.canUndo, onClick: () => {
+      } }, "Skip to workspace"), /* @__PURE__ */ h("header", { className: "v160-header" }, /* @__PURE__ */ h("div", { className: "v160-brand" }, /* @__PURE__ */ h("a", { href: "#calculate", "aria-label": "PK/PD Sandbox session home" }, /* @__PURE__ */ h("span", { className: "v160-mark", "aria-hidden": "true" }, "pk"), /* @__PURE__ */ h("span", null, "PK/PD Sandbox ", /* @__PURE__ */ h("small", null, "3.1.0"))), /* @__PURE__ */ h("span", { className: "v160-session-name", title: state.document.title }, state.document.title || "Untitled session")), /* @__PURE__ */ h("div", { className: "v160-header-actions" }, /* @__PURE__ */ h(Button, { "aria-label": "Find a control or parameter", onClick: () => setDialog("search") }, /* @__PURE__ */ h("span", { "aria-hidden": "true" }, "\u2315"), " Find", /* @__PURE__ */ h("span", { className: "v26-long" }, " control"), " ", /* @__PURE__ */ h("kbd", null, "Ctrl K")), /* @__PURE__ */ h("a", { className: "v26-saved", href: "#session/projects", "aria-current": place.group === "saved" ? "page" : void 0, "aria-label": "Saved sessions" }, "Saved", /* @__PURE__ */ h("span", { className: "v26-long" }, " sessions")), /* @__PURE__ */ h(Button, { onClick: () => navigate("session", "report") }, "Report"), /* @__PURE__ */ h("details", { className: "v160-document-menu" }, /* @__PURE__ */ h("summary", null, "Export"), /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("button", { type: "button", disabled: !controller.canSave(), onClick: exportSession }, "Session JSON"), /* @__PURE__ */ h("a", { href: "#export" }, "Analytical data"), /* @__PURE__ */ h("a", { href: "./standalone-v3.1.0.html", download: true }, "Standalone HTML"))), /* @__PURE__ */ h(Button, { onClick: () => navigate("help", depth) }, "Help"), /* @__PURE__ */ h(Button, { onClick: () => setDialog("settings") }, "Settings"))), /* @__PURE__ */ h("div", { className: "v160-navigation" }, /* @__PURE__ */ h(WorkspaceNav, { group }), /* @__PURE__ */ h("div", { className: "v160-view-controls" }, /* @__PURE__ */ h("div", { className: "v160-undo-controls", role: "group", "aria-label": "Editing history" }, /* @__PURE__ */ h(Button, { "aria-label": "Undo committed scenario edit", "aria-disabled": !controller.history.canUndo, onClick: () => {
         if (controller.history.canUndo) action(() => controller.undo());
       } }, "\u21B6 ", /* @__PURE__ */ h("span", null, "Undo")), /* @__PURE__ */ h(Button, { "aria-label": "Redo committed scenario edit", "aria-disabled": !controller.history.canRedo, onClick: () => {
         if (controller.history.canRedo) action(() => controller.redo());
-      } }, "\u21B7 ", /* @__PURE__ */ h("span", null, "Redo"))), /* @__PURE__ */ h("label", { title: "Default: core inputs and results. Detailed: assumptions and timing. Expert: numerical configuration and provenance. All levels use the same calculation." }, "Scientific depth", /* @__PURE__ */ h("select", { "aria-label": "Scientific depth", value: depth, onChange: (e) => controller.setDetailMode(e.target.value) }, /* @__PURE__ */ h("option", { value: "default" }, "Default"), /* @__PURE__ */ h("option", { value: "detailed" }, "Detailed"), /* @__PURE__ */ h("option", { value: "expert" }, "Expert"))))), /* @__PURE__ */ h("main", { id: "main-content", tabIndex: "-1" }, /* @__PURE__ */ h("div", { className: "v160-page-heading" }, /* @__PURE__ */ h("h1", { tabIndex: "-1" }, place.title), subnav.length > 0 && /* @__PURE__ */ h("nav", { "aria-label": group === "session" ? "Session views" : group === "compare" ? "Comparison views" : group === "research" ? "Scientific workbench views" : group === "experience" ? "Experience views" : "Analysis views" }, subnav.map(([label, route, view]) => /* @__PURE__ */ h("a", { key: label, href: "#" + route + (view ? "/" + view : ""), "aria-current": (route === "session" ? place.view === view : route === "explore" ? state.presentation.selectedWorkspace === route && state.presentation.exploreView === view : routeActive(state, route, view)) ? "page" : void 0 }, label)))), /* @__PURE__ */ h(Orientation, { state, place }, /* @__PURE__ */ h(CalculationState, { state, scope: place.view === "experiment" ? "Main scenario" : void 0 })), place.view === "inputs" && /* @__PURE__ */ h(QuickExposure, { state }), place.view === "inputs" && calc.kind !== "current" && /* @__PURE__ */ h(ModelContext, { inputMode: true }), showNotification && /* @__PURE__ */ h("div", { className: "v160-feedback " + notification.kind, role: notification.kind === "error" ? "alert" : "status" }, /* @__PURE__ */ h("span", null, notification.text), /* @__PURE__ */ h("button", { type: "button", "aria-label": "Dismiss message", onClick: () => {
+      } }, "\u21B7 ", /* @__PURE__ */ h("span", null, "Redo"))), /* @__PURE__ */ h(DepthChoice, { depth }))), /* @__PURE__ */ h("main", { id: "main-content", tabIndex: "-1" }, /* @__PURE__ */ h("div", { className: "v160-page-heading" }, /* @__PURE__ */ h("h1", { tabIndex: "-1" }, place.title), subnav.length > 0 && /* @__PURE__ */ h("nav", { "aria-label": group === "session" ? "Session views" : group === "compare" ? "Comparison views" : group === "research" ? "Scientific workbench views" : group === "experience" ? "Experience views" : "Analysis views" }, subnav.map(([label, route, view]) => /* @__PURE__ */ h("a", { key: label, href: "#" + route + (view ? "/" + view : ""), "aria-current": (route === "session" ? place.view === view : route === "explore" ? state.presentation.selectedWorkspace === route && state.presentation.exploreView === view : routeActive(state, route, view)) ? "page" : void 0 }, label)))), /* @__PURE__ */ h(Orientation, { state, place }, /* @__PURE__ */ h(CalculationState, { state, scope: place.view === "experiment" ? "Main scenario" : void 0 })), place.view === "inputs" && /* @__PURE__ */ h(SessionReadout, { state, Trace }), place.view === "inputs" && calc.kind !== "current" && /* @__PURE__ */ h(ModelContext, { inputMode: true }), showNotification && /* @__PURE__ */ h("div", { className: "v160-feedback " + notification.kind, role: notification.kind === "error" ? "alert" : "status" }, /* @__PURE__ */ h("span", null, notification.text), /* @__PURE__ */ h("button", { type: "button", "aria-label": "Dismiss message", onClick: () => {
         controller.notice = null;
         controller.emit();
       } }, "\xD7")), !showNotification && notification && /* @__PURE__ */ h("span", { className: "v160-sr", role: "status" }, notification.text), offline.waiting && /* @__PURE__ */ h("div", { className: "v160-update" }, /* @__PURE__ */ h("span", null, "An application update is ready."), /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.activate()) }, "Save session and update")), native && /* @__PURE__ */ h("div", { className: "v160-workspace v15-main", "data-detail-mode": depth }, place.view === "models" ? /* @__PURE__ */ h(ModelLab, null) : group === "experience" ? /* @__PURE__ */ h(Experience, { view: place.view }) : place.view === "overview" ? /* @__PURE__ */ h(Overview, { onAdd: add, onEditPerson: person, onEditIntake: edit }) : place.view === "timeline" ? /* @__PURE__ */ h(V15Timeline, null) : place.view === "observations" ? /* @__PURE__ */ h(Observations, null) : ["calibration", "uncertainty", "validation", "evidence"].includes(place.view) ? /* @__PURE__ */ h(ScienceWorkspace, { view: place.view }) : place.view === "explain" ? /* @__PURE__ */ h(V15Explain, null) : place.view === "experiment" ? /* @__PURE__ */ h(ExperimentalWorkbench, null) : place.view === "compare" ? /* @__PURE__ */ h(V15Comparison, null) : place.view === "projects" ? /* @__PURE__ */ h(V15Projects, null) : place.view === "report" ? /* @__PURE__ */ h(V15Report, null) : place.view === "parameters" ? /* @__PURE__ */ h(Parameters, { onParameter: param }) : /* @__PURE__ */ h(V15Help, null)), /* @__PURE__ */ h("div", { className: "v160-legacy-slot", hidden: native }, legacy), place.view === "inputs" && calc.kind === "current" && /* @__PURE__ */ h(ModelContext, { inputMode: true })), /* @__PURE__ */ h("footer", { className: "v160-footer" }, /* @__PURE__ */ h("span", null, "Educational model \xB7 modelled concentrations and heuristic response indices"), /* @__PURE__ */ h("span", null, status2, controller.recoveryEnabled ? " \xB7 recovery " + controller.storageStatus : ""), /* @__PURE__ */ h("button", { type: "button", className: "v160-link", onClick: () => bridge.openSurface("about") }, "Model sources and release identity")), dialog === "search" && /* @__PURE__ */ h(SearchDialog, { onClose: close, onParameter: param, onAdd: add, onPerson: person }), dialog === "settings" && /* @__PURE__ */ h(PreferencesDialog, { onClose: close }), dialog === "intake" && /* @__PURE__ */ h(IntakeDialog, { event, onClose: close }), dialog === "person" && /* @__PURE__ */ h(PersonDialog, { onClose: close }), dialog === "parameter" && parameter && /* @__PURE__ */ h(ParameterDialog, { entry: parameter, onClose: close }));
@@ -46345,6 +46726,7 @@ function nee({
   }) : null;
 }
 function wB({
+  concentrationOnly = false,
   bacGdL: e,
   titleId: t,
   title: n
@@ -46367,7 +46749,7 @@ function wB({
     "aria-labelledby": t,
     children: [r.jsx("title", {
       id: t,
-      children: `${n}. Modelled BAC ${Number(e).toPrecision(5)} g/dL; interpretive severity tier ${s.label}. ${c}. Outer scale 0 to 0.25 g/dL; inner scale 0.25 to 0.40 g/dL. Concentration bands are heuristic, with individual effects uncertain.${l ? ` Extraordinary output cue: ${l.cue}.` : ""}`
+      children: concentrationOnly ? n : `${n}. Modelled BAC ${Number(e).toPrecision(5)} g/dL; interpretive severity tier ${s.label}. ${c}. Outer scale 0 to 0.25 g/dL; inner scale 0.25 to 0.40 g/dL. Concentration bands are heuristic, with individual effects uncertain.${l ? ` Extraordinary output cue: ${l.cue}.` : ""}`
     }), r.jsx(nee, {
       sentinel: l
     }), r.jsx("circle", {
@@ -46419,6 +46801,7 @@ function SB({
   });
 }
 function aee({
+  concentrationOnly = false,
   bacGdL: e,
   label: t,
   className: n = ""
@@ -46434,14 +46817,15 @@ function aee({
     "data-bac-tier": l.id,
     "data-bac-sentinel": c?.id,
     children: [r.jsx(wB, {
+      concentrationOnly,
       bacGdL: e,
       titleId: a,
       title: t ?? s.label
     }), r.jsx("span", {
       className: "bac-ring-tier-label",
       "aria-hidden": "true",
-      children: l.label
-    }), r.jsx("i", {
+      children: concentrationOnly ? "BAC" : l.label
+    }), (!concentrationOnly || c) && r.jsx("i", {
       className: "bac-ring-tier-cue",
       "aria-hidden": "true",
       children: c?.glyph ?? CB[l.id]
@@ -52779,7 +53163,7 @@ function CN({
           children: "Intake"
         }), r.jsx("h2", {
           id: "intake-step-title",
-          children: "Intake"
+          children: e.length ? "Intake" : "Simulate an intake"
         })]
       }), k === "error" && r.jsx("span", {
         className: "status-chip error",
@@ -54350,7 +54734,7 @@ function vte({
           children: "Estimate"
         }), r.jsx("h2", {
           id: "preview-title",
-          children: "Modeled result"
+          children: d ? "Previous calculation" : "Modeled result"
         })]
       }), d && r.jsx("span", {
         className: "status-chip warning",
@@ -54368,8 +54752,8 @@ function vte({
         }), r.jsx("strong", {
           children: t.selectedTimeLabel
         }), r.jsx("span", {
-          children: t.exposureRelationship
-        }), !b && r.jsxs("b", {
+          children: d ? "Previous inputs" : f === "quick" ? "Model estimate" : t.exposureRelationship
+        }), f !== "quick" && !b && r.jsxs("b", {
           children: ["Heuristic band: ", x.label]
         })]
       }), b ? r.jsxs("div", {
@@ -54397,15 +54781,16 @@ function vte({
         children: [r.jsxs("div", {
           className: "selected-bac-value",
           children: [r.jsxs("span", {
-            children: ["Selected BAC · ", t.bacDirectionLabel]
+            children: ["Selected BAC", f === "quick" ? "" : " · " + t.bacDirectionLabel]
           }), r.jsx("strong", {
             children: t.bacDisplay
-          }), r.jsx("h3", {
+          }), f !== "quick" && r.jsx("h3", {
             children: t.headline
           })]
         }), r.jsx(aee, {
           bacGdL: t.bacValueGdL,
-          label: `${t.bacDisplay}; ${t.bacBand.label}; ${t.bacDirectionLabel}`
+          concentrationOnly: f === "quick",
+          label: f === "quick" ? "Estimated BAC " + t.bacDisplay + ". Individual effects are uncertain." : `${t.bacDisplay}; ${t.bacBand.label}; ${t.bacDirectionLabel}`
         })]
       }), w && r.jsx(SB, {
         sentinel: w
@@ -54416,7 +54801,7 @@ function vte({
             children: "Peak BAC"
           }), r.jsxs("dd", {
             children: [t.peakBAC.display, r.jsxs("small", {
-              children: [t.peakBAC.timeLabel, " · ", t.peakBAC.severityTier.label]
+              children: [t.peakBAC.timeLabel, f === "quick" ? "" : " · " + t.peakBAC.severityTier.label]
             })]
           })]
         }), e.exposure.caffeinePresent && r.jsxs("div", {
@@ -54449,12 +54834,12 @@ function vte({
       showInspector: !1,
       title: "Selected-time concentration preview",
       detail: f
-    }), !b && r.jsxs("details",{className:"v21-ring-reference",children:[r.jsx("summary",{children:"BAC bands and ring scale"}),r.jsx(V15Integration.RingGuide,{}),r.jsx(pte,{current:t.bacValueGdL,peak:t.peakBAC.valueGdL})]}), r.jsxs("details",{className:"v21-clock-reference",children:[r.jsx("summary",{children:"Clock reference and current estimate"}),p]}), r.jsx("p", {
+    }), !b && r.jsxs("details",{className:"v21-ring-reference",children:[r.jsx("summary",{children:"BAC bands and ring scale"}),r.jsx(V15Integration.RingGuide,{}),r.jsx(pte,{current:t.bacValueGdL,peak:t.peakBAC.valueGdL})]}), r.jsxs("details",{className:"v21-clock-reference",children:[r.jsx("summary",{children:"Session clock and time reference"}),p]}), r.jsx("p", {
       className: "sr-only",
       role: "status",
       "aria-live": "polite",
       "aria-atomic": "true",
-      children: t.accessibleAnnouncement
+      children: f === "quick" ? "Model estimate at " + t.selectedTimeLabel + (b ? "" : ", BAC " + t.bacDisplay) + (e.exposure.caffeinePresent ? ", caffeine " + t.caffeineDisplay : "") : t.accessibleAnnouncement
     }), r.jsx("button", {
       type: "button",
       className: "primary-button open-results-button",
@@ -54821,7 +55206,7 @@ function Cte(e, t, n) {
 function Oj(e, t) {
   return !Number.isFinite(e) || !Number.isFinite(t) || t < 0 ? {
     status: "invalid",
-    message: "Current estimate is unavailable."
+    message: "Time reference is unavailable."
   } : e < 0 ? {
     status: "before",
     message: `The modeled session begins in ${Ce(Math.abs(e))}.`
@@ -54830,7 +55215,7 @@ function Oj(e, t) {
     message: `Current time is ${Ce(e - t)} beyond the modeled horizon.`
   } : {
     status: "inside",
-    message: `Current estimate is ${Ce(e)} within the modeled horizon.`
+    message: `Time reference is ${Ce(e)} within the modeled horizon.`
   };
 }
 function Vf(e, t, n) {
@@ -54879,7 +55264,7 @@ function wte({
           children: "Time reference"
         }), r.jsx("h3", {
           id: "time-reference-title",
-          children: "Current estimate"
+          children: "Time reference"
         })]
       }), r.jsx("span", {
         className: `reference-status ${s.status}`,
@@ -54888,7 +55273,7 @@ function wte({
     }), r.jsxs("div", {
       className: "segmented-control time-reference-modes",
       role: "group",
-      "aria-label": "Current estimate reference mode",
+      "aria-label": "Time reference mode",
       children: [r.jsx("button", {
         type: "button",
         "aria-pressed": e.timeDisplayMode === "elapsed",
@@ -55017,7 +55402,7 @@ function Ste({
 }) {
   const f = e.solver.outputStepMin / 60,
     h = n && a.status === "inside" ? Uu(e, n.timeH).point : null,
-    p = h ? `Current estimate, ${Ce(n.timeH)}, BAC ${ke(h.bacGdL, 3)} g/dL, caffeine ${ke(h.caffeineMgL, 2)} mg/L` : `Current estimate, ${a.message}`;
+    p = h ? `Time reference, ${Ce(n.timeH)}, BAC ${ke(h.bacGdL, 3)} g/dL, caffeine ${ke(h.caffeineMgL, 2)} mg/L` : `Time reference, ${a.message}`;
   return r.jsxs("div", {
     className: `time-shortcuts ${d}`.trim(),
     role: "group",
@@ -55029,7 +55414,7 @@ function Ste({
       title: p,
       onClick: s,
       children: [r.jsx("span", {
-        children: "Current estimate"
+        children: "Time reference"
       }), r.jsx("small", {
         children: n ? Ce(n.timeH) : "Unavailable"
       })]
@@ -60662,7 +61047,7 @@ function Ane() {
         label: "a",
         timeH: -2
       }
-    })?.timeH === -.5 && Date.parse(zB("2026-01-01T10:00:00Z", 2, -1)) === Date.parse("2026-01-01T13:00:00Z"), "Elapsed historical reference and preserved first-instant rebinding."), Se("v0.8.5 horizon and shortcuts", () => Oj(-.1, 24).status === "before" && Oj(24.1, 24).status === "after" && Vf(2, 2.04, .1) && !Vf(2, 2.06, .1), "Outside-horizon status is explicit; pressed tolerance is half the output interval."), Se("v0.8.5 structured account", () => !!(B?.pkStateSentence && B.subjectiveSentence && B.functionalSentence && B.expressionSentence && B.trajectorySentence && B.selectedClauseIds.includes(`presentation.severity.${B.severityTierId}`)), B?.compactAccount ?? "no presentation"), Se("v0.8.4 presentation numerical invariance", () => JSON.stringify(l.analysisPoints) === f, "Selected-time composition leaves canonical numerical arrays unchanged."), Se("v1.0 release identity", () => Vi === "3.0.0" && qt.appVersion === Vi && (typeof document > "u" || document.title.includes(Vi)) && (typeof document > "u" || !document.querySelector(".metadata-panel .status-pill") || document.querySelector(".metadata-panel .status-pill").textContent.trim() === `v${qt.appVersion}`), `app ${qt.appVersion}; title ${typeof document > "u" ? "unavailable" : document.title}`), Se("v1.0 scope declaration", () => iN.toString().includes("Scope and intended use") && iN.toString().includes("A modelled BAC threshold crossing represents a numerical property of the simulated trajectory."), "Canonical educational/sandbox scope is present in About."), Se("v1.0 BAC-reference vocabulary", () => kJ(0, .01) === "Below vehicle reference threshold" && kJ(.02, .01) === "At or above vehicle reference threshold" && !kJ.toString().includes(["vehicle", "warning"].join("-")) && !PJ.toString().includes(["vehicle", "warning"].join(" ")), `${kJ(0, .01)} / ${kJ(.02, .01)}`), Se("v1.0.1 retained scientific contracts", () => qt.scenarioSchemaVersion === "0.8.2" && qt.modelEngineVersion === "0.4.4" && qt.constantsVersion === "0.3.0" && qt.presetSetVersion === "0.4.2" && qt.behaviouralModelVersion === "0.6.0" && qt.behaviouralCoefficientVersion === "0.6.0" && qt.behaviouralAxisRegistryVersion === "0.6.0" && qt.behaviouralInteractionRegistryVersion === "0.6.0" && qt.behaviouralCoefficientRegistryVersion === "0.6.0" && qt.behaviouralNarrativeVersion === "0.6.0" && qt.bacPhenotypeRegistryVersion === "0.3.0" && qt.bacSeverityRegistryVersion === "0.3.1", `schema ${qt.scenarioSchemaVersion}; engine ${qt.modelEngineVersion}; constants ${qt.constantsVersion}; behaviour ${qt.behaviouralModelVersion}`), Se("v1.0 release copy excludes affirmative clearance", () => { const q = [kJ(0, .01), kJ(.02, .01), PJ(0, .08), PJ(.1, .08), iN.toString()].join(" ").toLowerCase(), Ne = [["safe", "to", "drive"], ["legal", "to", "drive"], ["fit", "to", "drive"]].map(ce => ce.join(" ")); return Ne.every(ce => !q.includes(ce)); }, "No affirmative driving-clearance phrase is emitted by the audited release surfaces.")],
+    })?.timeH === -.5 && Date.parse(zB("2026-01-01T10:00:00Z", 2, -1)) === Date.parse("2026-01-01T13:00:00Z"), "Elapsed historical reference and preserved first-instant rebinding."), Se("v0.8.5 horizon and shortcuts", () => Oj(-.1, 24).status === "before" && Oj(24.1, 24).status === "after" && Vf(2, 2.04, .1) && !Vf(2, 2.06, .1), "Outside-horizon status is explicit; pressed tolerance is half the output interval."), Se("v0.8.5 structured account", () => !!(B?.pkStateSentence && B.subjectiveSentence && B.functionalSentence && B.expressionSentence && B.trajectorySentence && B.selectedClauseIds.includes(`presentation.severity.${B.severityTierId}`)), B?.compactAccount ?? "no presentation"), Se("v0.8.4 presentation numerical invariance", () => JSON.stringify(l.analysisPoints) === f, "Selected-time composition leaves canonical numerical arrays unchanged."), Se("v1.0 release identity", () => Vi === "3.1.0" && qt.appVersion === Vi && (typeof document > "u" || document.title.includes(Vi)) && (typeof document > "u" || !document.querySelector(".metadata-panel .status-pill") || document.querySelector(".metadata-panel .status-pill").textContent.trim() === `v${qt.appVersion}`), `app ${qt.appVersion}; title ${typeof document > "u" ? "unavailable" : document.title}`), Se("v1.0 scope declaration", () => iN.toString().includes("Scope and intended use") && iN.toString().includes("A modelled BAC threshold crossing represents a numerical property of the simulated trajectory."), "Canonical educational/sandbox scope is present in About."), Se("v1.0 BAC-reference vocabulary", () => kJ(0, .01) === "Below vehicle reference threshold" && kJ(.02, .01) === "At or above vehicle reference threshold" && !kJ.toString().includes(["vehicle", "warning"].join("-")) && !PJ.toString().includes(["vehicle", "warning"].join(" ")), `${kJ(0, .01)} / ${kJ(.02, .01)}`), Se("v1.0.1 retained scientific contracts", () => qt.scenarioSchemaVersion === "0.8.2" && qt.modelEngineVersion === "0.4.4" && qt.constantsVersion === "0.3.0" && qt.presetSetVersion === "0.4.2" && qt.behaviouralModelVersion === "0.6.0" && qt.behaviouralCoefficientVersion === "0.6.0" && qt.behaviouralAxisRegistryVersion === "0.6.0" && qt.behaviouralInteractionRegistryVersion === "0.6.0" && qt.behaviouralCoefficientRegistryVersion === "0.6.0" && qt.behaviouralNarrativeVersion === "0.6.0" && qt.bacPhenotypeRegistryVersion === "0.3.0" && qt.bacSeverityRegistryVersion === "0.3.1", `schema ${qt.scenarioSchemaVersion}; engine ${qt.modelEngineVersion}; constants ${qt.constantsVersion}; behaviour ${qt.behaviouralModelVersion}`), Se("v1.0 release copy excludes affirmative clearance", () => { const q = [kJ(0, .01), kJ(.02, .01), PJ(0, .08), PJ(.1, .08), iN.toString()].join(" ").toLowerCase(), Ne = [["safe", "to", "drive"], ["legal", "to", "drive"], ["fit", "to", "drive"]].map(ce => ce.join(" ")); return Ne.every(ce => !q.includes(ce)); }, "No affirmative driving-clearance phrase is emitted by the audited release surfaces.")],
     L = In.filter(q => q.passed).length,
     Pe = In.length - L;
   return {
@@ -62528,7 +62913,7 @@ const V15Integration=PKPDV15.createV15UI({
   V15Integration.controller.restore(frame,'Loaded worked example');
  }
 });
-const V160_PUBLIC=Object.freeze({version:'3.0.0',releaseLabel:'3.0.0',controller:V15Integration.controller,pwa:V15Integration.pwa,preferences:V15Integration.preferences,science:V15Integration.science,experiments:V15Integration.experiments,store:canonicalStore,runtime:simulationRuntime,versions:V2_VERSIONS});
+const V160_PUBLIC=Object.freeze({version:'3.1.0',releaseLabel:'3.1.0',controller:V15Integration.controller,pwa:V15Integration.pwa,preferences:V15Integration.preferences,science:V15Integration.science,experiments:V15Integration.experiments,store:canonicalStore,runtime:simulationRuntime,versions:V2_VERSIONS});
 Object.defineProperty(window,'__PK_SANDBOX_V15__',{value:V160_PUBLIC,enumerable:false});
 Object.defineProperty(window,'__PK_SANDBOX_V160__',{value:V160_PUBLIC,enumerable:false});
 Object.defineProperty(window,'__PK_SANDBOX_V2__',{value:V160_PUBLIC,enumerable:false});
@@ -62553,6 +62938,7 @@ Dee.unshift({version:'2.5.0',summary:'Mechanistic inspection and scientific diag
 Dee.unshift({version:'2.6.0',summary:'Experience, exposure and scientific interpretation.',bullets:['Inspect response hypotheses at a shared time or matched BAC.','Review changes to the situation separately from the intake schedule.','Inspect event-aware compartment states, empirical exposure and fit support.']});
 
 Dee.unshift({version:'3.0.0',summary:'Response history, factorial interpretation and model comparison.',bullets:['Pin selected model outputs and track changes across workspaces.','Inspect paired trajectories, lagged effects, scale limits and trait sensitivity in Experience.','Compare two gastric pools with the unchanged reference in Research.']});
+Dee.unshift({version:'3.1.0',summary:'Three views and an explicit session clock.',bullets:['Log a drink with its time and check the body and food assumptions in Quick check.','Follow absorption, elimination and concentration changes in Detailed.','Step between events and compare input, output and net rates in Expert.']});
 
 let appRoot=null;function mountApplication(){if(appRoot)return;appRoot=sR.createRoot(document.getElementById("root"));appRoot.render(r.jsx(IN.StrictMode, {
   children: r.jsx(IQ, {

@@ -1,4 +1,12 @@
-# Ethanol + Caffeine PK/PD Sandbox 3.0.0
+# Ethanol + Caffeine PK/PD Sandbox 3.1.0
+
+## v3.1 Quick check, Detailed and Expert
+
+Use Log a drink to record an intake or Check now to confirm the times of existing entries. Now follows the device clock while Session inputs are open. Simulation shows a selected scenario time. Estimated blood alcohol can be substantially underestimated and cannot establish fitness to drive.
+
+Detailed adds absorption, elimination and concentration changes. Expert adds signed rates, event navigation and separate five-minute and profile differences in Experience. The pharmacokinetic model is unchanged.
+
+[Open the application](https://pkpd.goturbo.one/) · [Standalone v3.1.0](public/standalone-v3.1.0.html) · [Interface and limitations](docs/V3.1-DESIGN.md)
 
 ## v3.0 integrated PK and response analysis
 
@@ -68,11 +76,11 @@ Help provides action/result/check walkthroughs at Default, Detailed and Expert l
 
 ## Reproducibility and compatibility
 
-Application 3.0.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
+Application 3.1.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
 
 Session wrapper 1.0.0 and legacy scenarios remain importable. Earlier documents receive empty scientific defaults while retaining their scenario. Wrapper 1.1.0 preserves observations, fitting/sampling configuration, applied calibration records and the latest three captured scientific result archives. Imported result archives require recomputation before application. Scientific edits use the existing bounded history; update recovery and named states include them. Frozen reports include captured scientific summaries and provenance, with additional source records at Expert depth.
 
-Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. A self-contained standalone-v2.4.0.html provides local operation; archived standalone releases remain available.
+Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v3.1.0.html supports offline use. Archived standalone releases remain available.
 
 ## Development and tests
 

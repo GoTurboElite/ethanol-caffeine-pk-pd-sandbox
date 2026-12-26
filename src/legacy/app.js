@@ -32985,6 +32985,7 @@ function nee({
   }) : null;
 }
 function wB({
+  concentrationOnly = false,
   bacGdL: e,
   titleId: t,
   title: n
@@ -33007,7 +33008,7 @@ function wB({
     "aria-labelledby": t,
     children: [r.jsx("title", {
       id: t,
-      children: `${n}. Modelled BAC ${Number(e).toPrecision(5)} g/dL; interpretive severity tier ${s.label}. ${c}. Outer scale 0 to 0.25 g/dL; inner scale 0.25 to 0.40 g/dL. Concentration bands are heuristic, with individual effects uncertain.${l ? ` Extraordinary output cue: ${l.cue}.` : ""}`
+      children: concentrationOnly ? n : `${n}. Modelled BAC ${Number(e).toPrecision(5)} g/dL; interpretive severity tier ${s.label}. ${c}. Outer scale 0 to 0.25 g/dL; inner scale 0.25 to 0.40 g/dL. Concentration bands are heuristic, with individual effects uncertain.${l ? ` Extraordinary output cue: ${l.cue}.` : ""}`
     }), r.jsx(nee, {
       sentinel: l
     }), r.jsx("circle", {
@@ -33059,6 +33060,7 @@ function SB({
   });
 }
 function aee({
+  concentrationOnly = false,
   bacGdL: e,
   label: t,
   className: n = ""
@@ -33074,14 +33076,15 @@ function aee({
     "data-bac-tier": l.id,
     "data-bac-sentinel": c?.id,
     children: [r.jsx(wB, {
+      concentrationOnly,
       bacGdL: e,
       titleId: a,
       title: t ?? s.label
     }), r.jsx("span", {
       className: "bac-ring-tier-label",
       "aria-hidden": "true",
-      children: l.label
-    }), r.jsx("i", {
+      children: concentrationOnly ? "BAC" : l.label
+    }), (!concentrationOnly || c) && r.jsx("i", {
       className: "bac-ring-tier-cue",
       "aria-hidden": "true",
       children: c?.glyph ?? CB[l.id]
@@ -39419,7 +39422,7 @@ function CN({
           children: "Intake"
         }), r.jsx("h2", {
           id: "intake-step-title",
-          children: "Intake"
+          children: e.length ? "Intake" : "Simulate an intake"
         })]
       }), k === "error" && r.jsx("span", {
         className: "status-chip error",
@@ -40990,7 +40993,7 @@ function vte({
           children: "Estimate"
         }), r.jsx("h2", {
           id: "preview-title",
-          children: "Modeled result"
+          children: d ? "Previous calculation" : "Modeled result"
         })]
       }), d && r.jsx("span", {
         className: "status-chip warning",
@@ -41008,8 +41011,8 @@ function vte({
         }), r.jsx("strong", {
           children: t.selectedTimeLabel
         }), r.jsx("span", {
-          children: t.exposureRelationship
-        }), !b && r.jsxs("b", {
+          children: d ? "Previous inputs" : f === "quick" ? "Model estimate" : t.exposureRelationship
+        }), f !== "quick" && !b && r.jsxs("b", {
           children: ["Heuristic band: ", x.label]
         })]
       }), b ? r.jsxs("div", {
@@ -41037,15 +41040,16 @@ function vte({
         children: [r.jsxs("div", {
           className: "selected-bac-value",
           children: [r.jsxs("span", {
-            children: ["Selected BAC · ", t.bacDirectionLabel]
+            children: ["Selected BAC", f === "quick" ? "" : " · " + t.bacDirectionLabel]
           }), r.jsx("strong", {
             children: t.bacDisplay
-          }), r.jsx("h3", {
+          }), f !== "quick" && r.jsx("h3", {
             children: t.headline
           })]
         }), r.jsx(aee, {
           bacGdL: t.bacValueGdL,
-          label: `${t.bacDisplay}; ${t.bacBand.label}; ${t.bacDirectionLabel}`
+          concentrationOnly: f === "quick",
+          label: f === "quick" ? "Estimated BAC " + t.bacDisplay + ". Individual effects are uncertain." : `${t.bacDisplay}; ${t.bacBand.label}; ${t.bacDirectionLabel}`
         })]
       }), w && r.jsx(SB, {
         sentinel: w
@@ -41056,7 +41060,7 @@ function vte({
             children: "Peak BAC"
           }), r.jsxs("dd", {
             children: [t.peakBAC.display, r.jsxs("small", {
-              children: [t.peakBAC.timeLabel, " · ", t.peakBAC.severityTier.label]
+              children: [t.peakBAC.timeLabel, f === "quick" ? "" : " · " + t.peakBAC.severityTier.label]
             })]
           })]
         }), e.exposure.caffeinePresent && r.jsxs("div", {
@@ -41089,12 +41093,12 @@ function vte({
       showInspector: !1,
       title: "Selected-time concentration preview",
       detail: f
-    }), !b && r.jsxs("details",{className:"v21-ring-reference",children:[r.jsx("summary",{children:"BAC bands and ring scale"}),r.jsx(V15Integration.RingGuide,{}),r.jsx(pte,{current:t.bacValueGdL,peak:t.peakBAC.valueGdL})]}), r.jsxs("details",{className:"v21-clock-reference",children:[r.jsx("summary",{children:"Clock reference and current estimate"}),p]}), r.jsx("p", {
+    }), !b && r.jsxs("details",{className:"v21-ring-reference",children:[r.jsx("summary",{children:"BAC bands and ring scale"}),r.jsx(V15Integration.RingGuide,{}),r.jsx(pte,{current:t.bacValueGdL,peak:t.peakBAC.valueGdL})]}), r.jsxs("details",{className:"v21-clock-reference",children:[r.jsx("summary",{children:"Session clock and time reference"}),p]}), r.jsx("p", {
       className: "sr-only",
       role: "status",
       "aria-live": "polite",
       "aria-atomic": "true",
-      children: t.accessibleAnnouncement
+      children: f === "quick" ? "Model estimate at " + t.selectedTimeLabel + (b ? "" : ", BAC " + t.bacDisplay) + (e.exposure.caffeinePresent ? ", caffeine " + t.caffeineDisplay : "") : t.accessibleAnnouncement
     }), r.jsx("button", {
       type: "button",
       className: "primary-button open-results-button",
@@ -41461,7 +41465,7 @@ function Cte(e, t, n) {
 function Oj(e, t) {
   return !Number.isFinite(e) || !Number.isFinite(t) || t < 0 ? {
     status: "invalid",
-    message: "Current estimate is unavailable."
+    message: "Time reference is unavailable."
   } : e < 0 ? {
     status: "before",
     message: `The modeled session begins in ${Ce(Math.abs(e))}.`
@@ -41470,7 +41474,7 @@ function Oj(e, t) {
     message: `Current time is ${Ce(e - t)} beyond the modeled horizon.`
   } : {
     status: "inside",
-    message: `Current estimate is ${Ce(e)} within the modeled horizon.`
+    message: `Time reference is ${Ce(e)} within the modeled horizon.`
   };
 }
 function Vf(e, t, n) {
@@ -41519,7 +41523,7 @@ function wte({
           children: "Time reference"
         }), r.jsx("h3", {
           id: "time-reference-title",
-          children: "Current estimate"
+          children: "Time reference"
         })]
       }), r.jsx("span", {
         className: `reference-status ${s.status}`,
@@ -41528,7 +41532,7 @@ function wte({
     }), r.jsxs("div", {
       className: "segmented-control time-reference-modes",
       role: "group",
-      "aria-label": "Current estimate reference mode",
+      "aria-label": "Time reference mode",
       children: [r.jsx("button", {
         type: "button",
         "aria-pressed": e.timeDisplayMode === "elapsed",
@@ -41657,7 +41661,7 @@ function Ste({
 }) {
   const f = e.solver.outputStepMin / 60,
     h = n && a.status === "inside" ? Uu(e, n.timeH).point : null,
-    p = h ? `Current estimate, ${Ce(n.timeH)}, BAC ${ke(h.bacGdL, 3)} g/dL, caffeine ${ke(h.caffeineMgL, 2)} mg/L` : `Current estimate, ${a.message}`;
+    p = h ? `Time reference, ${Ce(n.timeH)}, BAC ${ke(h.bacGdL, 3)} g/dL, caffeine ${ke(h.caffeineMgL, 2)} mg/L` : `Time reference, ${a.message}`;
   return r.jsxs("div", {
     className: `time-shortcuts ${d}`.trim(),
     role: "group",
@@ -41669,7 +41673,7 @@ function Ste({
       title: p,
       onClick: s,
       children: [r.jsx("span", {
-        children: "Current estimate"
+        children: "Time reference"
       }), r.jsx("small", {
         children: n ? Ce(n.timeH) : "Unavailable"
       })]
