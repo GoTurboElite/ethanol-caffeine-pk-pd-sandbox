@@ -76,6 +76,7 @@ function State({selected:s,depth,context}){
  const effects=Object.keys(axes).filter(id=>Math.abs(delta(id))>=.005).sort((a,b)=>Math.abs(delta(b))-Math.abs(delta(a)));
  const strongest=effects[0];
  const v=s.values, detailed=depth!=='default';
+ const earlier=depth==='expert'&&s.time>=5/60?context.at(s.time-5/60)?.values:null;
  const lead=v.wakefulActivation>=v.sedativeFatigueLoad?'Activation':'Sedative load';
  const headline=!s.exposed?'No active exposure at this time':s.ethanolPresent&&v.wakefulActivation>v.sedativeFatigueLoad?'Activation and alcohol-related task load coexist':lead+' is the larger arousal signal';
  const drive=v.continuationPressure,restraint=v.protectiveRegulatoryStrength;
@@ -87,16 +88,27 @@ function State({selected:s,depth,context}){
  ['Motivation',!s.ethanolPresent?'Task persistence can vary independently of alcohol exposure.':drive>0&&restraint>0?'The rules give weight to both continued intake and restraint.':drive>0?'The model assigns some continuation pressure. No counterweight is active on the restraint axis.':'No net pressure to continue intake is assigned.', ['taskPersistenceDrive','continuationPressure','protectiveRegulatoryStrength','stoppingRuleResistance']],
  ['Affect and expression',s.profile.applied?'These estimates combine the active situation, mapped traits and pharmacological inputs.':'The profile is off. Only reference assumptions are active.', ['socialExpressivity','affectiveVolatility','conflictReactivity']]
  ];
- return <div className="v15-stack"><Panel title={headline} kicker="Conditional interpretation">
+ if(!detailed)return <div className="v15-stack"><Panel title={s.ethanolPresent?'Feeling alert can coexist with impairment':s.exposed?'What might you notice?':'Before any modelled effect'} kicker="Possible effects · speculative">
+ <p>These are illustrations based on the entries at this time. The app cannot assess your judgement, coordination or fitness to drive.</p>
+ <div className="v26-stategrid q31-simple-effects">
+ <section><h3>Alertness</h3><p>{!s.exposed?'The model is at baseline.':lead==='Activation'?'Wakefulness is the leading signal in this scenario.':'Drowsiness is the leading signal in this scenario.'}</p></section>
+ <section><h3>Attention and reactions</h3><p>{s.ethanolPresent?'Alcohol can affect divided attention and reaction time, even if you feel awake.':'This scenario shows no current alcohol contribution. Other influences on attention may be missing.'}</p></section>
+ <section><h3>Assumptions</h3><p>{s.profile.applied?'Your profile and situation affect this illustration.':'This illustration uses the model’s reference assumptions.'} Your own observations stay separate.</p></section>
+ </div>
+ <div className="v26-between"><Go href="trajectory">Record how you feel</Go><Go href="profile">Review assumptions</Go></div>
+ </Panel></div>;
+ return <div className="v15-stack"><Panel title={headline} kicker="Speculative response model">
  <div className="v26-effect">
- <span>Alertness proxy <b>{detailed?fmt(s.alertness):Math.round(s.alertness)} / 100</b> · {signed(s.alertness-s.baseAlertness)} from baseline</span>
+ <span>Alertness proxy <b>{fmt(s.alertness)} / 100</b> · {signed(s.alertness-s.baseAlertness)} from baseline</span>
  {s.profile.applied&&<span>{strongest?<><b>{axes[strongest]} {signed(delta(strongest))}</b> · largest numerical shift · independent scales</>:'Profile on · no change at displayed precision'}</span>}</div>
- {detailed&&<p>Bars show 0–100 model indices. {s.profile.applied?'Ticks mark the profile-off value at the same time. Signed changes show the profile contribution.':''} These are separate scales, without probability or clinical cut-offs.</p>}
- {!detailed&&<p>These are model assumptions. The ratings you record stay separate. <Go href="trajectory">Review reported experience</Go></p>}
+ <p>Bars show 0–100 model indices. {s.profile.applied?'Ticks mark the profile-off value at the same time. Signed changes show the profile contribution.':''} These are separate scales, without probability or clinical cut-offs.</p>
+ {depth==='expert'&&<div className="q31-axis-key">Δ5 = change over the preceding five minutes, including any context changes. {earlier?'':'A full interval is unavailable. '}{s.profile.applied?'ΔP = change against the profile-off state at the selected time.':''}</div>}
  <div className="v26-stategrid">{rows.map(([label,body,keys])=><section key={label}><h3>{label}</h3><p>{body}</p>
- {detailed&&keys.map(id=><div className="v26-axis" key={id}>
- <div className="v26-between"><span>{axes[id]}</span><strong>{s.profile.applied&&Math.abs(delta(id))>=.005&&<small aria-label="Change with profile">{signed(delta(id))}</small>} {fmt(v[id])}</strong></div>
- <div className="v26-meter" aria-hidden="true"><div style={{width:v[id]+'%'}}/>{s.profile.applied&&<i style={{left:ref[id]+'%'}}/>}</div></div>)}</section>)}</div>
+ {keys.map(id=><div className="v26-axis" key={id}>
+ <div className="v26-between"><span>{axes[id]}</span><strong>{depth!=='expert'&&s.profile.applied&&Math.abs(delta(id))>=.005&&<small aria-label="Change with profile">{signed(delta(id))}</small>} {fmt(v[id])}</strong></div>
+ <div className="v26-meter" aria-hidden="true"><div style={{width:v[id]+'%'}}/>{s.profile.applied&&<i style={{left:ref[id]+'%'}}/>}</div>
+ {depth==='expert'&&<div className="q31-deltas"><span>Δ5 <b>{earlier?signed(v[id]-earlier[id]):'—'}</b></span>{s.profile.applied&&<span>ΔP <b>{signed(delta(id))}</b></span>}</div>}
+ </div>)}</section>)}</div>
  </Panel><div className="v26-between"><Go href="profile">Edit assumptions</Go><Go href="trajectory">Inspect the timeline</Go><Go href="contrast">Compare profiles</Go><Go href="dynamics">Follow two responses</Go></div></div>;
 }
 
@@ -180,7 +192,7 @@ export function Experience({view}){
  if(!result.summary.peakBACGdL&&!result.summary.peakCaffeineMgL&&!input.subject.initialConditions.paraxanthineCentralMg)return <Panel title="Start with a scenario"><p>Add an intake to see the response projection.</p><a href="#calculate">Open Session →</a></Panel>;
  const selected=context.at(time);
  if(!selected)return <EmptyResult/>;
- const save=()=>action(()=>download('pkpd-experience-v3.0.0.json',JSON.stringify({version:responseVersion,build:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,input,profile,experience:controller.experience,time,values:selected.values,referencePD:selected.point,adjustments:selected.adjustments,interpretation:'Exploratory indices. Individual performance and behaviour are unmeasured.'},null,2)));
+ const save=()=>action(()=>download('pkpd-experience-v3.1.0.json',JSON.stringify({version:responseVersion,build:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,input,profile,experience:controller.experience,time,values:selected.values,referencePD:selected.point,adjustments:selected.adjustments,interpretation:'Exploratory indices. Individual performance and behaviour are unmeasured.'},null,2)));
  return <div className="v26-workspace">
  <div className="v26-mobile-summary"><b>Exploratory · Profile {profile.applied?'on':'off'}</b><span>Hypotheses only. Cannot establish impairment or fitness.</span></div>
  <aside className="v26-side"><strong>Exploratory model</strong>

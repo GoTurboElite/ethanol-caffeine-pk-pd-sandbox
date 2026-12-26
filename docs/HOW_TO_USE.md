@@ -1,4 +1,4 @@
-# How to use v3.0.0
+# How to use v3.1.0
 
 This is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.
 
@@ -210,6 +210,32 @@ Expected result. Matches committed inputs identifies a result whose full capture
 
 Check. Changing a local fit or sampling configuration flags the displayed result for recomputation. Dataset references are compact display checksums; full source keys remain in scientific result exports.
 
+### Check a time or explore a scenario
+
+#### 1. Record one drink
+
+Action. In Session choose Log a drink. Enter the volume consumed, strength, minutes since starting and minutes spent drinking it. Review the personal assumptions and tick the check box.
+
+Expected result. Save drink and check now adds a timed entry. Now indicates the device clock in the session time zone. The model updates the selected time every 15 seconds while this view is open.
+
+Check. Missing drinks or incorrect assumptions can lead to serious underestimation. A calculated value cannot establish sobriety or fitness to drive.
+
+#### 2. Use existing entries
+
+Action. Choose Check now. Review the time of each entry. To move a simple schedule, set the minutes since the first intake began. Confirm after checking all entries.
+
+Expected result. Each existing intake keeps its spacing. Adding an earlier drink preserves the existing clock times when the start can move.
+
+Check. Use Schedule to review linked records. Edits and navigation away from Session inputs end the clock check.
+
+#### 3. Read a simulation
+
+Action. Choose a sample drink in Simulate an intake or pause the clock and move the time cursor.
+
+Expected result. Simulation displays elapsed time from the scenario start. The arrow shows the local direction of change.
+
+Check. Current calculation describes whether the calculator has finished processing your edits.
+
 ### Orient the interface before editing
 
 #### 1. Choose the working area
@@ -222,7 +248,7 @@ Check. Report, Export, Help and Settings are always available in the top toolbar
 
 #### 2. Choose analytical depth independently
 
-Action. Use Scientific depth above the workspace. Choose Default, Detailed or Expert according to the controls you need.
+Action. Use View above the workspace. Choose Quick check, Detailed or Expert according to the controls you need.
 
 Expected result. The numerical model and entered scenario are retained.
 
@@ -332,7 +358,7 @@ Action. Use the input graph slider, or choose Inspect in Exposure. In Exposure t
 
 Expected result. The shared cursor and both selected-time concentrations move together.
 
-Check. The current-time marker is a separate clock reference, available under Clock reference and current estimate in Inputs. It may lie outside this hypothetical scenario.
+Check. Only the Now badge in Session follows a checked clock. The Time reference shortcut is an independent location in the scenario.
 
 #### 10. Understand the BAC ring
 

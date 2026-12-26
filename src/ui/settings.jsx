@@ -11,7 +11,7 @@ export function PreferencesDialog({onClose}){
  return <Dialog title="Interface preferences" onClose={onClose} wide><p className="v160-help">Changes preview immediately. Scientific depth, explanation support and spacing can be selected independently.</p>
   <div className="v160-settings-tabs" role="group" aria-label="Preference categories">{['Reading','Appearance','Interaction','Units','Profiles'].map(t=><Button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}</Button>)}</div>
   {tab==='Reading'&&<section aria-label="Reading preferences"><div className="v15-form-grid">
-   <label className="v15-field">Scientific depth<select value={state.presentation.detailMode} onChange={e=>controller.setDetailMode(e.target.value)}><option value="default">Default</option><option value="detailed">Detailed</option><option value="expert">Expert</option></select></label>
+   <label className="v15-field">Scientific depth<select value={state.presentation.detailMode} onChange={e=>controller.setDetailMode(e.target.value)}><option value="default">Quick check</option><option value="detailed">Detailed</option><option value="expert">Expert</option></select></label>
    {field('Explanation support','explanations',[['concise','Concise'],['expanded','Expanded'],['guided','Step-by-step support']])}
    {field('Spacing','density',[['comfortable','Comfortable'],['compact','Compact']])}
    {field('Text size','textSize',[[16,'Standard · 16 px'],[18,'Large · 18 px'],[20,'Larger · 20 px']])}

@@ -23,7 +23,7 @@ try{
  const go=async name=>role('link',name).click();
  const ready=async()=>page.getByText('Current calculation',{exact:true}).waitFor();
  const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+page.url());
- await page.goto(pathToFileURL(path.join(root,'public/standalone-v3.0.0.html')).href);
+ await page.goto(pathToFileURL(path.join(root,'public/standalone-v3.1.0.html')).href);
  await ready();await fit();await shot('phone');
  const add=role('button',/^Add Vodka/);
  const initialY=await add.evaluate(el=>el.getBoundingClientRect().top+scrollY);
@@ -77,3 +77,4 @@ try{
  assert.deepEqual(errors,[]);console.log('PASS '+engine+' responsive shell, active contextual profile, timeline, ratings with history, matched BAC and scientific routes');
 }finally{await browser.close()}
 await import('./v3-browser.mjs');
+await import('./depth-browser.mjs');
