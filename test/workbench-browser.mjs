@@ -53,7 +53,13 @@ try{
  await fit();assert.match(await page.locator('.pk-inspector').innerText(),/Change over/);
  await tab('Exposure');await depth('Expert');await tab('Experience');
  await page.locator('.pk-psych').waitFor();await fit();await shot('mobile');
- await size(320);await fit();await size(760);await fit();await size(1366,920);await fit();
+ await size(320);await fit();
+ for(const width of [630,631,636,760]){
+  await size(width);await fit();
+  if(width<=630)await role('button','Inspector').waitFor();
+  else await page.locator('.pk-inspector').waitFor();
+ }
+ await size(1366,920);await fit();
  const split=role('separator','Resize left pane');
  const initial=Number(await split.getAttribute('aria-valuenow'));
  await split.press('ArrowRight');assert.equal(Number(await split.getAttribute('aria-valuenow')),initial+10);
