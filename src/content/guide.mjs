@@ -3,6 +3,10 @@ export const V15_GUIDES = {
   title:'Default: Quick check',
   scope:'Use this level for intake entry, the concentration timeline, selected-time inspection and saving. The model calculates the same trajectories at every detail level.',
   sections:[
+   {id:'workbench-layout',title:'Choose an interface',steps:[
+    ['Change layout','Use Layout to select Workbench or Classical HTML. The selector is in the title bar on a phone.','The same scenario and time remain selected. The browser remembers the layout when storage is available.','The layout choice is independent of Quick check, Detailed and Expert.'],
+    ['Inspect time','Choose a sample, then move the slider underneath the two plots. The arrow keys step by one minute.','Both concentrations update at the same time. Pin keeps the current values for a comparison.','Moving the cursor exits Now. Review the clock again with Check now.']
+   ]},
    {id:'quick-check',title:'Check a time or explore a scenario',steps:[
     ['Record one drink','In Session choose Log a drink. Enter the volume consumed, strength, minutes since starting and minutes spent drinking it. Review the personal assumptions and tick the check box.','Save drink and check now adds a timed entry. Now indicates the device clock in the session time zone. The model updates the selected time every 15 seconds while this view is open.','Missing drinks or incorrect assumptions can lead to serious underestimation. A calculated value cannot establish sobriety or fitness to drive.'],
     ['Use existing entries','Choose Check now. Review the time of each entry. To move a simple schedule, set the minutes since the first intake began. Confirm after checking all entries.','Each existing intake keeps its spacing. Adding an earlier drink preserves the existing clock times when the start can move.','Use Schedule to review linked records. Edits and navigation away from Session inputs end the clock check.'],

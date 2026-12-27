@@ -11,7 +11,7 @@ function output(name,ctx,time,data){
  const {snapshot}=accepted();
  const record={name,release:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,time,input:ctx.input,profile:ctx.profile,events:ctx.events,
   scope:'Exploratory scenario indices. Includes potentially sensitive assumptions. No measured individual performance.',...data};
- download('pkpd-'+name+'-v3.1.0.json',JSON.stringify(record,null,2));
+ download('pkpd-'+name+'-v4.0.0.json',JSON.stringify(record,null,2));
 }
 export function SourceFields({profile,change}){
  const entered=facets.filter(([group,key])=>Number.isFinite(profile.traits.bigFiveFacets[group]?.[key]));

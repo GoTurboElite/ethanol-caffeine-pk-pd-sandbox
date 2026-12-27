@@ -13,11 +13,11 @@ export function useChoice(id,initial,valid){
 export const fieldList=(labels,lo,hi)=>v=>Array.isArray(v)&&v.length>=lo&&v.length<=hi&&new Set(v).size===v.length&&v.every(k=>typeof k==='string'&&Object.hasOwn(labels,k));
 const names={bac:'BAC',caffeine:'Caffeine',net:'Net ethanol',...axes};
 const signed=(n,d=2)=>Math.abs(n)<.5*10**(-d)?'0':(n>0?'+':'')+v15Number(n,d);
-export function Watch({state}){
+export function Watch({state,pins,embedded=false}){
  const {result,input,time,current,snapshot}=accepted(),p=state.presentation,profile=state.document.behaviourProfile;
  const events=controller.experience.events;
  const [keys,choose]=useChoice('watch',['net','wakefulActivation','inhibitoryControlLoss','perceivedControl'],fieldList(names,1,6));
- const [pin,setPin]=React.useState(null),[config,configure]=React.useState(false);
+ const local=React.useState(null),[pin,setPin]=pins??local,[config,configure]=React.useState(false);
  const ctx=React.useMemo(()=>result&&current?responseContext(bridge.scienceCore,input,result,profile,events):null,[input,result,current,profile,events]);
  const differences=React.useMemo(()=>pin?scenarioDifferences(pin.input,input,bridge.parameters):[],[pin,input]);
  const altered=pin&&pin.profileKey!==v15Stable([profile,events]);
@@ -31,7 +31,7 @@ export function Watch({state}){
  };
  return <section className="v3-watch" aria-label="Main scenario watch">
  <div className="v3-pins"><div className="v3-tools"><button type="button" aria-expanded={config} onClick={()=>configure(!config)}>Watch · {keys.length} {config?'−':'+'}</button>
- <button type="button" onClick={lock}>{pin?'Replace pin':'Pin current state'}</button></div>
+ {!embedded&&<button type="button" onClick={lock}>{pin?'Replace pin':'Pin current state'}</button>}</div>
  {(p.detailMode==='expert'||config||pin)&&keys.map(k=><div key={k} className={'v3-read '+(k==='bac'||k==='net'?'et':k==='caffeine'?'cf':'')}>
  <span>{names[k]}{Object.hasOwn(axes,k)?' · model':''}</span>
  <b>{fmt(values[k],k)} {k==='bac'?bacUnit(p):k==='net'?'g/h':k==='caffeine'?'mg/L':''}</b>
