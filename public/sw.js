@@ -1,4 +1,4 @@
-const CACHE='pkpd-v15-ad6c847f802732432d35';
+const CACHE='pkpd-v15-bfc2a6e6edba422b717e';
 const PREFIX='pkpd-v15-';
 const ASSETS=['./index.html','./standalone-v4.0.0.html','./build.json','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));})()));
