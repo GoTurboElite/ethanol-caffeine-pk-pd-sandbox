@@ -7,6 +7,8 @@ import {root} from './helpers.mjs';
 import {createServer} from '../scripts/serve.mjs';
 const playwright=process.env.PLAYWRIGHT_MODULE_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH)):await import('playwright');
 const engine=process.env.TEST_BROWSER??'chromium',browser=await playwright[engine].launch({headless:true,...(engine==='chromium'&&process.env.PKPD_CHROME_PATH?{executablePath:process.env.PKPD_CHROME_PATH}:{})}),context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),results=[],errors=[];
+await page.addInitScript(()=>{try{localStorage.setItem('pkpd.layout','classic')}catch{}});
+
 const server=createServer(undefined,{htmlRedirects:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,artifacts=path.join(root,'test/artifacts');fs.mkdirSync(artifacts,{recursive:true});page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.stack));
 async function check(name,fn){try{await fn();results.push({name,passed:true});console.log('PASS '+name);}catch(e){results.push({name,passed:false,error:e.stack});console.error('FAIL '+name+' '+e.stack);await page.screenshot({path:path.join(artifacts,engine+'-ux-failure-'+results.length+'.png')}).catch(()=>{});if(await page.locator('dialog[open]').count())await page.locator('dialog[open] > header button').click().catch(()=>{});await page.keyboard.press('Escape').catch(()=>{});}}
 const current=()=>page.waitForFunction(()=>window.__PK_SANDBOX_V2__?.store.state.snapshots.relationToDraft==='current'&&!window.__PK_SANDBOX_V2__.store.state.editingInvalidCount,null,{timeout:90000});

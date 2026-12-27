@@ -10,7 +10,7 @@ export function preserveDoseBasis(original,edited,constants){
  if(edited.caffeineMg===bridge.caffeineAmount(one))restore(['caffeineDoseMode','caffeineMg']);
 }
 function ErrorText({error}){return error?<p className="v160-error" role="alert">{error}</p>:null;}
-export function IntakeDialog({onClose,event=null}){
+export function IntakeDialog({onClose,event=null,full}){
  const [values,setValues]=React.useState(()=>({label:event?.label??'New intake',startTimeH:String(event?.startTimeH??controller.store.state.presentation.selectedTimeH??0),durationMin:String(event?.durationMin??15),ethanolGrams:String(event?bridge.ethanolAmount({...event,servings:1},bridge.store.state.document.mainScenario.constants):0),caffeineMg:String(event?bridge.caffeineAmount({...event,servings:1}):0),servings:String(event?.servings??1)})),[error,setError]=React.useState('');
  const change=(key,value)=>setValues(v=>({...v,[key]:value}));
  const submit=e=>{e.preventDefault();try{
@@ -24,7 +24,7 @@ export function IntakeDialog({onClose,event=null}){
   <p className="v160-help">Amounts are per serving. Time and serving edits preserve the original recipe. Editing an analyte amount sets that analyte to a direct dose. Start time is measured from model zero.</p>
   <label className="v15-field">Intake label<input autoFocus value={values.label} maxLength="160" onChange={e=>change('label',e.target.value)}/></label>
   <div className="v15-form-grid">{[['startTimeH','Start, elapsed hours'],['durationMin','Duration, minutes'],['ethanolGrams','Ethanol per serving, g'],['caffeineMg','Caffeine per serving, mg'],['servings','Number of servings']].map(([key,label])=><label className="v15-field" key={key}>{label}<input inputMode="decimal" value={values[key]} onChange={e=>change(key,e.target.value)} required/></label>)}</div>
-  <ErrorText error={error}/><div className="v15-actions"><Button primary type="submit">{event?'Apply intake changes':'Add intake to session'}</Button><Button onClick={onClose}>Cancel</Button><Button onClick={()=>{onClose();navigate('calculate');}}>Full intake editor</Button></div>
+  <ErrorText error={error}/><div className="v15-actions"><Button primary type="submit">{event?'Apply intake changes':'Add intake to session'}</Button><Button onClick={onClose}>Cancel</Button><Button onClick={()=>{onClose();full?full():navigate('calculate');}}>Full intake editor</Button></div>
  </form></Dialog>;
 }
 export function PersonDialog({onClose}){

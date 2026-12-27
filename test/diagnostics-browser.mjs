@@ -6,8 +6,10 @@ import {root} from './helpers.mjs';
 const engine=process.env.TEST_BROWSER??'chromium',browser=await ({chromium,firefox,webkit})[engine].launch({headless:true,...(engine==='chromium'&&process.env.PKPD_CHROME_PATH?{executablePath:process.env.PKPD_CHROME_PATH}:{})});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
+await page.addInitScript(()=>{try{localStorage.setItem('pkpd.layout','classic')}catch{}});
+
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto(pathToFileURL(path.join(root,'public/standalone-v3.1.0.html')).href);
+ await page.goto(pathToFileURL(path.join(root,'public/standalone-v4.0.0.html')).href);
  const ready=()=>page.waitForFunction(()=>window.__PK_SANDBOX_V2__?.store.state.snapshots.relationToDraft==='current');
  const route=async hash=>{await page.evaluate(h=>{location.hash=h;},hash);await page.waitForFunction(h=>location.hash===h,hash);};
  await ready();await page.getByRole('button',{name:/Add Coffee only, 250 mL serving/}).click();await ready();

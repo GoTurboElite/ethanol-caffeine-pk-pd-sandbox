@@ -1,6 +1,10 @@
-# How to use v3.1.0
+# How to use v4.0.0
 
 This is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.
+
+## New in 4.0
+
+Workbench and Classical HTML share the same session. Use Layout to switch. In Detailed and Expert, select Experience above the plots for exploratory response traces or choose Focus plot on a wide display. Drag an intake marker to preview a move. Release to apply it or use Edit and Undo to revert it. The Drink log also supports keyboard editing.
 
 ## New in 3.0
 
@@ -209,6 +213,24 @@ Action. Open Research. Read the dataset reference, role allocation, model profil
 Expected result. Matches committed inputs identifies a result whose full captured input key matches. Previous inputs and imported archives require recomputation.
 
 Check. Changing a local fit or sampling configuration flags the displayed result for recomputation. Dataset references are compact display checksums; full source keys remain in scientific result exports.
+
+### Choose an interface
+
+#### 1. Change layout
+
+Action. Use Layout to select Workbench or Classical HTML. The selector is in the title bar on a phone.
+
+Expected result. The same scenario and time remain selected. The browser remembers the layout when storage is available.
+
+Check. The layout choice is independent of Quick check, Detailed and Expert.
+
+#### 2. Inspect time
+
+Action. Choose a sample, then move the slider underneath the two plots. The arrow keys step by one minute.
+
+Expected result. Both concentrations update at the same time. Pin keeps the current values for a comparison.
+
+Check. Moving the cursor exits Now. Review the clock again with Check now.
 
 ### Check a time or explore a scenario
 

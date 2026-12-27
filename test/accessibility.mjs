@@ -7,6 +7,8 @@ import {createServer} from '../scripts/serve.mjs';
 import {root} from './helpers.mjs';
 const playwright=process.env.PLAYWRIGHT_MODULE_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH)):await import('playwright');
 const engine=process.env.TEST_BROWSER??'chromium',browser=await playwright[engine].launch({headless:true,...(engine==='chromium'&&process.env.PKPD_CHROME_PATH?{executablePath:process.env.PKPD_CHROME_PATH}:{})}),context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true}),page=await context.newPage(),results=[],errors=[];
+await page.addInitScript(()=>{try{localStorage.setItem('pkpd.layout','classic')}catch{}});
+
 const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
 const artifacts=path.join(root,'test/artifacts');fs.mkdirSync(artifacts,{recursive:true});
 page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.stack));

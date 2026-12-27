@@ -4,7 +4,8 @@ import {fileURLToPath} from 'node:url';
 import {V15_GUIDES,V15_GUIDE_COMMON} from '../src/content/guide.mjs';
 import {SCIENCE_GUIDES} from '../src/content/science-guide.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-let text='# How to use v3.1.0\n\nThis is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.\n\n';
+let text='# How to use v4.0.0\n\nThis is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.\n\n';
+text+='## New in 4.0\n\nWorkbench and Classical HTML share the same session. Use Layout to switch. In Detailed and Expert, select Experience above the plots for exploratory response traces or choose Focus plot on a wide display. Drag an intake marker to preview a move. Release to apply it or use Edit and Undo to revert it. The Drink log also supports keyboard editing.\n\n';
 text+='## New in 3.0\n\nSelect up to six Watch variables in Detailed or Expert. Pin a state and use Align time after an edit. Open Exposure to frame the active BAC or caffeine interval. Experience → Factors separates profile contributions from bounds and tests trait ranges. Dynamics compares the reference with an optional lagged response. Research → Model lab checks a parallel gastric model against the reference and two studies. These comparisons remain exploratory.\n\n';
 for(const [key,guide]of Object.entries(V15_GUIDES)){
  text+='## '+key[0].toUpperCase()+key.slice(1)+'\n\n'+guide.scope+'\n\n';

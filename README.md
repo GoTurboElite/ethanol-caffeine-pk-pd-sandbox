@@ -1,4 +1,13 @@
-# Ethanol + Caffeine PK/PD Sandbox 3.1.0
+# Ethanol + Caffeine PK/PD Sandbox 4.0.0
+
+## v4.0 Workbench and Classical HTML
+
+[Open Workbench](https://pkpd.goturbo.one/?layout=workbench) · [Open Classical HTML](https://pkpd.goturbo.one/?layout=classic) · [Standalone v4.0.0](public/standalone-v4.0.0.html) · [Layout and scope](docs/V4.0-DESIGN.md)
+
+Workbench opens with Quick check for new visitors. Log a drink starts a clock review. Sample drinks start a simulation. The time display identifies which is active. Pinned readings and the cursor share the accepted calculation across both interfaces. Use the Layout selector to change presentation without exporting a session.
+
+Detailed adds an inspector and linked response plots. Expert exposes signed rates, Watch and profile differences. The layout preference, scientific depth and reading preferences are independent. The underlying computational and document versions are unchanged.
+
 
 ## v3.1 Quick check, Detailed and Expert
 
@@ -76,11 +85,11 @@ Help provides action/result/check walkthroughs at Default, Detailed and Expert l
 
 ## Reproducibility and compatibility
 
-Application 3.1.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
+Application 4.0.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
 
 Session wrapper 1.0.0 and legacy scenarios remain importable. Earlier documents receive empty scientific defaults while retaining their scenario. Wrapper 1.1.0 preserves observations, fitting/sampling configuration, applied calibration records and the latest three captured scientific result archives. Imported result archives require recomputation before application. Scientific edits use the existing bounded history; update recovery and named states include them. Frozen reports include captured scientific summaries and provenance, with additional source records at Expert depth.
 
-Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v3.1.0.html supports offline use. Archived standalone releases remain available.
+Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v4.0.0.html supports offline use. Archived standalone releases remain available.
 
 ## Development and tests
 

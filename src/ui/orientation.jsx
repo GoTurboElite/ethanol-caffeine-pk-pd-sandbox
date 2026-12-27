@@ -32,7 +32,7 @@ export function ribbonData(input){
  const sum=(fn)=>input.doseEvents.reduce((s,d)=>s+fn(d,input.constants),0);
  return [v15Number(sum(bridge.ethanolAmount),2)+' g ethanol',v15Number(sum(bridge.caffeineAmount),1)+' mg caffeine'];
 }
-export function Orientation({state,place,children}){
+export function Orientation({state,place,children,modern=false,pins,desk}){
  const {result,input,time,horizon,current}=accepted(),p=state.presentation;
  const ctx=React.useMemo(()=>result&&input?mechanismContext(bridge.scienceCore,input,result):null,[result,input]);
  const point=ctx&&selectedState(ctx,time)?.state;
@@ -55,13 +55,13 @@ export function Orientation({state,place,children}){
  ].filter(([,t])=>Number.isFinite(t)&&t>=0&&t<=horizon);
  return <div ref={ribbon} className={'v26-ribbon'+(current?'':' flagged')} aria-label="Calculation and selected time">
   {children}
-  {current&&place.view==='inputs'&&p.detailMode==='default'?<span className="v26-dose">Model only</span>:input&&<span className="v26-dose">{!current?'Previous · ':''}{input.subject.bodyMassKg} kg · {totals.join(' · ')} · {horizon} h</span>}
-  {show&&(place.view!=='inputs'||p.detailMode==='expert')&&<div className="v26-instant">
+  {desk?null:current&&place.view==='inputs'&&p.detailMode==='default'?<span className="v26-dose">Model only</span>:input&&<span className="v26-dose">{!current?'Previous · ':''}{input.subject.bodyMassKg} kg · {totals.join(' · ')} · {horizon} h</span>}
+  {!modern&&show&&(place.view!=='inputs'||p.detailMode==='expert')&&<div className="v26-instant">
    <label>{['compare','research'].includes(navGroup(place))?'Inspect main':'Selected time'} <select aria-label="Jump to time" value="" onChange={e=>jump(Number(e.target.value))}><option value="" disabled>{v15TimeLabel(time)}</option>{items.map(([name,t],i)=><option key={i} value={t}>{name} · {v15TimeLabel(t)}</option>)}</select></label>
    <span className="et">BAC {bacText(point.bacGdL,p,p.detailMode==='expert'?5:4)} {bacUnit(p)} {point.bacRateGdLPerH>.00001?'↑':point.bacRateGdLPerH<-.00001?'↓':'→'}</span>
    <span className="cf">Caffeine {caffeineText(point.caffeineMgL)} mg/L</span>
   </div>}
-  <Watch state={state}/>
+  {!desk&&<Watch state={state} pins={pins}/>}
  </div>;
 }
 export function Trace({samples,field,end,time,colour,ceiling,onTime,label,markers=[]}){

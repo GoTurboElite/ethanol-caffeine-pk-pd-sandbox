@@ -6,6 +6,8 @@ import AxeBuilder from '@axe-core/playwright';
 import {createServer} from '../scripts/serve.mjs';
 import {root} from './helpers.mjs';
 const engine=process.env.TEST_BROWSER??'chromium',browser=await({chromium,firefox,webkit})[engine].launch({headless:true,...(engine==='chromium'&&process.env.PKPD_CHROME_PATH?{executablePath:process.env.PKPD_CHROME_PATH}:{})}),context=await browser.newContext({viewport:{width:1440,height:1050},hasTouch:true}),page=await context.newPage(),server=createServer(),results=[],errors=[],measurements=[];
+await page.addInitScript(()=>{try{localStorage.setItem('pkpd.layout','classic')}catch{}});
+
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,artifacts=path.join(root,'test/artifacts');fs.mkdirSync(artifacts,{recursive:true});page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
 await page.addInitScript(()=>{window.taskMetrics={actions:0,transitions:0};document.addEventListener('click',()=>window.taskMetrics.actions++);document.addEventListener('keydown',e=>{if(['Enter','Escape','Tab','Home','End','ArrowRight','ArrowLeft'].includes(e.key))window.taskMetrics.actions++;});window.addEventListener('hashchange',()=>window.taskMetrics.transitions++);});
 const current=()=>page.waitForFunction(()=>window.__PK_SANDBOX_V2__?.store.state.snapshots.relationToDraft==='current'&&!window.__PK_SANDBOX_V2__.store.state.editingInvalidCount),route=async hash=>{await page.evaluate(h=>location.hash=h,hash);await page.waitForFunction(h=>location.hash===h,hash);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));},depth=v=>page.getByRole('combobox',{name:'Scientific depth',exact:true}).selectOption(v);

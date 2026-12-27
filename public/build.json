@@ -1,6 +1,6 @@
 {
-  "appVersion": "3.1.0",
-  "releaseLabel": "3.1.0",
+  "appVersion": "4.0.0",
+  "releaseLabel": "4.0.0",
   "engineVersion": "0.4.4",
   "constantsVersion": "0.3.0",
   "schemaVersion": "0.8.2",
@@ -16,9 +16,9 @@
   "scientificDocumentSchemaVersion": "1.3.0",
   "modelProfile": "reference-1.60",
   "evidenceVersion": "2026-12-13.1",
-  "buildFingerprint": "e4c3d2bb8ac4cd232a46927c51055c5a9c4f38a6eecdaee3c8329eb260a559ae",
-  "htmlSha256": "df003f8b74d557e0c6d2b322ab2ee2672e32d5e0de2dd145614fd4ea0ceda287",
-  "standaloneSha256": "dd302e889ada28b754ae963139cc2f7f03286e440e57c37048ce9ca79c923284",
+  "buildFingerprint": "ad6c847f802732432d3598037f11afa3a24cf227666998c1c7ef0851163af6e1",
+  "htmlSha256": "72ae29bfd107dcae6130398b198c58c464ad17fb51b4a06931f7db491d2d6ef1",
+  "standaloneSha256": "358ac6de5fa8c59b0522f4b5ee863dbb40b1dc0fdab2cb6979e2a86578a846c3",
   "sourceDeployment": "https://pkpd.goturbo.one/",
   "deploymentAlias": "https://ethanol-caffeine-pk-pd-sandbox.pages.dev/"
 }

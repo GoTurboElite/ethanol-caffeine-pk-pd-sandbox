@@ -11,6 +11,8 @@ const errors=[],art=path.join(root,'test/artifacts');fs.mkdirSync(art,{recursive
 try{
  const browserContext=await browser.newContext({viewport:{width:390,height:844}});
  const page=await browserContext.newPage();
+await page.addInitScript(()=>{try{localStorage.setItem('pkpd.layout','classic')}catch{}});
+
  const audit=async label=>{
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   for(const v of result.violations)console.log(label,v.id,v.nodes.slice(0,3).map(n=>n.target+' '+n.failureSummary));
@@ -27,7 +29,7 @@ try{
  const frame=()=>page.evaluate(()=>window.__PK_SANDBOX_V2__.controller.capture());
  const fixed=Date.parse('2026-12-26T14:00:00Z');
  await page.clock.setFixedTime(new Date(fixed));
- await page.goto(pathToFileURL(path.join(root,'public/standalone-v3.1.0.html')).href);
+ await page.goto(pathToFileURL(path.join(root,'public/standalone-v4.0.0.html')).href);
  await ready();await fit();
  const live=page.locator('.q31-card.live'),sim=page.locator('.q31-card:not(.live)');
  const confirm=()=>page.getByLabel(/^I checked/).check(),submit=()=>page.locator('.q31-submit button').first().click();

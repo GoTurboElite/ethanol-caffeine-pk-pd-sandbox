@@ -49,7 +49,7 @@ function Reading({alcohol,selection,ctx,time,end,p,peak,peakTime,samples,Trace,i
  <div className="q31-top"><small>0–{end} h</small><button type="button" className="v160-link" onClick={()=>inspect(peakTime)}>Peak {shown(peak)} {unit} · {v15TimeLabel(peakTime)}</button></div></>}
  </section>;
 }
-export function SessionReadout({state,Trace}){
+export function SessionReadout({state,Trace,renderDesk,desk}){
  const {input,time,result,horizon,current,snapshot}=accepted(),p=state.presentation;
  const quick=p.detailMode==='default',expert=p.detailMode==='expert';
  const [modal,open]=React.useState(null),[clock,track]=React.useState(null),[message,notice]=React.useState('');
@@ -63,6 +63,7 @@ export function SessionReadout({state,Trace}){
  const active=!!(current&&matches&&clock.ready&&Math.abs(time-clock.time)<1e-8);
  function stop(reason=''){track(null);notice(reason);}
  function inspect(t){stop();action(()=>controller.inspect(t));}
+ React.useEffect(()=>{if(renderDesk&&!desk&&clock)stop();},[desk,!!renderDesk]);
  function confirm(identity,t){open(null);notice('');track({key:identity,time:t,ready:false});}
  React.useEffect(()=>{
   if(!clock)return;
@@ -92,6 +93,7 @@ export function SessionReadout({state,Trace}){
  },[current,has]);
  const controls=modal&&<ClockDialog add={modal==='add'} onClose={()=>open(null)} onConfirm={confirm}/>;
  const log=<button type="button" className="q31-log-button" disabled={!current||!controller.canSave()} onClick={()=>open('add')}>＋ Log a drink</button>;
+ if(renderDesk)return <>{renderDesk({input,time,result,horizon,current,snapshot,selection,ctx,p,has,active,open,stop,inspect,message,safety:<Safety empty={!has||!current}/>})}{controls}</>;
  if(!current||!selection)return <section className="q31-wait" role="status"><b>Estimate paused</b> · Complete the inputs and recalculate before checking the time.<Safety empty/>{controls}</section>;
  if(!has)return <section className="q31-empty" aria-label="Start a clock check">
  <div><b>{quick?'Blood alcohol (BAC)':'Start a timed session'}</b><span>{quick?'Log what you drank and when.':expert?'Inspect an event, then pin quantities to compare.':'Follow how absorption and clearance change the curves.'}</span></div>
