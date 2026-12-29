@@ -46,9 +46,9 @@ try{
  const current=()=>page.waitForFunction(fp=>window.__PK_SANDBOX_V15__?.versions.buildFingerprint===fp&&window.__PK_SANDBOX_V15__.store.state.snapshots.relationToDraft==='current',expected.buildFingerprint,{timeout:90000});
  const inputs=async()=>{assert.equal(await page.evaluate(()=>window.__PK_SANDBOX_V2__.version),expected.appVersion);assert.ok(await page.getByRole('region',{name:'Model assumptions and next steps'}).isVisible());assert.equal(new URL(page.url()).hash,'#calculate');assert.equal(await page.getByRole('navigation',{name:'Main workspaces'}).getByRole('link',{name:'Session',exact:true}).getAttribute('aria-current'),'page');assert.ok(await page.locator('#calculator-drinks').isVisible());assert.ok(await page.locator('#calculator-estimate').isVisible());};
  await page.goto(base.href,{waitUntil:'networkidle'});await current();assert.equal(new URL(page.url()).hostname,base.hostname,'Deployment origin must remain independently accessible.');
- const layout=page.getByRole('combobox',{name:'Interface layout'});
- assert.equal(await layout.inputValue(),'workbench');await page.locator('.pk-home').waitFor();
- await layout.selectOption('classic');await page.locator('#calculator-drinks').waitFor();
+ const layout=page.getByRole('group',{name:'Interface layout'});
+ assert.equal(await layout.getByRole('button',{name:'Workbench'}).getAttribute('aria-pressed'),'true');await page.locator('.pk-home').waitFor();
+ await layout.getByRole('button',{name:'Classical HTML'}).click();await layout.getByRole('button',{name:'Workbench'}).waitFor();await page.locator('#calculator-drinks').waitFor();
  await inputs();
  await page.waitForFunction(()=>navigator.serviceWorker.controller&&window.__PK_SANDBOX_V15__.pwa.state.status==='ready',null,{timeout:60000});
  for(let i=0;i<2;i++){await page.reload({waitUntil:'networkidle'});await current();await inputs();assert.ok(await page.evaluate(()=>!!navigator.serviceWorker.controller));}
@@ -86,7 +86,7 @@ try{
  await page.getByRole('table',{name:'Chronology on a common elapsed-time axis'}).waitFor();
  await page.evaluate(()=>{location.hash='#calculate';});
  await page.goto(new URL('index.html',base).href,{waitUntil:'networkidle'});await current();
- await page.goto(new URL('standalone-v4.0.0.html',base).href,{waitUntil:'networkidle'});await current();
+ await page.goto(new URL('standalone-v4.1.0.html',base).href,{waitUntil:'networkidle'});await current();
  await inputs();
  assert.equal(await page.evaluate(()=>window.__PK_SANDBOX_V15__.pwa.state.status),'standalone');
  assert.deepEqual(errors,[]);assert.deepEqual(failedRequests,[]);

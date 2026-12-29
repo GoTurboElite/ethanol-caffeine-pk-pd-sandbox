@@ -1,10 +1,18 @@
-# Ethanol + Caffeine PK/PD Sandbox 4.0.0
+# Ethanol + Caffeine PK/PD Sandbox 4.1.0
 
-## v4.0 Workbench and Classical HTML
+## v4.1 Navigation and appearance
 
-[Open Workbench](https://pkpd.goturbo.one/?layout=workbench) · [Open Classical HTML](https://pkpd.goturbo.one/?layout=classic) · [Standalone v4.0.0](public/standalone-v4.0.0.html) · [Layout and scope](docs/V4.0-DESIGN.md)
+Use the two title-bar buttons to change layouts. Both stay visible on a phone. A tick marks the current layout. The selected time and session remain available across layouts.
 
-Workbench opens with Quick check for new visitors. Log a drink starts a clock review. Sample drinks start a simulation. The time display identifies which is active. Pinned readings and the cursor share the accepted calculation across both interfaces. Use the Layout selector to change presentation without exporting a session.
+Open Appearance from the Workbench menu bar, Menu on a phone, or Settings in Classical HTML. The gallery offers eleven fixed palettes and a System option. Royal Vaporwave light and dark are available in both layouts. The local Concentrations and Responses tabs change the Session plots. Exposure and Experience open the full workspaces.
+
+[Navigation and appearance review](docs/Navigation-and-appearance-review.md)
+
+## Workbench and Classical HTML
+
+[Open Workbench](https://pkpd.goturbo.one/?layout=workbench) · [Open Classical HTML](https://pkpd.goturbo.one/?layout=classic) · [Standalone v4.1.0](public/standalone-v4.1.0.html) · [Layout and scope](docs/V4.0-DESIGN.md)
+
+Workbench opens with Quick check for new visitors. Log a drink starts a clock review. Sample drinks start a simulation. The time display identifies which is active. Pinned readings and the cursor share the accepted calculation across both interfaces. Changing layout requires no session export.
 
 Detailed adds an inspector and linked response plots. Expert exposes signed rates, Watch and profile differences. The layout preference, scientific depth and reading preferences are independent. The underlying computational and document versions are unchanged.
 
@@ -85,11 +93,11 @@ Help provides action/result/check walkthroughs at Default, Detailed and Expert l
 
 ## Reproducibility and compatibility
 
-Application 4.0.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
+Application 4.1.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
 
 Session wrapper 1.0.0 and legacy scenarios remain importable. Earlier documents receive empty scientific defaults while retaining their scenario. Wrapper 1.1.0 preserves observations, fitting/sampling configuration, applied calibration records and the latest three captured scientific result archives. Imported result archives require recomputation before application. Scientific edits use the existing bounded history; update recovery and named states include them. Frozen reports include captured scientific summaries and provenance, with additional source records at Expert depth.
 
-Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v4.0.0.html supports offline use. Archived standalone releases remain available.
+Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v4.1.0.html supports offline use. Archived standalone releases remain available.
 
 ## Development and tests
 

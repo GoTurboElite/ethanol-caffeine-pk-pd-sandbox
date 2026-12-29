@@ -9,7 +9,7 @@ try{
 await page.addInitScript(()=>{try{localStorage.setItem('pkpd.layout','classic')}catch{}});
 
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto(pathToFileURL(path.join(root,'public/standalone-v4.0.0.html')).href);
+ await page.goto(pathToFileURL(path.join(root,'public/standalone-v4.1.0.html')).href);
  const ready=()=>page.waitForFunction(()=>window.__PK_SANDBOX_V2__?.store.state.snapshots.relationToDraft==='current');
  const route=async hash=>{await page.evaluate(h=>{location.hash=h;},hash);await page.waitForFunction(h=>location.hash===h,hash);};
  await ready();await page.getByRole('button',{name:/Add Coffee only, 250 mL serving/}).click();await ready();

@@ -12,8 +12,8 @@ export const destinations=[
  ['Experiments','compare','#session/experiment','M3 5h10M3 19h10M10 2l3 3-3 3m0 8 3 3-3 3M17 5h4M17 19h4M19 5v14'],
  ['Research','research','#session/validation','M3 20h18M6 16v-5m6 5V4m6 12V8']
 ];
-export function WorkspaceNav({group}){
- return <nav aria-label="Main workspaces">{destinations.map(([title,key,href,d],i)=><a key={key} href={href} aria-keyshortcuts={'Alt+'+(i+1)} title={'Alt+'+(i+1)} aria-current={key===group?'page':undefined}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>{title}</a>)}</nav>;
+export function WorkspaceNav({group,onSession}){
+ return <nav aria-label="Main workspaces">{destinations.map(([title,key,href,d],i)=><a key={key} href={href} onClick={key==='session'?onSession:undefined} aria-keyshortcuts={'Alt+'+(i+1)} title={'Alt+'+(i+1)} aria-current={key===group?'page':undefined}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>{title}</a>)}</nav>;
 }
 export function navGroup(place){
  if(SCIENTIFIC_VIEWS.includes(place.view)||place.view==='observations')return 'research';

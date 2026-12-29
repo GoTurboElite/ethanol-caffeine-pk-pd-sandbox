@@ -1,10 +1,14 @@
-# How to use v4.0.0
+# How to use v4.1.0
 
 This is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.
 
+## New in 4.1
+
+The two layout buttons in the title bar stay visible. A tick identifies the active layout. Open Appearance on the menu bar, Menu on a phone, or Settings in Classical HTML to preview the shared palettes.
+
 ## New in 4.0
 
-Workbench and Classical HTML share the same session. Use Layout to switch. In Detailed and Expert, select Experience above the plots for exploratory response traces or choose Focus plot on a wide display. Drag an intake marker to preview a move. Release to apply it or use Edit and Undo to revert it. The Drink log also supports keyboard editing.
+Workbench and Classical HTML share the same session. Select either layout in the title bar. In Detailed and Expert, select Responses above the plots for exploratory response traces or choose Focus plot on a wide display. Drag an intake marker to preview a move. Release to apply it or use Edit and Undo to revert it. The Drink log also supports keyboard editing.
 
 ## New in 3.0
 
@@ -218,11 +222,11 @@ Check. Changing a local fit or sampling configuration flags the displayed result
 
 #### 1. Change layout
 
-Action. Use Layout to select Workbench or Classical HTML. The selector is in the title bar on a phone.
+Action. Choose Workbench or Classical HTML in the title bar. The tick marks the current layout. Both buttons stay visible on a phone.
 
 Expected result. The same scenario and time remain selected. The browser remembers the layout when storage is available.
 
-Check. The layout choice is independent of Quick check, Detailed and Expert.
+Check. The layout choice is independent of Quick check, Detailed and Expert. Use Appearance on the menu bar, Menu on a phone, or Settings in Classical HTML to preview colours.
 
 #### 2. Inspect time
 

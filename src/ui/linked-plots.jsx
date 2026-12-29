@@ -72,7 +72,7 @@ export function LinkedPlots({session,ctxResponse,response,pin,mode,setMode,bound
  const lanes=psych?chosen.map(key=>[key,axes[key]+' · '+v15Number(response.values[key],2),'violet','index',response.values[key],100]):
  [['bacGdL','Blood alcohol','eth',bacUnit(p),bacValue(selection.state.bacGdL,p)],['caffeineMgL','Caffeine','caf','mg/L',selection.state.caffeineMgL]];
  return <section className="pk-pane pk-central" aria-label="Linked time plots">
- {p.detailMode!=='default'&&<div className="pk-tabs">{[['exposure','Exposure','chart'],['experience','Experience','response']].map(([key,title,icon])=>
+ {p.detailMode!=='default'&&<div className="pk-tabs">{[['exposure','Concentrations','chart'],['experience','Responses','response']].map(([key,title,icon])=>
  <button key={key} type="button" aria-pressed={!inspectPanel&&key===mode} onClick={()=>{openInspector(false);setMode(key)}}><Icon name={icon}/>{title}</button>)}
  {narrow&&<button type="button" aria-pressed={inspectPanel} onClick={()=>openInspector(!inspectPanel)}>Inspector</button>}
  </div>}

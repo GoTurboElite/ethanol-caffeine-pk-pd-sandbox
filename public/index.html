@@ -3,7 +3,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111527'/%3E%3Cpath d='M13 43 26 17h8L21 43z' fill='%23ff5f72'/%3E%3Cpath d='M31 43 44 17h8L39 43z' fill='%238b5cf6'/%3E%3C/svg%3E">
-    <title>Ethanol + Caffeine PK/PD Sandbox v4.0.0</title>
+    <title>Ethanol + Caffeine PK/PD Sandbox v4.1.0</title>
 
 
 
@@ -67,8 +67,7 @@
 
 :root{--v160-bg:#f5f7f9;--v160-surface:#fff;--v160-soft:#eef2f5;--v160-text:#203348;--v160-muted:#526375;--v160-line:#d5dee6;--v160-accent:#216b61;--v160-accent-soft:#e8f3ef;--v160-bac:#945324;--v160-caf:#295fb1;--v160-danger:#a02c35;--v160-warning:#875516;--v160-text-size:16px;--v160-leading:1.55;--v160-pad:22px;--v160-gap:20px;--v15-bg:var(--v160-bg);--v15-panel:var(--v160-surface);--v15-text:var(--v160-text);--v15-muted:var(--v160-muted);--v15-line:var(--v160-line);--v15-accent:var(--v160-accent);--v15-soft:var(--v160-accent-soft)}
 html[data-v160-theme=dark]{color-scheme:dark;--v160-bg:#111c26;--v160-surface:#182630;--v160-soft:#22343f;--v160-text:#e4edf2;--v160-muted:#b2c1cc;--v160-line:#405562;--v160-accent:#91d3bd;--v160-accent-soft:#263f3a;--v160-bac:#e8ae79;--v160-caf:#8fb8ff;--v160-danger:#ffb3ba;--v160-warning:#eac58c}
-html[data-v160-palette^=royal-vapor]{--v160-accent:#7044a0;--v160-accent-soft:#f0eaf8}html[data-v160-theme=dark][data-v160-palette^=royal-vapor]{--v160-accent:#d0a9f2;--v160-accent-soft:#392c47}
-html[data-v160-palette=manuscript]{--v160-bg:#f4f1ea;--v160-surface:#fffdf8;--v160-soft:#eeeae0;--v160-accent:#5c6544;--v160-accent-soft:#eeefe7}
+
 html[data-v160-density=compact]{--v160-pad:16px;--v160-gap:14px}html[data-v160-line-spacing=relaxed]{--v160-leading:1.85}
 html[data-v160-contrast=true]{--v160-line:#647486;--v160-muted:#354b60}html[data-v160-contrast=true][data-v160-theme=dark]{--v160-line:#b0bfcb;--v160-muted:#d8e4ed}
 body{margin:0;background:var(--v160-bg);color:var(--v160-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:var(--v160-text-size);line-height:var(--v160-leading)}
@@ -111,7 +110,6 @@ html[data-v160-motion=reduced] *,html[data-v160-motion=reduced] *:before,html[da
 @media(max-width:900px){.v160-app{padding:0 20px}.v160-header{gap:12px;flex-wrap:wrap;padding:14px 0}.v160-header-actions{gap:2px;flex-wrap:wrap}.v160-header-actions .v15-button{padding:6px 8px}.v160-navigation{align-items:flex-start;flex-wrap:wrap;gap:0;padding:0 0 10px}.v160-navigation>nav{gap:24px;min-height:54px}.v160-view-controls{width:100%;justify-content:space-between;gap:10px}.v160-page-heading{flex-direction:column;gap:10px;margin:18px 0 10px}.v160-page-heading nav{justify-content:flex-start;flex-wrap:nowrap;width:100%}.v160-analysis-grid{grid-template-columns:220px minmax(0,1fr)}.v160-plots,.v160-input-rail{padding:16px}.v160-concentration{font-size:22px}.v160-plot>footer{align-items:flex-start;flex-wrap:wrap;gap:3px}.v160-plot footer .v160-link{min-height:28px}.v160-legacy-slot .calculation-person-column{position:static!important}.v160-footer{gap:6px}}
 @media(max-width:650px){.v160-app{padding:0 12px}.v160-header{padding:12px 0 8px;gap:9px}.v160-brand>a{font-size:15px}.v160-mark{width:30px;height:30px;font-size:16px;border-radius:7px}.v160-header-actions{width:100%;justify-content:space-between;gap:0}.v160-header-actions .v15-button{font-size:12px;min-height:40px;padding:7px}.v160-header-actions kbd{display:none}.v160-document-menu summary{font-size:12px}.v160-navigation>nav{gap:17px;width:100%;min-height:50px;justify-content:space-between}.v160-navigation>nav>a{font-size:12px;min-height:48px}.v160-view-controls{gap:8px}.v160-view-controls>label{font-size:11px;gap:7px}.v160-undo-controls span{font-size:11px}.v160-view-controls select{font-size:12px;max-width:114px}.v160-page-heading h1{font-size:23px}.v160-page-heading nav a{font-size:12px;min-height:36px;padding:7px 9px}.v160-calculation-state{font-size:11px;align-items:flex-start;margin-bottom:12px}.v160-calculation-state>span>span{font-size:11px}.v160-analysis-grid{display:flex;flex-direction:column;gap:14px}.v160-analysis-main{width:100%;order:0}.v160-input-rail{width:100%;order:1}.v160-plots{padding:15px}.v160-plots .v160-section-heading{align-items:flex-start}.v160-section-heading h2{font-size:15px}.v160-section-heading>span{max-width:115px;font-size:10px}.v160-plot{padding:12px 0 6px}.v160-concentration{font-size:22px}.v160-plot-meta{font-size:10px}.v160-series-label{font-size:12px}.v160-series-label small{font-size:10px}.v160-plot svg{margin-top:12px;min-height:92px}.v160-plot>footer{font-size:10px}.v160-plot footer .v160-link{font-size:10px!important}.v15-inspector{gap:12px}.v15-inspector .v15-slider{flex:1 1 100%}.v15-inspector>.v15-field:not(.v15-slider){flex:0 1 105px}.v15-inspection-time{flex:1 1 130px;font-size:11px}.v15-panel{padding:16px}.v15-panel>h2{font-size:17px}.v15-actions>.v15-field{flex:1 1 100%}.v15-guide-step{grid-template-columns:28px minmax(0,1fr);gap:10px}.v160-dialog,.v160-dialog.wide{max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}.v160-dialog>header{padding:14px 16px}.v160-dialog-body{padding:16px}.v160-dialog h2{font-size:18px}.v160-settings-tabs{gap:3px}.v160-settings-tabs .v15-button{font-size:12px;padding:7px 8px}.v160-settings-footer{align-items:flex-start}.v160-search-result{gap:9px}.v160-search-result b{font-size:13px}.v160-search-result span:last-child{font-size:11px;max-width:90px}.v160-inline-values{font-size:12px;flex-wrap:wrap}.v160-input-rail .v160-intake-list{max-height:none}.v160-footer{font-size:10px;gap:4px}.v160-feedback,.v160-update{font-size:12px}.v160-legacy-slot .workspace-title-row{flex-wrap:wrap}}
 
-
 :root{--v160-scale:1;--v160-control:#7c8d9b}
 html[data-v160-theme=dark]{--v160-control:#8aa1b1}
 .v160-app .v15-field :is(input,select,textarea){border-color:var(--v160-control)}
@@ -135,12 +133,7 @@ html[data-v160-text="20"] .v160-legacy-slot :is(label,p,td,input,select,textarea
 .v160-undo-controls .v15-button[aria-disabled=true]{opacity:.48;cursor:not-allowed}
 @media(max-width:650px){.v160-navigation>nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-width:0}.v160-navigation>nav>a{min-width:0;white-space:normal;justify-content:center;text-align:center;line-height:1.4;padding:8px 2px}}
 html[data-v160-theme=light]{color-scheme:light}
-html[data-v160-palette=workbench-light]{--v160-bg:#f4f6fa;--v160-text:#172033;--v160-muted:#526078;--v160-accent:#5145a6;--v160-accent-soft:#edeafa}
-html[data-v160-palette=workbench-dark]{--v160-bg:#131a27;--v160-surface:#1c2434;--v160-soft:#29364b;--v160-text:#e8eef9;--v160-muted:#b9c5db;--v160-line:#44536c;--v160-accent:#b8b3ff;--v160-accent-soft:#30334d}
-html[data-v160-palette=chromatic]{--v160-bg:#f5faf9;--v160-surface:#fffdfb;--v160-soft:#edf5fa;--v160-text:#1f2433;--v160-muted:#536075;--v160-accent:#146d65;--v160-accent-soft:#e3f4ef}
-html[data-v160-palette=clinical]{--v160-bg:#f4f7f8;--v160-soft:#edf3f6;--v160-text:#182f42;--v160-muted:#4d6475;--v160-accent:#235b7a;--v160-accent-soft:#e7f1f8}
-html[data-v160-palette=spectral]{--v160-bg:#f4f7fb;--v160-surface:#fffefe;--v160-soft:#eef2fa;--v160-text:#172033;--v160-muted:#536075;--v160-accent:#5e3c94;--v160-accent-soft:#efe9f8}
-html[data-v160-palette=midnight]{--v160-bg:#0c1422;--v160-surface:#101e2f;--v160-soft:#1b2c44;--v160-text:#edf5ff;--v160-muted:#b7c5d8;--v160-accent:#7addcd;--v160-accent-soft:#173e42}
+
 html[data-v160-theme] body:has(.v160-app){background:var(--v160-bg);color:var(--v160-text)}
 .v160-legacy-slot>.app-shell,.modal-backdrop.app-shell{--ethanol:var(--v160-bac);--caffeine:var(--v160-caf);--chart-bac:var(--v160-bac);--chart-caffeine:var(--v160-caf)}
 .v160-app button,.modal-backdrop.app-shell button{transition-property:box-shadow,transform!important}
@@ -634,7 +627,6 @@ html[data-v160-theme=dark] :is(.q31-card,.q31-empty,.q31-wait,.q31-form){--q31-w
 .v160-app[data-layout=workbench] .pk-title .pk-description{border-left:1px solid #ffffff50;padding-left:12px;margin-left:4px;line-height:1.2;color:#f1eafb}
 .v160-app[data-layout=workbench] .pk-app .pk-icon{width:16px;height:16px;flex-shrink:0;display:block;stroke-width:1.75;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .v160-app[data-layout=workbench] .pk-app .pk-logo{width:28px;height:28px;flex-shrink:0}
-.v160-app[data-layout=workbench] .pk-app .pk-switch{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:calc(12px * var(--v160-scale,1));font-weight:500}
 .v160-app[data-layout=workbench] .pk-app select{appearance:auto;display:inline-block;background:var(--paper);color:var(--ink);font-weight:600;min-height:28px;padding:4px 3px;border-radius:4px}
 .v160-app[data-layout=workbench] .pk-app .pk-tools,.v160-app[data-layout=workbench] .pk-app .pk-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .v160-app[data-layout=workbench] .pk-app .pk-tools{background:linear-gradient(var(--face),var(--rail));padding:7px 9px;box-shadow:var(--rimlight);border-bottom:1px solid var(--rim)}
@@ -703,7 +695,7 @@ html[data-v160-theme=dark] :is(.q31-card,.q31-empty,.q31-wait,.q31-form){--q31-w
 @container pk (max-width:630px){
  .v160-app[data-layout=workbench] .pk-app .pk-title{padding:6px 8px;gap:6px}
  .v160-app[data-layout=workbench] .pk-app .pk-title strong{font-size:14px}
- .v160-app[data-layout=workbench] .pk-app .pk-title .pk-description,.v160-app[data-layout=workbench] .pk-app .pk-title .pk-switch span,.v160-app[data-layout=workbench] .pk-app .pk-desktop{display:none}
+ .v160-app[data-layout=workbench] .pk-app .pk-title .pk-description,.v160-app[data-layout=workbench] .pk-app .pk-desktop{display:none}
  .v160-app[data-layout=workbench] .pk-app .pk-tools{display:grid;grid-template-columns:1fr;gap:4px;padding:6px}
  .v160-app[data-layout=workbench] .pk-app .pk-tools .pk-set button{flex:1;padding-inline:4px;font-size:calc(12px * var(--v160-scale,1))}
  .v160-app[data-layout=workbench] .pk-app .pk-meter{grid-template-columns:1fr 1fr}
@@ -728,8 +720,6 @@ html[data-v160-theme=dark] :is(.q31-card,.q31-empty,.q31-wait,.q31-form){--q31-w
 @media(prefers-reduced-motion:no-preference){.v160-app[data-layout=workbench] .pk-app button{transition:box-shadow .12s,background-color .12s}}
 
 /* The document layout remains independent of the instrument frame. */
-.v160-app[data-layout=classic] .pk-switch{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--v160-muted);font-size:13px}
-.v160-app[data-layout=classic] .pk-switch select{font-size:13px;padding:4px 24px 4px 7px;width:auto;min-width:118px}
 .v160-app[data-layout=classic] .v160-brand{min-width:0;gap:10px;flex-wrap:wrap}
 .v160-app[data-layout=workbench]{padding:0 10px 6px;max-width:none;--v4-font:"Segoe UI",system-ui,sans-serif}
 html[data-v160-theme=dark] .v160-app[data-layout=workbench] .pk-app{color-scheme:dark;--q31-warning:#ffbfa2}
@@ -833,7 +823,6 @@ html[data-v160-theme=light] .v160-app[data-layout=workbench] .pk-app{color-schem
  .v160-app[data-layout=workbench] .pk-app .pk-pane{max-height:640px}
 }
 @media(max-width:700px){
- .v160-app[data-layout=classic] .pk-switch span{display:none}
  .v160-app[data-layout=classic] .v160-brand{width:100%;gap:3px}
  .v160-app[data-layout=workbench]{padding:0 3px 62px}
  .v160-app[data-layout=workbench] .pk-header .pk-tools nav{position:fixed;left:0;bottom:0;right:0;z-index:60;background:var(--face);border-top:1px solid var(--rim);flex-wrap:nowrap;padding-bottom:env(safe-area-inset-bottom)}
@@ -848,8 +837,7 @@ html[data-v160-theme=light] .v160-app[data-layout=workbench] .pk-app{color-schem
  .v160-app[data-layout=workbench] .pk-samples .pk-icon{grid-row:span 2}
  .v160-app[data-layout=workbench] .pk-actions{gap:4px}
  .v160-app[data-layout=workbench] .pk-actions button{flex:auto;font-size:13px;padding:4px 5px}
- .v160-app[data-layout=workbench] .pk-title .pk-description,.v160-app[data-layout=workbench] .pk-title .pk-switch span{display:none}
- .v160-app[data-layout=workbench] .pk-title .pk-switch select{max-width:116px;font-size:12px}
+ .v160-app[data-layout=workbench] .pk-title .pk-description{display:none}
  .v160-app[data-layout=workbench] .pk-title>a{gap:4px}
  .v160-app[data-layout=workbench] .pk-title .pk-logo{width:22px}
  .v160-app[data-layout=workbench] .pk-app .pk-title{padding:4px;gap:3px}
@@ -888,6 +876,258 @@ html[data-v160-motion=reduced] .v160-app[data-layout=workbench] *{transition:non
 }
 .v160-app[data-layout=workbench] .pk-app .pk-transport button{min-width:30px}
 @media (max-width:760px){.v160-app[data-layout=workbench] .pk-app .pk-transport button{min-width:44px}}
+
+/* One set of interface colours per preset. Miniatures use the same surfaces.
+   The system preference delegates to the two Clarity palettes. */
+html[data-v160-palette="clarity-light"], .pk-sample[data-preview="clarity-light"],
+html[data-v160-palette="clarity-system"][data-v160-theme="light"]{
+ --v160-bg:#f2f6f7;--v160-surface:#ffffff;--v160-soft:#eaf1f3;--v160-text:#163143;
+ --v160-muted:#475c6a;--v160-line:#c8d6dd;--v160-accent:#247068;--v160-accent-soft:#dbf1ed;
+ --pk-top:#245060;--pk-base:#153447;--pk-cta:#167265;--pk-stripe:#4abcb1;
+ color-scheme:light;
+}
+html[data-v160-palette="clarity-dark"], .pk-sample[data-preview="clarity-dark"],
+html[data-v160-palette="clarity-system"][data-v160-theme="dark"]{
+ --v160-bg:#0e1b23;--v160-surface:#152831;--v160-soft:#1e3741;--v160-text:#ecf6f7;
+ --v160-muted:#b6ccd4;--v160-line:#405d69;--v160-accent:#8de0cd;--v160-accent-soft:#234944;
+ --pk-top:#215160;--pk-base:#123340;--pk-cta:#156354;--pk-stripe:#61d8b8;
+ color-scheme:dark;
+}
+html[data-v160-palette="workbench-light"], .pk-sample[data-preview="workbench-light"]{
+ --v160-bg:#d4ddea;--v160-surface:#f9fbff;--v160-soft:#e4ebf6;--v160-text:#192b44;
+ --v160-muted:#465875;--v160-line:#afbdd3;--v160-accent:#254884;--v160-accent-soft:#d7e5ff;
+ --pk-top:#436293;--pk-base:#203969;--pk-cta:#2f4d86;--pk-stripe:#accafa;
+ color-scheme:light;
+}
+html[data-v160-palette="workbench-dark"], .pk-sample[data-preview="workbench-dark"]{
+ --v160-bg:#161922;--v160-surface:#212634;--v160-soft:#30374b;--v160-text:#f3f5ff;
+ --v160-muted:#c4cce1;--v160-line:#515d76;--v160-accent:#b5caff;--v160-accent-soft:#334877;
+ --pk-top:#384970;--pk-base:#1b233c;--pk-cta:#354f8b;--pk-stripe:#a8b8ff;
+ color-scheme:dark;
+}
+html[data-v160-palette="clinical"], .pk-sample[data-preview="clinical"]{
+ --v160-bg:#f1f8fe;--v160-surface:#ffffff;--v160-soft:#e2f1ff;--v160-text:#102b44;
+ --v160-muted:#3e5971;--v160-line:#afcde6;--v160-accent:#004e9d;--v160-accent-soft:#cce6ff;
+ --pk-top:#005795;--pk-base:#00316c;--pk-cta:#005598;--pk-stripe:#26c9fb;
+ color-scheme:light;
+}
+html[data-v160-palette="manuscript"], .pk-sample[data-preview="manuscript"]{
+ --v160-bg:#eee5d3;--v160-surface:#fffcf4;--v160-soft:#f5eddb;--v160-text:#372d24;
+ --v160-muted:#64523d;--v160-line:#d1c1a8;--v160-accent:#684420;--v160-accent-soft:#f4e3bf;
+ --pk-top:#665039;--pk-base:#40301d;--pk-cta:#654426;--pk-stripe:#d5b177;
+ color-scheme:light;
+}
+html[data-v160-palette="chromatic"], .pk-sample[data-preview="chromatic"]{
+ --v160-bg:#f9eae4;--v160-surface:#fffcf9;--v160-soft:#fcefe9;--v160-text:#3b2334;
+ --v160-muted:#684d57;--v160-line:#e2c1be;--v160-accent:#932950;--v160-accent-soft:#fbdbe1;
+ --pk-top:#94294a;--pk-base:#562444;--pk-cta:#99214e;--pk-stripe:#ffb160;
+ color-scheme:light;
+}
+html[data-v160-palette="spectral"], .pk-sample[data-preview="spectral"]{
+ --v160-bg:#eae9ff;--v160-surface:#fdfdff;--v160-soft:#efedff;--v160-text:#241f46;
+ --v160-muted:#544e75;--v160-line:#c8c0eb;--v160-accent:#5231a0;--v160-accent-soft:#e1dcff;
+ --pk-top:#393784;--pk-base:#31275f;--pk-cta:#513496;--pk-stripe:#5cdbd6;
+ color-scheme:light;
+}
+html[data-v160-palette="midnight"], .pk-sample[data-preview="midnight"]{
+ --v160-bg:#020812;--v160-surface:#091422;--v160-soft:#102334;--v160-text:#e4edf9;
+ --v160-muted:#adc0d6;--v160-line:#364b64;--v160-accent:#ffcf76;--v160-accent-soft:#493714;
+ --pk-top:#182b46;--pk-base:#071120;--pk-cta:#764714;--pk-stripe:#ffcc66;
+ color-scheme:dark;
+}
+html[data-v160-palette="royal-vapor-light"], .pk-sample[data-preview="royal-vapor-light"]{
+ --v160-bg:#efe8ff;--v160-surface:#fffaff;--v160-soft:#f1ebff;--v160-text:#291547;
+ --v160-muted:#5a4277;--v160-line:#cdbce9;--v160-accent:#6500ac;--v160-accent-soft:#e9d7ff;
+ --pk-top:#52179f;--pk-base:#320067;--pk-cta:#6e0cb8;--pk-stripe:#e937ad;
+ color-scheme:light;
+}
+html[data-v160-palette="royal-vapor-dark"], .pk-sample[data-preview="royal-vapor-dark"]{
+ --v160-bg:#100721;--v160-surface:#1d1036;--v160-soft:#2b184d;--v160-text:#f7efff;
+ --v160-muted:#dac5ef;--v160-line:#614183;--v160-accent:#e1b1ff;--v160-accent-soft:#4c2375;
+ --pk-top:#340666;--pk-base:#16042d;--pk-cta:#7520c4;--pk-stripe:#54ecff;
+ color-scheme:dark;
+}
+@media (prefers-color-scheme:light){.pk-sample[data-preview="clarity-system"]{--pk-top:#245060;--pk-base:#153447;--v160-surface:#fff;--v160-accent:#247068;--v160-soft:#eaf1f3;color-scheme:light}}
+@media (prefers-color-scheme:dark){.pk-sample[data-preview="clarity-system"]{--pk-top:#215160;--pk-base:#123340;--v160-surface:#152831;--v160-accent:#8de0cd;--v160-soft:#1e3741;color-scheme:dark}}
+
+/* Keep shared semantics separate from theme decoration. */
+html[data-v160-palette],.pk-sample{
+ --preview-eth:light-dark(#984109,#ffb66c);
+ --preview-caf:light-dark(#1055a9,#81c5ff);
+ --pk-banner:linear-gradient(180deg,var(--pk-top),var(--pk-base));
+}
+html[data-v160-palette]{
+ --v160-bac:var(--preview-eth);--v160-caf:var(--preview-caf);
+ --v160-control:color-mix(in srgb,var(--v160-text) 55%,var(--v160-surface));
+ --pk-edge:color-mix(in srgb,var(--v160-text) 46%,var(--v160-surface));
+ --pk-panel:color-mix(in srgb,var(--v160-soft),var(--v160-line) 32%);
+ --pk-shadow:color-mix(in srgb,var(--v160-soft),var(--v160-line) 60%);
+}
+html[data-v160-palette="chromatic"],[data-preview="chromatic"]{--pk-banner:linear-gradient(100deg,#83284b,#942d4f 52%,#284760 78%,#135859)}
+html[data-v160-palette="spectral"],[data-preview="spectral"]{--pk-banner:linear-gradient(115deg,#273780,#52338c 42%,#23466e 76%,#0a5a66)}
+html[data-v160-palette^="royal-vapor"],[data-preview^="royal-vapor"]{
+ --pk-banner:linear-gradient(110deg,var(--pk-base) 3%,var(--pk-top) 39%,#7524ab 57%,#55138e 68%,var(--pk-base) 93%);
+ --pk-beam:linear-gradient(90deg,#9500ff 0%,#fc41b4 35%,#9f63ff 63%,#12dbea 100%);
+}
+html[data-v160-palette^="royal-vapor"] .v160-app :is(.pk-title,.v160-header){
+ background:var(--pk-beam) bottom/100% 3px no-repeat,var(--pk-banner);color:#fff;
+}
+html[data-v160-palette^="royal-vapor"] .v160-app[data-layout=classic] .v160-header{
+ border-radius:5px 5px 0 0;padding-inline:8px;
+}
+html[data-v160-palette^="royal-vapor"] .v160-header :is(.v160-brand a,.v160-session-name,.v160-header-actions>button,.v160-header-actions>a,.v160-document-menu summary){color:#fff}
+html[data-v160-palette^="royal-vapor"] .v160-header .v160-header-actions>:is(button,a):hover,
+html[data-v160-palette^="royal-vapor"] .v160-document-menu summary:hover{color:white;background:#431775}
+html[data-v160-palette^="royal-vapor"] .v160-header kbd{color:#eddcff;border-color:#debfff;background:#371763}
+html[data-v160-palette^="royal-vapor"] .v160-mark{background:#ffcbef;color:#39125b}
+.v160-app[data-layout=workbench] .pk-frame .pk-app{
+ --ink:var(--v160-text);--mut:var(--v160-muted);--paper:var(--v160-surface);--face:var(--v160-soft);
+ --rail:var(--pk-panel);--shade:var(--pk-shadow);--line:var(--v160-line);--rim:var(--pk-edge);
+ --soft:color-mix(in srgb,var(--v160-line) 70%,var(--v160-surface));--accent:var(--v160-accent);
+ --select:var(--v160-accent-soft);--eth:var(--v160-bac);--caf:var(--v160-caf);
+ --titleA:var(--pk-top);--titleB:var(--pk-base);--hi:color-mix(in srgb,white 18%,var(--paper));
+}
+.v160-app[data-layout=workbench] .pk-frame .pk-app .pk-title{
+ background:linear-gradient(var(--pk-stripe),var(--pk-stripe)) bottom/100% 2px no-repeat,var(--pk-banner)
+}
+.v160-app[data-layout=workbench] .pk-frame .pk-app button.pk-primary{
+ background:linear-gradient(var(--pk-cta),color-mix(in srgb,var(--pk-cta) 82%,black));border-color:var(--pk-cta);color:white;
+}
+.v160-app[data-layout=workbench] .pk-app .pk-menu-row .pk-appearance i{
+ width:15px;height:15px;border-radius:50%;border:1px solid var(--pk-edge);
+ background:conic-gradient(#5f4ad8,#d43d87,#ffba64,#15ac98,#5f4ad8);
+}
+.v160-app[data-layout=workbench] .pk-tools nav a[aria-current]{
+ font-weight:700;outline:1px solid var(--accent);outline-offset:-1px;
+}
+.v160-app[data-layout=workbench] .pk-app .pk-tools .pk-set button[aria-pressed=true]{
+ background:var(--accent);color:var(--paper);border-color:var(--accent);box-shadow:none;
+}
+.v160-app[data-layout=workbench] .pk-app .pk-meter .pk-at.live{
+ background:#153e77;color:white;box-shadow:inset 0 -4px #73d5ff;
+}
+.v160-app[data-layout=workbench] .pk-app .pk-at.live .pk-m-head:after{
+ content:"";width:8px;height:8px;border-radius:50%;background:#a5eaff;box-shadow:0 0 0 2px #a5eaff45;
+}
+html[data-v160-palette="clinical"] .pk-frame .pk-app{--raised:var(--paper);--rimlight:none;box-shadow:none}
+html[data-v160-palette="manuscript"] .v160-app :is(.pk-title strong,.pk-pane h3,.pk-empty h2,.v160-brand a,h1){font-family:Georgia,serif}
+html[data-v160-palette^="royal-vapor"] .pk-frame .pk-app .pk-pane h3{
+ background:linear-gradient(110deg,var(--select),var(--paper));border-bottom-color:var(--rim)
+}
+html[data-v160-palette^="royal-vapor"] .v160-app .pk-app .pk-tabs button[aria-pressed=true]{
+ background:var(--pk-beam) top/100% 3px no-repeat,var(--paper);box-shadow:none
+}
+html[data-v160-palette^="royal-vapor"] .pk-frame .pk-app .pk-graph{
+ background-image:linear-gradient(180deg,transparent 52%,color-mix(in srgb,var(--select) 45%,transparent));
+}
+html[data-v160-contrast=true][data-v160-palette]{--v160-line:light-dark(#52647a,#b8cadb);--v160-muted:var(--v160-text);--pk-edge:var(--v160-text);--pk-panel:var(--v160-soft);--pk-shadow:var(--v160-soft)}
+html[data-v160-contrast=true] .pk-frame .pk-app{--raised:var(--paper);--rimlight:none}
+html[data-v160-motion=reduced] .v160-app[data-layout=workbench] .pk-app button{transition:none}
+
+
+/* Both destinations stay visible, including in the narrow title bar. */
+ .v160-app .pk-layout{
+ display:inline-flex;align-items:stretch;margin-left:auto;flex:none;gap:2px;
+ border:1px solid var(--pk-edge);padding:2px;border-radius:6px;background:var(--v160-surface);
+}
+.v160-app[data-layout=workbench] .pk-title .pk-layout{border-color:#ffffff99}
+.v160-app .pk-layout button,.v160-app[data-layout=workbench] .pk-app .pk-layout button{
+ display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;cursor:pointer;
+ font:600 calc(13px * var(--v160-scale,1))/1.2 "Segoe UI",system-ui,sans-serif;
+ min-height:30px;padding:4px 9px;border-radius:3px;background:var(--v160-surface);
+ color:var(--v160-accent);border:1px solid transparent;box-shadow:none;
+}
+.v160-app .pk-layout button:not([aria-pressed=true]):hover,
+.v160-app[data-layout=workbench] .pk-app .pk-layout button:not([aria-pressed=true]):hover{
+ background:var(--v160-accent-soft);border-color:var(--v160-accent)
+}
+.v160-app .pk-layout button[aria-pressed=true],.v160-app[data-layout=workbench] .pk-app .pk-layout button[aria-pressed=true]{
+ color:var(--v160-surface);background:var(--v160-accent);border-color:var(--v160-accent);box-shadow:none
+}
+ .pk-layout .pk-tick,.pk-gallery .pk-tick{visibility:hidden;font-weight:800}
+.pk-layout button[aria-pressed=true] .pk-tick,.pk-gallery button[aria-pressed=true] .pk-tick{visibility:visible}
+.v160-app :is(.pk-layout,.pk-gallery) button:focus-visible{outline:2px solid var(--v160-text);outline-offset:1px;box-shadow:0 0 0 5px var(--v160-surface);z-index:2}
+.v160-app .v160-brand .v160-session-name{min-width:0;max-width:16vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:901px){
+ .v160-app[data-layout=classic] .v160-brand{flex:1;flex-wrap:nowrap}
+ .v160-app[data-layout=classic] .v160-header{flex-wrap:wrap}
+ .v160-app[data-layout=classic] .v160-brand>a{flex:none}
+}
+@media (max-width:1120px){.v160-app[data-layout=classic] .v160-brand .v160-session-name{display:none}}
+@media (max-width:900px){.v160-app[data-layout=classic] .v160-brand{width:100%}}
+@media (max-width:700px){
+ .v160-app .pk-layout{padding:1px;gap:1px;border-radius:4px}
+ .v160-app .pk-layout button,.v160-app[data-layout=workbench] .pk-app .pk-layout button{
+  font-size:clamp(13px,3.55vw,16px)!important;padding:3px 6px;min-height:40px;
+ }
+ .v160-app .pk-layout .pk-tick{font-size:11px}
+ .v160-app[data-layout=workbench] .pk-title .pk-menu{flex:none}
+ .v160-app[data-layout=workbench] .pk-title .pk-menu summary{min-height:44px;display:grid;place-items:center;padding:4px 8px}
+ .v160-app[data-layout=workbench] .pk-app .pk-tabs button{font-size:clamp(12px,3.55vw,16px)!important;overflow-wrap:normal}
+ .v160-app[data-layout=workbench] .pk-app .pk-tabs button:first-child{flex-grow:1.55}
+}
+@media (max-width:530px){
+ .v160-app .pk-long-name,.v160-app[data-layout=workbench] .pk-app .pk-title .pk-logo{display:none}
+ .v160-app[data-layout=workbench] .pk-title .pk-menu summary{font-size:13px;padding:2px 6px}
+ .v160-app[data-layout=classic] .v160-brand>a{gap:4px}
+}
+@media (max-width:370px){
+ .v160-app .pk-layout button,.v160-app[data-layout=workbench] .pk-app .pk-layout button{padding-inline:3px;gap:1px}
+ .v160-app[data-layout=classic] .v160-brand .v160-mark{display:none}
+}
+@media (max-width:320px){
+ .v160-app[data-layout=workbench] .pk-app .pk-title strong{font-size:12px}
+ .v160-app[data-layout=workbench] .pk-title .pk-menu summary{padding-inline:4px}
+}
+@media(pointer:coarse){.v160-app .pk-layout button,.v160-app[data-layout=workbench] .pk-app .pk-layout button{min-height:44px}}
+/* Miniature previews are decorative. Text and selected state use the active theme. */
+.pk-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.pk-gallery button{
+ background:var(--v160-surface);border:1px solid var(--v160-control);border-radius:5px;
+ cursor:pointer;text-align:left;overflow:hidden;font:600 .85em/1.3 system-ui,sans-serif;
+ color:var(--v160-text);padding:5px;display:flex;flex-direction:column;justify-content:space-between;gap:3px;
+}
+.pk-gallery button:is(:hover,[aria-pressed=true]){
+ background:var(--v160-accent-soft);color:var(--v160-accent);border-color:var(--v160-accent);
+}
+.pk-gallery button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--v160-accent)}
+.pk-gallery .pk-sample-name{padding:2px 4px;display:flex;align-items:center;gap:4px}
+.pk-sample{display:grid;grid-template-columns:24% 1fr;grid-template-rows:10px 24px;gap:3px;
+ width:100%;border-radius:3px;overflow:hidden;background:var(--v160-soft);border:1px solid var(--v160-line)}
+.pk-sample-head{grid-column:span 2;background:var(--pk-banner)}
+.pk-sample[data-preview^=royal-vapor] .pk-sample-head{background:var(--pk-beam) bottom/100% 2px no-repeat,var(--pk-banner)}
+.pk-sample-rail{background:linear-gradient(to bottom,var(--v160-accent) 30%,transparent 30% 46%,var(--v160-surface) 46% 65%,transparent 65% 80%,var(--v160-surface) 80%)}
+.pk-sample svg{width:100%;height:100%;background:var(--v160-surface)}
+@media(max-width:640px){.pk-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.pk-gallery button{font-size:14px!important}}
+@media(forced-colors:active){
+ .v160-app .pk-layout button[aria-pressed=true],.pk-gallery button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+}
+
+
+/* The horizon is confined to otherwise empty space above the menus. */
+.pk-horizon{display:none}
+@media(min-width:1000px){
+ html[data-v160-palette^="royal-vapor"] .pk-title .pk-horizon{
+  display:block;position:relative;flex:1;align-self:stretch;margin-block:-6px -4px;overflow:hidden;
+  background:linear-gradient(transparent 65%,#f4a8f9b0 66%,#e578ff24 69%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent,#000 30%,#000 70%,transparent);
+ }
+ .pk-horizon:before{
+  content:"";position:absolute;bottom:32%;left:55%;height:64%;aspect-ratio:1.75;
+  border-radius:60% 60% 0 0/100% 100% 0 0;
+  background:linear-gradient(#ffdaa3,#ff90ce 55%,#fc55d1);
+  mask-image:linear-gradient(#000 46%,transparent 46% 52%,#000 52% 66%,transparent 66% 74%,#000 74% 84%,transparent 84% 93%,#000 93%);
+ }
+ .pk-horizon:after{
+  content:"";position:absolute;inset:67% -12% -25%;
+  background:repeating-linear-gradient(90deg,#97e9ff6b 0 1px,transparent 1px 18px),repeating-linear-gradient(#dfa8ff87 0 1px,transparent 1px 7px);
+  transform:perspective(30px) rotateX(51deg);transform-origin:center top
+ }
+}
+@media(prefers-contrast:more),(forced-colors:active){
+ html[data-v160-palette^="royal-vapor"] .pk-title .pk-horizon{display:none}
+}
+html[data-v160-contrast=true][data-v160-palette] .pk-title .pk-horizon{display:none}
 </style>
 <script id="pk-kernel-source" type="text/plain">var PKCore=(()=>{
 const Vv = "0.3.0";
@@ -5357,7 +5597,7 @@ function kj(e, t, n, a, acceptedNumerical, acceptedBehavioural) {
     validationMessages: []
   };
 }
-const Vi = "4.0.0";
+const Vi = "4.1.0";
 const tg = "ethanol-caffeine-pk-scenario";
 const Cr = "0.8.2";
 const zp = "0.8.3";
@@ -5373,7 +5613,7 @@ const qt = {
   scenarioSchemaVersion: Cr,
   modelEngineVersion: Pj,
   maintenanceRelease: "1.0.1",
-  buildFingerprint: "bfc2a6e6edba422b717ebccd073911dafee7c77ece7650044631bcb7d1d59dc7",
+  buildFingerprint: "6dfd7d6c54ef51546b797fd41ecf1e88f3ef676673dd9e77393cfa3eff094e6f",
   engineCompatibility: Pj,
   constantsVersion: TB,
   presetSetVersion: NB,
@@ -8151,7 +8391,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   var V15_VERSION, V15_PROJECT_SCHEMA, V15_PROJECT_SCHEMA_VERSION, V15_HISTORY_LIMIT, V15_MAX_PROJECT_BYTES, v15Clone, V15History;
   var init_core = __esm({
     "src/session/core.mjs"() {
-      V15_VERSION = "4.0.0";
+      V15_VERSION = "4.1.0";
       V15_PROJECT_SCHEMA = "ethanol-caffeine-session";
       V15_PROJECT_SCHEMA_VERSION = "1.4.0";
       V15_HISTORY_LIMIT = 60;
@@ -11090,7 +11330,20 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     }];
   }
   function LayoutChoice({ layout, onLayout }) {
-    return /* @__PURE__ */ h("label", { className: "pk-switch" }, /* @__PURE__ */ h("span", null, "Layout"), /* @__PURE__ */ h("select", { "aria-label": "Interface layout", value: layout, onChange: (e) => onLayout(e.target.value) }, /* @__PURE__ */ h("option", { value: "workbench" }, "Workbench"), /* @__PURE__ */ h("option", { value: "classic" }, "Classical HTML")));
+    return /* @__PURE__ */ h("div", { className: "pk-layout", role: "group", "aria-label": "Interface layout" }, [["workbench", "Workbench"], ["classic", "Classical HTML"]].map(([value2, label]) => /* @__PURE__ */ h(
+      "button",
+      {
+        key: value2,
+        type: "button",
+        "aria-pressed": layout === value2,
+        title: layout === value2 ? label + " is active" : "Switch to " + label,
+        onClick: () => {
+          if (layout !== value2) onLayout(value2);
+        }
+      },
+      /* @__PURE__ */ h("span", { "aria-hidden": "true", className: "pk-tick" }, "\u2713"),
+      label
+    )));
   }
   function Menu({ title, items }) {
     const ref = React.useRef();
@@ -11117,7 +11370,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   function CommandBar({ state, ui, nav, layoutChoice, openDialog, exportSession }) {
     const depth = state.presentation.detailMode, undo = () => action(() => controller.undo()), redo = () => action(() => controller.redo());
     const disabled = !controller.canSave(), menus = [
-      ["File", [["Saved sessions", "#session/projects"], ["Session JSON", exportSession, disabled], ["Analysis report", "#session/report"], ["Export data", "#export"], ["Standalone HTML", "./standalone-v4.0.0.html"]]],
+      ["File", [["Saved sessions", "#session/projects"], ["Session JSON", exportSession, disabled], ["Analysis report", "#session/report"], ["Export data", "#export"], ["Standalone HTML", "./standalone-v4.1.0.html"]]],
       ["Edit", [["Undo", undo, !controller.history.canUndo], ["Redo", redo, !controller.history.canRedo], ["Find a control \xB7 Ctrl K", () => openDialog("search")], ["Person and horizon", ui.person], ["New intake", ui.add, disabled]]],
       ["Session", [["Workbench inputs", ui.home], ["Full inputs", ui.editors], ["Schedule", "#session/timeline"], ["Observations", "#session/observations"]]],
       ["View", [["Quick check", () => controller.setDetailMode("default")], ["Detailed", () => controller.setDetailMode("detailed")], ["Expert", () => controller.setDetailMode("expert")], ["Settings", () => openDialog("settings")]]],
@@ -11127,7 +11380,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       ["Tools", [["Diagnostics", "#expert"], ["Numerical data", "#results/data"], ["Reset pane sizes", ui.reset], ["Settings", () => openDialog("settings")]]],
       ["Help", [["Guide", () => navigate("help", depth)], ["Model sources", () => bridge.openSurface("about")]]]
     ];
-    return /* @__PURE__ */ h("header", { className: "pk-frame pk-header" }, /* @__PURE__ */ h("div", { className: "pk-app" }, /* @__PURE__ */ h("div", { className: "pk-title" }, /* @__PURE__ */ h("a", { href: "#calculate", onClick: ui.home, "aria-label": "PK/PD Sandbox session home" }, /* @__PURE__ */ h("svg", { className: "pk-logo", "aria-hidden": "true", viewBox: "0 0 32 32" }, /* @__PURE__ */ h("rect", { x: "1", y: "1", width: "30", height: "30", rx: "6", fill: "#24183f", stroke: "#9583bf" }), /* @__PURE__ */ h("path", { d: "M5 24C10 24 7 6 13 6S15 23 27 23", fill: "none", stroke: "#ffc46e", strokeWidth: "2.3" }), /* @__PURE__ */ h("path", { d: "M5 24Q7 14 14 14T27 16", stroke: "#75ceff", strokeWidth: "2.2", fill: "none" })), /* @__PURE__ */ h("strong", null, "PK/PD Sandbox")), /* @__PURE__ */ h("span", { className: "pk-description" }, "4.0.0\u3000\xB7\u3000", state.document.title || "Untitled session"), layoutChoice, /* @__PURE__ */ h(Menu, { title: "Menu", items: [...menus[0][1], ...menus[1][1], ...menus[2][1], ...menus[7][1], ...menus[8][1]] })), /* @__PURE__ */ h("div", { className: "pk-menu-row" }, menus.map(([title, items]) => /* @__PURE__ */ h(Menu, { key: title, title, items })), /* @__PURE__ */ h("button", { className: "pk-spacer", type: "button", onClick: () => openDialog("search") }, "Find\u3000Ctrl K"), /* @__PURE__ */ h("button", { disabled: !controller.history.canUndo, onClick: undo, type: "button" }, "\u21B6 Undo"), /* @__PURE__ */ h("button", { disabled: !controller.history.canRedo, onClick: redo, type: "button" }, "\u21B7 Redo")), /* @__PURE__ */ h("div", { className: "pk-tools" }, /* @__PURE__ */ h("div", { className: "pk-set", role: "group", "aria-label": "Scientific depth" }, ["Quick check", "Detailed", "Expert"].map((name, i) => {
+    return /* @__PURE__ */ h("header", { className: "pk-frame pk-header" }, /* @__PURE__ */ h("div", { className: "pk-app" }, /* @__PURE__ */ h("div", { className: "pk-title" }, /* @__PURE__ */ h("a", { href: "#calculate", onClick: ui.home, "aria-label": "PK/PD Sandbox session home" }, /* @__PURE__ */ h("svg", { className: "pk-logo", "aria-hidden": "true", viewBox: "0 0 32 32" }, /* @__PURE__ */ h("rect", { x: "1", y: "1", width: "30", height: "30", rx: "6", fill: "#24183f", stroke: "#9583bf" }), /* @__PURE__ */ h("path", { d: "M5 24C10 24 7 6 13 6S15 23 27 23", fill: "none", stroke: "#ffc46e", strokeWidth: "2.3" }), /* @__PURE__ */ h("path", { d: "M5 24Q7 14 14 14T27 16", stroke: "#75ceff", strokeWidth: "2.2", fill: "none" })), /* @__PURE__ */ h("strong", null, "PK/PD", /* @__PURE__ */ h("span", { className: "pk-long-name" }, " Sandbox"))), /* @__PURE__ */ h("span", { className: "pk-description" }, "4.1.0\u3000\xB7\u3000", state.document.title || "Untitled session"), /* @__PURE__ */ h("span", { className: "pk-horizon", "aria-hidden": "true" }), layoutChoice, /* @__PURE__ */ h(Menu, { title: "Menu", items: [["Appearance", () => openDialog("appearance")], ...menus[0][1], ...menus[1][1], ...menus[2][1], ...menus[7][1], ...menus[8][1]] })), /* @__PURE__ */ h("div", { className: "pk-menu-row" }, menus.map(([title, items]) => /* @__PURE__ */ h(Menu, { key: title, title, items })), /* @__PURE__ */ h("button", { className: "pk-spacer pk-appearance", type: "button", onClick: () => openDialog("appearance") }, /* @__PURE__ */ h("i", { "aria-hidden": "true" }), "Appearance"), /* @__PURE__ */ h("button", { type: "button", onClick: () => openDialog("search") }, "Find\u3000Ctrl K"), /* @__PURE__ */ h("button", { disabled: !controller.history.canUndo, onClick: undo, type: "button" }, "\u21B6 Undo"), /* @__PURE__ */ h("button", { disabled: !controller.history.canRedo, onClick: redo, type: "button" }, "\u21B7 Redo")), /* @__PURE__ */ h("div", { className: "pk-tools" }, /* @__PURE__ */ h("div", { className: "pk-set", role: "group", "aria-label": "Scientific depth" }, ["Quick check", "Detailed", "Expert"].map((name, i) => {
       const mode = ["default", "detailed", "expert"][i];
       return /* @__PURE__ */ h("button", { key: name, type: "button", "aria-pressed": depth === mode, onClick: () => controller.setDetailMode(mode) }, name);
     })), nav)));
@@ -11263,7 +11516,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       return v15ChartSamples([v15Interpolate(ctx.points, start), ...cropped, v15Interpolate(ctx.points, end)], 700).map((t) => ({ ...t, bacGdL: bacValue(t.bacGdL, p) }));
     }, [ctx, ctxResponse, start, end, psych, p.bacDisplayUnit]);
     const lanes = psych ? chosen.map((key) => [key, axes[key] + " \xB7 " + v15Number(response.values[key], 2), "violet", "index", response.values[key], 100]) : [["bacGdL", "Blood alcohol", "eth", bacUnit(p), bacValue(selection.state.bacGdL, p)], ["caffeineMgL", "Caffeine", "caf", "mg/L", selection.state.caffeineMgL]];
-    return /* @__PURE__ */ h("section", { className: "pk-pane pk-central", "aria-label": "Linked time plots" }, p.detailMode !== "default" && /* @__PURE__ */ h("div", { className: "pk-tabs" }, [["exposure", "Exposure", "chart"], ["experience", "Experience", "response"]].map(([key, title, icon]) => /* @__PURE__ */ h("button", { key, type: "button", "aria-pressed": !inspectPanel && key === mode, onClick: () => {
+    return /* @__PURE__ */ h("section", { className: "pk-pane pk-central", "aria-label": "Linked time plots" }, p.detailMode !== "default" && /* @__PURE__ */ h("div", { className: "pk-tabs" }, [["exposure", "Concentrations", "chart"], ["experience", "Responses", "response"]].map(([key, title, icon]) => /* @__PURE__ */ h("button", { key, type: "button", "aria-pressed": !inspectPanel && key === mode, onClick: () => {
       openInspector(false);
       setMode(key);
     } }, /* @__PURE__ */ h(Icon, { name: icon }), title)), narrow && /* @__PURE__ */ h("button", { type: "button", "aria-pressed": inspectPanel, onClick: () => openInspector(!inspectPanel) }, "Inspector")), psych && /* @__PURE__ */ h("div", { className: "pk-line pk-note" }, "Speculative \xB7 ", /* @__PURE__ */ h("select", { "aria-label": "Response group", value: domain, onChange: (e) => {
@@ -11839,7 +12092,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     return /* @__PURE__ */ h(Panel, { title: "Parallel pools against reference", kicker: "Research only \xB7 " + candidateVersion }, /* @__PURE__ */ h(Overlay, { series: d.series }), /* @__PURE__ */ h(Table, { caption: "Accepted session \xB7 AUC uses minutes and the stated concentration units", headers: ["Analyte", "Quantity", "Reference", "Candidate", "\u0394"], rows: Object.entries(units).flatMap(([key, unit2]) => [["peak", "Peak \xB7 " + unit2], ["minutes", "Peak time \xB7 min"], ["early", "AUC 0\u201360 min"], ["auc", "AUC full window"]].map(([metric2, title]) => {
       const a = d.reference[key][metric2], b = d.candidate[key][metric2];
       return [key, title, fmt(a), fmt(b), diff(b, a)];
-    })) }), /* @__PURE__ */ h("p", null, "Maximum ethanol mass residual \xB7 ", d.maxResidual.toExponential(2), " g. Plot reduced for display. Summary values use the full integration grid."), /* @__PURE__ */ h("h3", null, "Published study check"), /* @__PURE__ */ h("p", null, "Jones et al. (1997) \xB7 the same nine men in both conditions. One representative 75.8 kg participant, 15-minute intake, published sampling times and a heavy-meal proxy. Group means and peak-time ranges are descriptive checks. No fitting occurs."), /* @__PURE__ */ h(Table, { caption: "Jones crossover \xB7 group observations and simulated samples", headers: ["Condition", "Quantity", "Published", "Reference", "Candidate", "Candidate error"], rows: d.study.flatMap((row) => [["peak", "Cmax \xB7 mg/dL"], ["minutes", "Tmax \xB7 min"], ["auc", "AUC \xB7 mg\xB7min/dL"]].map(([k, label]) => [row.condition, label, fmt(row.observed[k]), fmt(row.reference[k]), fmt(row.candidate[k]), k === "minutes" ? "Range" : diff(row.candidate[k], row.observed[k])])) }), /* @__PURE__ */ h("p", null, /* @__PURE__ */ h("a", { href: "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x", target: "_blank", rel: "noreferrer" }, "Study methods and Table 1 \u2197")), /* @__PURE__ */ h("h3", null, "Independent low-dose check \xB7 12 participants"), /* @__PURE__ */ h("p", null, "Magn\xFAsd\xF3ttir and J\xF3hannesson (2000) \xB7 fasted, approximately 8.7 g over 15 minutes. Each simulation uses the published body mass and sex with the reference distribution assumptions. Bias is simulated minus observed. MAE is the mean absolute error across people."), /* @__PURE__ */ h(Table, { caption: "Mean observed and participant-level errors", headers: ["Quantity", "Observed", "Reference bias", "Candidate bias", "Reference MAE", "Candidate MAE"], rows: d.lowDose.summary.map((r) => [{ peak: "Cmax \xB7 mg/dL", minutes: "Tmax \xB7 min", auc: "AUC \xB7 mg\xB7min/dL" }[r.key], fmt(r.observed), fmt(r.reference.bias), fmt(r.candidate.bias), fmt(r.reference.mae), fmt(r.candidate.mae)]) }), /* @__PURE__ */ h(Disclosure, { id: "low-dose-detail", title: "Participant comparisons and sampling" }, /* @__PURE__ */ h("p", null, "Venous whole blood \xB7 sampled at ", d.lowDose.times.join(", "), " minutes. Simulated areas use trapezoids through 135 minutes. The publication gives summary areas without a complete integration specification. Age, measured body water and beverage-specific absorption remain unresolved. These rows are excluded from fitting."), /* @__PURE__ */ h(Table, { caption: "Peak concentrations (mg/dL) and peak timing (min)", headers: ["ID", "Mass \xB7 kg", "Reported sex", "Observed peak", "Reference", "Candidate", "Observed time", "Ref. time", "Cand. time"], rows: d.lowDose.rows.map((r) => [r.id, r.massKg, r.sex, fmt(r.observed.peak), fmt(r.reference.peak), fmt(r.candidate.peak), r.observed.minutes, r.reference.minutes, r.candidate.minutes]) }), /* @__PURE__ */ h("a", { href: d.lowDose.source, target: "_blank", rel: "noreferrer" }, "Study methods and participant summaries \u2197")), /* @__PURE__ */ h(Button, { onClick: () => download("pkpd-model-comparison-v4.0.0.json", JSON.stringify({ input, build: bridge.versions.buildFingerprint, referenceVersion: bridge.versions.modelEngineVersion, scope: "Exploratory comparison. Plot samples are decimated.", ...d }, null, 2)) }, "Export model comparison"));
+    })) }), /* @__PURE__ */ h("p", null, "Maximum ethanol mass residual \xB7 ", d.maxResidual.toExponential(2), " g. Plot reduced for display. Summary values use the full integration grid."), /* @__PURE__ */ h("h3", null, "Published study check"), /* @__PURE__ */ h("p", null, "Jones et al. (1997) \xB7 the same nine men in both conditions. One representative 75.8 kg participant, 15-minute intake, published sampling times and a heavy-meal proxy. Group means and peak-time ranges are descriptive checks. No fitting occurs."), /* @__PURE__ */ h(Table, { caption: "Jones crossover \xB7 group observations and simulated samples", headers: ["Condition", "Quantity", "Published", "Reference", "Candidate", "Candidate error"], rows: d.study.flatMap((row) => [["peak", "Cmax \xB7 mg/dL"], ["minutes", "Tmax \xB7 min"], ["auc", "AUC \xB7 mg\xB7min/dL"]].map(([k, label]) => [row.condition, label, fmt(row.observed[k]), fmt(row.reference[k]), fmt(row.candidate[k]), k === "minutes" ? "Range" : diff(row.candidate[k], row.observed[k])])) }), /* @__PURE__ */ h("p", null, /* @__PURE__ */ h("a", { href: "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x", target: "_blank", rel: "noreferrer" }, "Study methods and Table 1 \u2197")), /* @__PURE__ */ h("h3", null, "Independent low-dose check \xB7 12 participants"), /* @__PURE__ */ h("p", null, "Magn\xFAsd\xF3ttir and J\xF3hannesson (2000) \xB7 fasted, approximately 8.7 g over 15 minutes. Each simulation uses the published body mass and sex with the reference distribution assumptions. Bias is simulated minus observed. MAE is the mean absolute error across people."), /* @__PURE__ */ h(Table, { caption: "Mean observed and participant-level errors", headers: ["Quantity", "Observed", "Reference bias", "Candidate bias", "Reference MAE", "Candidate MAE"], rows: d.lowDose.summary.map((r) => [{ peak: "Cmax \xB7 mg/dL", minutes: "Tmax \xB7 min", auc: "AUC \xB7 mg\xB7min/dL" }[r.key], fmt(r.observed), fmt(r.reference.bias), fmt(r.candidate.bias), fmt(r.reference.mae), fmt(r.candidate.mae)]) }), /* @__PURE__ */ h(Disclosure, { id: "low-dose-detail", title: "Participant comparisons and sampling" }, /* @__PURE__ */ h("p", null, "Venous whole blood \xB7 sampled at ", d.lowDose.times.join(", "), " minutes. Simulated areas use trapezoids through 135 minutes. The publication gives summary areas without a complete integration specification. Age, measured body water and beverage-specific absorption remain unresolved. These rows are excluded from fitting."), /* @__PURE__ */ h(Table, { caption: "Peak concentrations (mg/dL) and peak timing (min)", headers: ["ID", "Mass \xB7 kg", "Reported sex", "Observed peak", "Reference", "Candidate", "Observed time", "Ref. time", "Cand. time"], rows: d.lowDose.rows.map((r) => [r.id, r.massKg, r.sex, fmt(r.observed.peak), fmt(r.reference.peak), fmt(r.candidate.peak), r.observed.minutes, r.reference.minutes, r.candidate.minutes]) }), /* @__PURE__ */ h("a", { href: d.lowDose.source, target: "_blank", rel: "noreferrer" }, "Study methods and participant summaries \u2197")), /* @__PURE__ */ h(Button, { onClick: () => download("pkpd-model-comparison-v4.1.0.json", JSON.stringify({ input, build: bridge.versions.buildFingerprint, referenceVersion: bridge.versions.modelEngineVersion, scope: "Exploratory comparison. Plot samples are decimated.", ...d }, null, 2)) }, "Export model comparison"));
   }
   function ModelLab() {
     const { input, snapshot, current } = accepted(), science2 = useScience(), [params, set] = React.useState(defaultCandidate);
@@ -11958,8 +12211,8 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     ["Experiments", "compare", "#session/experiment", "M3 5h10M3 19h10M10 2l3 3-3 3m0 8 3 3-3 3M17 5h4M17 19h4M19 5v14"],
     ["Research", "research", "#session/validation", "M3 20h18M6 16v-5m6 5V4m6 12V8"]
   ];
-  function WorkspaceNav({ group }) {
-    return /* @__PURE__ */ h("nav", { "aria-label": "Main workspaces" }, destinations.map(([title, key, href, d], i) => /* @__PURE__ */ h("a", { key, href, "aria-keyshortcuts": "Alt+" + (i + 1), title: "Alt+" + (i + 1), "aria-current": key === group ? "page" : void 0 }, /* @__PURE__ */ h("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ h("path", { d })), title)));
+  function WorkspaceNav({ group, onSession }) {
+    return /* @__PURE__ */ h("nav", { "aria-label": "Main workspaces" }, destinations.map(([title, key, href, d], i) => /* @__PURE__ */ h("a", { key, href, onClick: key === "session" ? onSession : void 0, "aria-keyshortcuts": "Alt+" + (i + 1), title: "Alt+" + (i + 1), "aria-current": key === group ? "page" : void 0 }, /* @__PURE__ */ h("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ h("path", { d })), title)));
   }
   function navGroup(place) {
     if (SCIENTIFIC_VIEWS.includes(place.view) || place.view === "observations") return "research";
@@ -12141,7 +12394,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       scope: "Exploratory scenario indices. Includes potentially sensitive assumptions. No measured individual performance.",
       ...data
     };
-    download("pkpd-" + name + "-v4.0.0.json", JSON.stringify(record, null, 2));
+    download("pkpd-" + name + "-v4.1.0.json", JSON.stringify(record, null, 2));
   }
   function SourceFields({ profile, change: change2 }) {
     const entered = facets.filter(([group, key]) => Number.isFinite(profile.traits.bigFiveFacets[group]?.[key]));
@@ -12337,7 +12590,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     if (!result.summary.peakBACGdL && !result.summary.peakCaffeineMgL && !input.subject.initialConditions.paraxanthineCentralMg) return /* @__PURE__ */ h(Panel, { title: "Start with a scenario" }, /* @__PURE__ */ h("p", null, "Add an intake to see the response projection."), /* @__PURE__ */ h("a", { href: "#calculate" }, "Open Session \u2192"));
     const selected = context.at(time);
     if (!selected) return /* @__PURE__ */ h(EmptyResult, null);
-    const save = () => action(() => download("pkpd-experience-v4.0.0.json", JSON.stringify({ version: responseVersion, build: bridge.versions.buildFingerprint, snapshot: snapshot.snapshotId, input, profile, experience: controller.experience, time, values: selected.values, referencePD: selected.point, adjustments: selected.adjustments, interpretation: "Exploratory indices. Individual performance and behaviour are unmeasured." }, null, 2)));
+    const save = () => action(() => download("pkpd-experience-v4.1.0.json", JSON.stringify({ version: responseVersion, build: bridge.versions.buildFingerprint, snapshot: snapshot.snapshotId, input, profile, experience: controller.experience, time, values: selected.values, referencePD: selected.point, adjustments: selected.adjustments, interpretation: "Exploratory indices. Individual performance and behaviour are unmeasured." }, null, 2)));
     return /* @__PURE__ */ h("div", { className: "v26-workspace" }, /* @__PURE__ */ h("div", { className: "v26-mobile-summary" }, /* @__PURE__ */ h("b", null, "Exploratory \xB7 Profile ", profile.applied ? "on" : "off"), /* @__PURE__ */ h("span", null, "Hypotheses only. Cannot establish impairment or fitness.")), /* @__PURE__ */ h("aside", { className: "v26-side" }, /* @__PURE__ */ h("strong", null, "Exploratory model"), /* @__PURE__ */ h("p", null, "These indices describe assumptions. They cannot establish personal impairment, behaviour or fitness for an activity."), /* @__PURE__ */ h(Inspector2, { state, result }), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("span", null, "Profile"), /* @__PURE__ */ h("b", null, profile.applied ? "On" : "Off")), /* @__PURE__ */ h("div", { className: "v26-between" }, /* @__PURE__ */ h("span", null, "Context changes"), /* @__PURE__ */ h("b", null, profile.applied ? events.filter((e) => e.timeH <= time).length : 0, " / ", events.length)), profile.applied && /* @__PURE__ */ h("div", null, Object.entries(selected.profile.context).filter(([, v]) => v !== "unknown").map(([key, v]) => /* @__PURE__ */ h("div", { key, className: "v26-between" }, /* @__PURE__ */ h("span", null, words(key)), /* @__PURE__ */ h("b", null, words(v))))), /* @__PURE__ */ h(Go, { href: "profile" }, "Profile and context"), /* @__PURE__ */ h(Button, { onClick: save }, "Export state and profile")), /* @__PURE__ */ h("div", { className: "v26-main" }, view === "dynamics" ? /* @__PURE__ */ h(Dynamics, { ...{ context, time }, end: horizon }) : view === "factors" ? /* @__PURE__ */ h(Factors, { ...{ context, time } }) : view === "trajectory" ? /* @__PURE__ */ h(Trajectory, { ...{ context, time, selected }, end: horizon, events: profile.applied ? events : noEvents }) : view === "contrast" ? /* @__PURE__ */ h(Contrast, { ...{ context, time, mode, setMode, state, selected } }) : view === "mechanisms" ? /* @__PURE__ */ h(Mechanisms, { selected }) : /* @__PURE__ */ h(State, { selected, depth, context })));
   }
 
@@ -12803,7 +13056,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       const name = bac ? "BAC" : "Caffeine", key = bac ? "bacGdL" : "caffeineMgL", u = bac ? unit2 : "mg/L", r = differenceRange(bac);
       return /* @__PURE__ */ h("section", { className: "v160-plot v2-science-plot " + (bac ? "bac ethanol" : "caffeine"), "aria-label": name + " signed concentration difference" }, /* @__PURE__ */ h("header", null, /* @__PURE__ */ h("span", { className: "v160-series-label" }, name, " B \u2212 A ", /* @__PURE__ */ h("small", null, u)), /* @__PURE__ */ h("strong", null, deltaAt(bac), " ", u)), /* @__PURE__ */ h("svg", { viewBox: "0 0 " + W + " 174", "aria-label": name + " difference over elapsed time; shared inspection cursor", ...interaction }, /* @__PURE__ */ h("title", null, name, " difference in ", u, ". The horizontal dashed line marks zero."), grid(r, bac), /* @__PURE__ */ h("line", { x1: L, x2: R, y1: y(0, r), y2: y(0, r), className: "v240-zero-line" }), /* @__PURE__ */ h("path", { d: path(shownDifference, key, r), className: "v160-trace " + (bac ? "bac" : "caffeine"), fill: "none" }), marks(), point && otherPoint && time >= start && time <= finish && /* @__PURE__ */ h("circle", { cx: x(time), cy: y(otherPoint[key] - point[key], r), r: "4", className: "v21-inspection-dot " + (bac ? "bac" : "caffeine") })));
     };
-    const exportView = () => download("pkpd-analytical-view-v4.0.0.json", JSON.stringify({ release: "4.0.0", identity, provenance, label, window: { start, end: finish }, plotView: differenceView ? "difference" : "concentration", axisMode, axes: { bac: bacRange, caffeine: cafRange }, differenceAxes: differenceView ? { bac: differenceRange(true), caffeine: differenceRange(false) } : null, inspectionTime: time, mechanism: dense && input?.subject ? mechanismAt(mechanismContext(bridge.scienceCore, input, result), time) : null, experimentalMechanism: comparison && comparisonInput ? mechanismAt(mechanismContext(bridge.scienceCore, comparisonInput, comparison), time) : null, selected: { reference: point, experiment: otherPoint, difference: point && otherPoint ? { bacGdL: otherPoint.bacGdL - point.bacGdL, caffeineMgL: otherPoint.caffeineMgL - point.caffeineMgL } : null }, metrics: selectedExposure, fullHorizons: denseMetrics?.fullComparison ?? null, method: !dense ? "Captured scientific display grid; no window exposure computed from downsampled points." : "Dense accepted numerical trajectory." }, null, 2));
+    const exportView = () => download("pkpd-analytical-view-v4.1.0.json", JSON.stringify({ release: "4.1.0", identity, provenance, label, window: { start, end: finish }, plotView: differenceView ? "difference" : "concentration", axisMode, axes: { bac: bacRange, caffeine: cafRange }, differenceAxes: differenceView ? { bac: differenceRange(true), caffeine: differenceRange(false) } : null, inspectionTime: time, mechanism: dense && input?.subject ? mechanismAt(mechanismContext(bridge.scienceCore, input, result), time) : null, experimentalMechanism: comparison && comparisonInput ? mechanismAt(mechanismContext(bridge.scienceCore, comparisonInput, comparison), time) : null, selected: { reference: point, experiment: otherPoint, difference: point && otherPoint ? { bacGdL: otherPoint.bacGdL - point.bacGdL, caffeineMgL: otherPoint.caffeineMgL - point.caffeineMgL } : null }, metrics: selectedExposure, fullHorizons: denseMetrics?.fullComparison ?? null, method: !dense ? "Captured scientific display grid; no window exposure computed from downsampled points." : "Dense accepted numerical trajectory." }, null, 2));
     const episodes = [result, ...comparison ? [comparison] : []].flatMap((r, side) => Object.entries(r.summary ?? {}).filter(([k, v]) => /ThresholdOutcome$/.test(k) && Array.isArray(v?.intervals)).flatMap(([k, v]) => v.intervals.map((i, n2) => ({ id: side + "-" + k + "-" + n2, start: Math.max(0, i.startH), end: Math.min(end, i.endH), label: (side ? "Experiment" : "Reference") + " " + k.replace("ThresholdOutcome", "") + " episode " + (n2 + 1) + (i.rightCensored ? " (open at horizon)" : "") })))).filter((i) => i.end > i.start);
     const windowControls = /* @__PURE__ */ h(Disclosure, { id: "plot-controls-" + label.toLowerCase().replace(/[^a-z0-9-]/g, "-"), title: "Time window and axes" }, /* @__PURE__ */ h("div", { className: "v230-window-controls" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Window start (h)", /* @__PURE__ */ h("input", { "aria-label": "Plot window start", inputMode: "decimal", value: draft.start, onChange: (e) => setDraft({ ...draft, start: e.target.value }), "aria-invalid": !!error, "aria-describedby": error ? uid + "-error" : void 0 })), /* @__PURE__ */ h("label", { className: "v15-field" }, "Window end (h)", /* @__PURE__ */ h("input", { "aria-label": "Plot window end", inputMode: "decimal", value: draft.end, onChange: (e) => setDraft({ ...draft, end: e.target.value }), "aria-invalid": !!error, "aria-describedby": error ? uid + "-error" : void 0 })), /* @__PURE__ */ h(Button, { onClick: () => {
       try {
@@ -12950,7 +13203,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       const draft = v15Clone(result.source);
       for (const [id, value2] of Object.entries(m.values)) setParameter(draft, id, value2);
       experiments.edit(draft, "Promoted sweep member " + (m.index + 1));
-    }, "Sweep member is now the uncalculated experimental draft.") }, "Use member ", m.index + 1)]) }), /* @__PURE__ */ h(Button, { onClick: () => download("pkpd-parameter-sweep-v4.0.0.json", JSON.stringify(result, null, 2)) }, "Export sweep")));
+    }, "Sweep member is now the uncalculated experimental draft.") }, "Use member ", m.index + 1)]) }), /* @__PURE__ */ h(Button, { onClick: () => download("pkpd-parameter-sweep-v4.1.0.json", JSON.stringify(result, null, 2)) }, "Export sweep")));
   }
   function GuidedExperiment({ api, ready, record, result, dirty }) {
     const snapshot = bridge.snapshot();
@@ -13009,7 +13262,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       setParameterDirty(false);
       setIntakeDirty(false);
       setMealDirty(false);
-    }, "Experimental draft restored to its original reference.") }, "Restore reference inputs"), /* @__PURE__ */ h(Button, { disabled: dirty || !api.current || ["running", "sweeping"].includes(api.status) || !controller.canSave(), onClick: () => action(() => api.apply(), "Experiment applied as one undoable main-scenario edit.") }, "Apply experiment to main scenario"), ["running", "sweeping"].includes(api.status) && /* @__PURE__ */ h(Button, { onClick: () => api.cancel() }, "Cancel experimental job"), /* @__PURE__ */ h(Button, { disabled: dirty, onClick: () => download("pkpd-experiment-v4.0.0.json", JSON.stringify({ schema: "pkpd-experiment", schemaVersion: "1.0.0", release: "4.0.0", record, changes, result: result ? { sourceKey: result.key, computedAt: result.computedAt, fingerprint: result.fingerprint, summaries: { reference: result.A.numerical.summary, experiment: result.B.numerical.summary } } : null }, null, 2)) }, "Export experiment")), dirty && /* @__PURE__ */ h("p", { role: "status" }, "Finish or restore unapplied experimental fields before calculating or applying."), /* @__PURE__ */ h("p", null, "Apply replaces the complete main scenario with the calculated experimental draft. Undo restores its prior inputs. Session JSON preserves this reference and draft; calculations must be rerun after restoration."), /* @__PURE__ */ h(Disclosure, { id: "experimental-differences", title: "Reference \u2192 draft changes (" + changes.length + ")" }, changes.length ? /* @__PURE__ */ h(Table, { caption: "Experimental input changes", headers: ["Category", "Quantity", "Reference", "Draft", "Unit"], rows: changes.map((c) => [c.category, c.label, c.accepted, c.draft, c.unit]) }) : /* @__PURE__ */ h("p", null, "No input differences from the reference.")), state.presentation.detailMode !== "default" && /* @__PURE__ */ h(SweepWorkspace, null)), result && /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h(Panel, { title: "Captured reference and experimental trajectories" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Trajectory coverage", /* @__PURE__ */ h("select", { "aria-label": "Experimental trajectory coverage", value: plotSelection, onChange: (event) => setPlotSelection(event.target.value) }, /* @__PURE__ */ h("option", { value: "comparison" }, "Common-interval reference and experiment"), /* @__PURE__ */ h("option", { value: "reference" }, "Full reference horizon"), /* @__PURE__ */ h("option", { value: "experiment" }, "Full experimental horizon"))), /* @__PURE__ */ h(AnalyticalPlot, { state, result: plotSelection === "experiment" ? result.B.numerical : result.A.numerical, comparison: plotSelection === "comparison" ? result.B.numerical : null, comparisonInput: result.record.draft, input: plotSelection === "experiment" ? result.record.draft : result.record.reference.scenario, local: true, dense: true, label: plotSelection === "experiment" ? "Experiment" : "Reference", identity: result.key + plotSelection, provenance: { referenceSnapshot: result.A.snapshotId, experimentSnapshot: result.B.snapshotId, originSnapshot: result.record.reference.snapshotId, computedAt: result.computedAt, fingerprint: result.fingerprint } })), /* @__PURE__ */ h(Disclosure, { id: "experimental-thresholds", title: "Reference and experiment threshold episodes" }, /* @__PURE__ */ h("h3", null, "Reference"), /* @__PURE__ */ h(Intervals, { result: result.A.numerical }), /* @__PURE__ */ h("h3", null, "Experiment"), /* @__PURE__ */ h(Intervals, { result: result.B.numerical }), /* @__PURE__ */ h("p", null, "Open intervals are right-censored; a final return is unresolved beyond the horizon. Thresholds do not establish individual recovery or operational fitness.")))));
+    }, "Experimental draft restored to its original reference.") }, "Restore reference inputs"), /* @__PURE__ */ h(Button, { disabled: dirty || !api.current || ["running", "sweeping"].includes(api.status) || !controller.canSave(), onClick: () => action(() => api.apply(), "Experiment applied as one undoable main-scenario edit.") }, "Apply experiment to main scenario"), ["running", "sweeping"].includes(api.status) && /* @__PURE__ */ h(Button, { onClick: () => api.cancel() }, "Cancel experimental job"), /* @__PURE__ */ h(Button, { disabled: dirty, onClick: () => download("pkpd-experiment-v4.1.0.json", JSON.stringify({ schema: "pkpd-experiment", schemaVersion: "1.0.0", release: "4.1.0", record, changes, result: result ? { sourceKey: result.key, computedAt: result.computedAt, fingerprint: result.fingerprint, summaries: { reference: result.A.numerical.summary, experiment: result.B.numerical.summary } } : null }, null, 2)) }, "Export experiment")), dirty && /* @__PURE__ */ h("p", { role: "status" }, "Finish or restore unapplied experimental fields before calculating or applying."), /* @__PURE__ */ h("p", null, "Apply replaces the complete main scenario with the calculated experimental draft. Undo restores its prior inputs. Session JSON preserves this reference and draft; calculations must be rerun after restoration."), /* @__PURE__ */ h(Disclosure, { id: "experimental-differences", title: "Reference \u2192 draft changes (" + changes.length + ")" }, changes.length ? /* @__PURE__ */ h(Table, { caption: "Experimental input changes", headers: ["Category", "Quantity", "Reference", "Draft", "Unit"], rows: changes.map((c) => [c.category, c.label, c.accepted, c.draft, c.unit]) }) : /* @__PURE__ */ h("p", null, "No input differences from the reference.")), state.presentation.detailMode !== "default" && /* @__PURE__ */ h(SweepWorkspace, null)), result && /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h(Panel, { title: "Captured reference and experimental trajectories" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Trajectory coverage", /* @__PURE__ */ h("select", { "aria-label": "Experimental trajectory coverage", value: plotSelection, onChange: (event) => setPlotSelection(event.target.value) }, /* @__PURE__ */ h("option", { value: "comparison" }, "Common-interval reference and experiment"), /* @__PURE__ */ h("option", { value: "reference" }, "Full reference horizon"), /* @__PURE__ */ h("option", { value: "experiment" }, "Full experimental horizon"))), /* @__PURE__ */ h(AnalyticalPlot, { state, result: plotSelection === "experiment" ? result.B.numerical : result.A.numerical, comparison: plotSelection === "comparison" ? result.B.numerical : null, comparisonInput: result.record.draft, input: plotSelection === "experiment" ? result.record.draft : result.record.reference.scenario, local: true, dense: true, label: plotSelection === "experiment" ? "Experiment" : "Reference", identity: result.key + plotSelection, provenance: { referenceSnapshot: result.A.snapshotId, experimentSnapshot: result.B.snapshotId, originSnapshot: result.record.reference.snapshotId, computedAt: result.computedAt, fingerprint: result.fingerprint } })), /* @__PURE__ */ h(Disclosure, { id: "experimental-thresholds", title: "Reference and experiment threshold episodes" }, /* @__PURE__ */ h("h3", null, "Reference"), /* @__PURE__ */ h(Intervals, { result: result.A.numerical }), /* @__PURE__ */ h("h3", null, "Experiment"), /* @__PURE__ */ h(Intervals, { result: result.B.numerical }), /* @__PURE__ */ h("p", null, "Open intervals are right-censored; a final return is unresolved beyond the horizon. Thresholds do not establish individual recovery or operational fitness.")))));
   }
 
   // src/ui/timeline.jsx
@@ -13344,7 +13597,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       }
       await action(async () => controller.importText(await file.text()), "Session imported and validated.");
     };
-    const exportSession = () => action(() => download("pkpd-session-v4.0.0.json", JSON.stringify(controller.project(includeHistory), null, 2)), "Session JSON prepared for download.");
+    const exportSession = () => action(() => download("pkpd-session-v4.1.0.json", JSON.stringify(controller.project(includeHistory), null, 2)), "Session JSON prepared for download.");
     return /* @__PURE__ */ h("div", { className: "v15-stack" }, /* @__PURE__ */ h(Panel, { title: "Portable session documents", kicker: "Saved states and recovery" }, /* @__PURE__ */ h("p", null, "A session document contains the committed scenario, comparison state, absolute anchor, time zone, analysis markers and optional bounded editing history. Existing 0.8.2 scenario JSON files can also be imported."), /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h(Button, { primary: true, disabled: !controller.canSave(), onClick: exportSession }, "Export session JSON"), /* @__PURE__ */ h(Button, { onClick: () => fileRef.current.click() }, "Import session or legacy scenario"), /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: includeHistory, onChange: (e) => setIncludeHistory(e.target.checked) }), "Include editing history"), /* @__PURE__ */ h("input", { ref: fileRef, type: "file", accept: ".json,application/json", hidden: true, onChange: imported })), !controller.canSave() && /* @__PURE__ */ h("p", null, "Finish or correct incomplete inputs before saving or exporting the current session.")), /* @__PURE__ */ h(Panel, { title: "Session recovery" }, /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: controller.recoveryEnabled, onChange: (e) => action(() => controller.setRecovery(e.target.checked)) }), "Enable session recovery in this browser"), /* @__PURE__ */ h("p", { role: "status" }, /* @__PURE__ */ h("strong", null, controller.storageStatus), " \xB7 ", controller.message || "Choose a recovery setting. Saved states and exported files are available separately."), /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h(Button, { disabled: !controller.canSave(), onClick: () => action(() => controller.flushRecovery(true), "Recovery copy saved.") }, "Save recovery copy now"), /* @__PURE__ */ h(Button, { disabled: !controller.recovery, onClick: () => action(() => controller.restoreRecovery(), "Recovery copy restored.") }, "Restore recovery copy"), /* @__PURE__ */ h(Button, { disabled: !controller.recovery, onClick: () => action(() => controller.clearRecovery(), "Recovery copy cleared.") }, "Clear recovery copy")), controller.recovery && /* @__PURE__ */ h("p", { className: "v15-note" }, "Available copy: ", new Date(controller.recovery.updatedAt).toLocaleString(), " \xB7 ", controller.recovery.project.frame.document.title || "Untitled scenario"), /* @__PURE__ */ h("p", { className: "v15-note" }, "Storage backend: ", controller.storage.mode, ". Keep an exported session file for restoration in another browser or device. Earlier scenario autosaves remain available through the compatibility control below.")), /* @__PURE__ */ h(Panel, { title: "Named saved states" }, /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Saved-state name", /* @__PURE__ */ h("input", { value: name, maxLength: "160", onChange: (e) => setName(e.target.value), placeholder: "Baseline before timing change" })), /* @__PURE__ */ h(Button, { primary: true, disabled: !controller.canSave(), onClick: () => action(async () => {
       await controller.saveNamed(name);
       setName("");
@@ -13401,7 +13654,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
     const make = () => action(() => {
       if (!ready) throw Error("Wait for current accepted main and comparison results before generating the report.");
       const frame = controller.validateFrame(controller.capture()), html = v15BuildReport({ frame, result, mechanism: mechanismAt(mechanismContext(bridge.scienceCore, snapshot.canonicalScenario, result), frame.presentation.selectedTimeH), snapshotId: snapshot.snapshotId, versions: { ...bridge.versions }, depth, scienceResults: science.exportRecords(), eventAmounts: Object.fromEntries(frame.document.mainScenario.doseEvents.map((e) => [e.id, { ethanolGrams: bridge.ethanolAmount(e, frame.document.mainScenario.constants), caffeineMg: bridge.caffeineAmount(e) }])), comparison: state.document.comparisonEnabled ? comparison : null });
-      download("pkpd-analysis-v4.0.0.html", html, "text/html;charset=utf-8");
+      download("pkpd-analysis-v4.1.0.html", html, "text/html;charset=utf-8");
       setGenerated({ snapshotId: snapshot.snapshotId, time: (/* @__PURE__ */ new Date()).toLocaleString(), bytes: new TextEncoder().encode(html).byteLength });
     }, "Analysis report prepared for download.");
     return /* @__PURE__ */ h("div", { className: "v15-stack" }, /* @__PURE__ */ h(SnapshotNotice, { state, snapshot }), /* @__PURE__ */ h(Panel, { title: "A frozen, readable analysis document", kicker: "Report" }, /* @__PURE__ */ h("p", null, "The report freezes the accepted calculation, chronology and provenance. Concentrations use explicitly labelled canonical units. Detailed and Expert depth add assumptions, compartments and numerical provenance."), /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Report depth", /* @__PURE__ */ h("select", { value: depth, onChange: (e) => setDepth(e.target.value) }, ["default", "detailed", "expert"].map((v) => /* @__PURE__ */ h("option", { key: v, value: v }, v[0].toUpperCase() + v.slice(1))))), /* @__PURE__ */ h(Button, { primary: true, disabled: !ready, onClick: make }, "Download analysis report"), /* @__PURE__ */ h(Button, { onClick: () => navigate("session", "projects") }, "Export editable session")), !current && /* @__PURE__ */ h("p", null, "Finish input editing and wait for a Current accepted result."), !comparisonReady && /* @__PURE__ */ h("p", null, "Waiting for the enabled A/B comparison to finish."), /* @__PURE__ */ h("p", { className: "v15-note" }, "Open the downloaded HTML in a browser. Use the browser\u2019s Print command to produce a PDF. The separate session JSON preserves editable state and history."), generated && /* @__PURE__ */ h("p", { role: "status" }, "Prepared ", generated.time, " \xB7 ", v15Number(generated.bytes), " bytes \xB7 snapshot ", generated.snapshotId, ".")), /* @__PURE__ */ h(Panel, { title: "Report contents" }, /* @__PURE__ */ h(Table, { headers: ["Depth", "Included content"], rows: [
@@ -13418,7 +13671,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
       scope: "Use this level for intake entry, the concentration timeline, selected-time inspection and saving. The model calculates the same trajectories at every detail level.",
       sections: [
         { id: "workbench-layout", title: "Choose an interface", steps: [
-          ["Change layout", "Use Layout to select Workbench or Classical HTML. The selector is in the title bar on a phone.", "The same scenario and time remain selected. The browser remembers the layout when storage is available.", "The layout choice is independent of Quick check, Detailed and Expert."],
+          ["Change layout", "Choose Workbench or Classical HTML in the title bar. The tick marks the current layout. Both buttons stay visible on a phone.", "The same scenario and time remain selected. The browser remembers the layout when storage is available.", "The layout choice is independent of Quick check, Detailed and Expert. Use Appearance on the menu bar, Menu on a phone, or Settings in Classical HTML to preview colours."],
           ["Inspect time", "Choose a sample, then move the slider underneath the two plots. The arrow keys step by one minute.", "Both concentrations update at the same time. Pin keeps the current values for a comparison.", "Moving the cursor exits Now. Review the clock again with Check now."]
         ] },
         { id: "quick-check", title: "Check a time or explore a scenario", steps: [
@@ -13646,14 +13899,30 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
   }
 
   // src/ui/settings.jsx
-  var themes = [["clarity-system", "System"], ["clarity-light", "Light"], ["clarity-dark", "Dark"], ["workbench-dark", "Workbench dark"], ["workbench-light", "Workbench light"], ["royal-vapor-dark", "Royal vapor dark"], ["royal-vapor-light", "Royal vapor light"], ["chromatic", "Chromatic"], ["clinical", "Clinical"], ["spectral", "Spectral"], ["midnight", "Midnight"], ["manuscript", "Manuscript"]];
-  function PreferencesDialog({ onClose }) {
-    const state = useSession(), p = usePreferences(), offline = usePWA(), [tab, setTab] = React.useState("Reading"), file = React.useRef(null), [message, setMessage] = React.useState("");
+  var themes = [
+    ["clarity-system", "System"],
+    ["clarity-light", "Clarity light"],
+    ["clarity-dark", "Clarity dark"],
+    ["clinical", "Clinical"],
+    ["workbench-light", "Workbench light"],
+    ["workbench-dark", "Workbench dark"],
+    ["midnight", "Midnight"],
+    ["royal-vapor-light", "Royal Vaporwave light"],
+    ["royal-vapor-dark", "Royal Vaporwave dark"],
+    ["manuscript", "Manuscript"],
+    ["chromatic", "Chromatic"],
+    ["spectral", "Spectral"]
+  ];
+  function ThemeGallery({ theme, choose }) {
+    return /* @__PURE__ */ h("div", { className: "pk-gallery", role: "group", "aria-label": "Theme previews" }, themes.map(([id, label]) => /* @__PURE__ */ h("button", { type: "button", key: id, "aria-pressed": theme === id, onClick: () => choose(id) }, /* @__PURE__ */ h("span", { "aria-hidden": "true", className: "pk-sample", "data-preview": id }, /* @__PURE__ */ h("span", { className: "pk-sample-head" }), /* @__PURE__ */ h("span", { className: "pk-sample-rail" }), /* @__PURE__ */ h("svg", { viewBox: "0 0 120 25", preserveAspectRatio: "none", fill: "none", strokeWidth: "2" }, /* @__PURE__ */ h("path", { stroke: "var(--preview-eth)", d: "M0 24 C12 24 11 2 24 3S54 24 105 24" }), /* @__PURE__ */ h("path", { stroke: "var(--preview-caf)", strokeDasharray: "5 2", d: "M0 24 Q22 24 38 11T79 6L120 12" }))), /* @__PURE__ */ h("span", { className: "pk-sample-name" }, /* @__PURE__ */ h("span", { "aria-hidden": "true", className: "pk-tick" }, "\u2713"), label))));
+  }
+  function PreferencesDialog({ onClose, initialTab = "Reading" }) {
+    const state = useSession(), p = usePreferences(), offline = usePWA(), [tab, setTab] = React.useState(initialTab), file = React.useRef(null), [message, setMessage] = React.useState("");
     const set = (key, value2) => preferences.set({ [key]: value2 });
     const field = (label, key, options) => /* @__PURE__ */ h("label", { className: "v15-field" }, label, /* @__PURE__ */ h("select", { value: p[key], onChange: (e) => set(key, key === "textSize" ? Number(e.target.value) : e.target.value) }, options.map(([v, l]) => /* @__PURE__ */ h("option", { key: v, value: v }, l))));
     const check = (label, key) => /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: p[key], onChange: (e) => set(key, e.target.checked) }), label);
     const setting = (key, value2) => bridge.store.field("settings", { ...bridge.store.state.presentation, [key]: value2 });
-    return /* @__PURE__ */ h(Dialog, { title: "Interface preferences", onClose, wide: true }, /* @__PURE__ */ h("p", { className: "v160-help" }, "Changes preview immediately. Scientific depth, explanation support and spacing can be selected independently."), /* @__PURE__ */ h("div", { className: "v160-settings-tabs", role: "group", "aria-label": "Preference categories" }, ["Reading", "Appearance", "Interaction", "Units", "Profiles"].map((t) => /* @__PURE__ */ h(Button, { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))), tab === "Reading" && /* @__PURE__ */ h("section", { "aria-label": "Reading preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Scientific depth", /* @__PURE__ */ h("select", { value: state.presentation.detailMode, onChange: (e) => controller.setDetailMode(e.target.value) }, /* @__PURE__ */ h("option", { value: "default" }, "Quick check"), /* @__PURE__ */ h("option", { value: "detailed" }, "Detailed"), /* @__PURE__ */ h("option", { value: "expert" }, "Expert"))), field("Explanation support", "explanations", [["concise", "Concise"], ["expanded", "Expanded"], ["guided", "Step-by-step support"]]), field("Spacing", "density", [["comfortable", "Comfortable"], ["compact", "Compact"]]), field("Text size", "textSize", [[16, "Standard \xB7 16 px"], [18, "Large \xB7 18 px"], [20, "Larger \xB7 20 px"]]), field("Line spacing", "lineSpacing", [["standard", "Standard"], ["relaxed", "Relaxed"]])), check("Focus layout: collapse optional context", "focus"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Focus layout preserves calculation status, errors, units and result scope. Browser zoom remains available."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("reading") }, "Reset reading preferences")), tab === "Appearance" && /* @__PURE__ */ h("section", { "aria-label": "Appearance preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, field("Colour theme", "theme", themes), field("Chart traces", "palette", [["standard", "Distinct colour and line pattern"], ["restrained", "Restrained colour and line pattern"]]), field("Concentration layout", "chartLayout", [["stacked", "Aligned separate plots"], ["overlay", "Overlay with two labelled scales"]])), check("Enhanced interface contrast", "contrast"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Plot identities and units remain consistent across themes. Additional palettes from previous releases remain selectable."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("appearance") }, "Reset appearance preferences")), tab === "Interaction" && /* @__PURE__ */ h("section", { "aria-label": "Interaction preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, field("Interface motion", "motion", [["system", "Follow device preference"], ["reduced", "Reduce motion"]]), field("Routine notifications", "notifications", [["quiet", "Quiet"], ["all", "Show confirmations"]])), /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: state.presentation.autoRecalculate, onChange: (e) => setting("autoRecalculate", e.target.checked) }), "Recalculate automatically after committed edits"), /* @__PURE__ */ h("p", { className: "v160-help" }, "With automatic recalculation off, choose Update calculation after editing. Previous results remain explicitly labelled."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("interaction") }, "Reset interaction preferences"), /* @__PURE__ */ h("div", { className: "v160-disclosure" }, /* @__PURE__ */ h("h3", null, "Installation and updates"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Offline status: ", offline.status, ". ", offline.message), /* @__PURE__ */ h("div", { className: "v15-actions" }, offline.prompt && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.install()) }, "Install app"), offline.registration && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.check()) }, "Check for update"), offline.waiting && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.activate()) }, "Save session and update")))), tab === "Units" && /* @__PURE__ */ h("section", { "aria-label": "Unit preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "BAC display", /* @__PURE__ */ h("select", { value: state.presentation.bacDisplayUnit, onChange: (e) => setting("bacDisplayUnit", e.target.value) }, ["g/dL", "% BAC", "g/L", "permille"].map((u) => /* @__PURE__ */ h("option", { key: u, value: u }, u === "permille" ? "\u2030" : u)))), /* @__PURE__ */ h("label", { className: "v15-field" }, "Body and volume units", /* @__PURE__ */ h("select", { value: state.presentation.unitDisplay, onChange: (e) => setting("unitDisplay", e.target.value) }, /* @__PURE__ */ h("option", { value: "metric" }, "Metric"), /* @__PURE__ */ h("option", { value: "metric-plus-imperial" }, "Metric + imperial reference"))), /* @__PURE__ */ h("label", { className: "v15-field" }, "Time display", /* @__PURE__ */ h("select", { value: state.presentation.timeDisplayMode, onChange: (e) => setting("timeDisplayMode", e.target.value) }, /* @__PURE__ */ h("option", { value: "elapsed" }, "Elapsed time"), /* @__PURE__ */ h("option", { value: "clock" }, "Calendar and elapsed time")))), /* @__PURE__ */ h("p", { className: "v160-help" }, "Interactive BAC values follow this selection. Numerical exports and frozen reports declare their own canonical units. Change model zero and time zone in Session \u2192 Schedule."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("units") }, "Reset unit preferences")), tab === "Profiles" && /* @__PURE__ */ h("section", { "aria-label": "Interface profiles" }, /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h(Button, { onClick: () => {
+    return /* @__PURE__ */ h(Dialog, { title: "Interface preferences", onClose, wide: true }, /* @__PURE__ */ h("p", { className: "v160-help" }, "Changes preview immediately. Scientific depth, explanation support and spacing can be selected independently."), /* @__PURE__ */ h("div", { className: "v160-settings-tabs", role: "group", "aria-label": "Preference categories" }, ["Reading", "Appearance", "Interaction", "Units", "Profiles"].map((t) => /* @__PURE__ */ h(Button, { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))), tab === "Reading" && /* @__PURE__ */ h("section", { "aria-label": "Reading preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "Scientific depth", /* @__PURE__ */ h("select", { value: state.presentation.detailMode, onChange: (e) => controller.setDetailMode(e.target.value) }, /* @__PURE__ */ h("option", { value: "default" }, "Quick check"), /* @__PURE__ */ h("option", { value: "detailed" }, "Detailed"), /* @__PURE__ */ h("option", { value: "expert" }, "Expert"))), field("Explanation support", "explanations", [["concise", "Concise"], ["expanded", "Expanded"], ["guided", "Step-by-step support"]]), field("Spacing", "density", [["comfortable", "Comfortable"], ["compact", "Compact"]]), field("Text size", "textSize", [[16, "Standard \xB7 16 px"], [18, "Large \xB7 18 px"], [20, "Larger \xB7 20 px"]]), field("Line spacing", "lineSpacing", [["standard", "Standard"], ["relaxed", "Relaxed"]])), check("Focus layout: collapse optional context", "focus"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Focus layout preserves calculation status, errors, units and result scope. Browser zoom remains available."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("reading") }, "Reset reading preferences")), tab === "Appearance" && /* @__PURE__ */ h("section", { "aria-label": "Appearance preferences" }, field("Colour theme", "theme", themes), /* @__PURE__ */ h(ThemeGallery, { theme: p.theme, choose: (value2) => set("theme", value2) }), /* @__PURE__ */ h("div", { className: "v15-form-grid" }, field("Chart traces", "palette", [["standard", "Distinct colour and line pattern"], ["restrained", "Restrained colour and line pattern"]]), field("Concentration layout", "chartLayout", [["stacked", "Aligned separate plots"], ["overlay", "Overlay with two labelled scales"]])), check("Enhanced interface contrast", "contrast"), /* @__PURE__ */ h("p", { className: "v160-help" }, "System follows your device. Each theme applies to both layouts. Concentration layout applies to the full Exposure view. The Session plots keep alcohol and caffeine on separate scales."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("appearance") }, "Reset appearance preferences")), tab === "Interaction" && /* @__PURE__ */ h("section", { "aria-label": "Interaction preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, field("Interface motion", "motion", [["system", "Follow device preference"], ["reduced", "Reduce motion"]]), field("Routine notifications", "notifications", [["quiet", "Quiet"], ["all", "Show confirmations"]])), /* @__PURE__ */ h("label", { className: "v15-checkbox" }, /* @__PURE__ */ h("input", { type: "checkbox", checked: state.presentation.autoRecalculate, onChange: (e) => setting("autoRecalculate", e.target.checked) }), "Recalculate automatically after committed edits"), /* @__PURE__ */ h("p", { className: "v160-help" }, "With automatic recalculation off, choose Update calculation after editing. Previous results remain explicitly labelled."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("interaction") }, "Reset interaction preferences"), /* @__PURE__ */ h("div", { className: "v160-disclosure" }, /* @__PURE__ */ h("h3", null, "Installation and updates"), /* @__PURE__ */ h("p", { className: "v160-help" }, "Offline status: ", offline.status, ". ", offline.message), /* @__PURE__ */ h("div", { className: "v15-actions" }, offline.prompt && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.install()) }, "Install app"), offline.registration && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.check()) }, "Check for update"), offline.waiting && /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.activate()) }, "Save session and update")))), tab === "Units" && /* @__PURE__ */ h("section", { "aria-label": "Unit preferences" }, /* @__PURE__ */ h("div", { className: "v15-form-grid" }, /* @__PURE__ */ h("label", { className: "v15-field" }, "BAC display", /* @__PURE__ */ h("select", { value: state.presentation.bacDisplayUnit, onChange: (e) => setting("bacDisplayUnit", e.target.value) }, ["g/dL", "% BAC", "g/L", "permille"].map((u) => /* @__PURE__ */ h("option", { key: u, value: u }, u === "permille" ? "\u2030" : u)))), /* @__PURE__ */ h("label", { className: "v15-field" }, "Body and volume units", /* @__PURE__ */ h("select", { value: state.presentation.unitDisplay, onChange: (e) => setting("unitDisplay", e.target.value) }, /* @__PURE__ */ h("option", { value: "metric" }, "Metric"), /* @__PURE__ */ h("option", { value: "metric-plus-imperial" }, "Metric + imperial reference"))), /* @__PURE__ */ h("label", { className: "v15-field" }, "Time display", /* @__PURE__ */ h("select", { value: state.presentation.timeDisplayMode, onChange: (e) => setting("timeDisplayMode", e.target.value) }, /* @__PURE__ */ h("option", { value: "elapsed" }, "Elapsed time"), /* @__PURE__ */ h("option", { value: "clock" }, "Calendar and elapsed time")))), /* @__PURE__ */ h("p", { className: "v160-help" }, "Interactive BAC values follow this selection. Numerical exports and frozen reports declare their own canonical units. Change model zero and time zone in Session \u2192 Schedule."), /* @__PURE__ */ h(Button, { onClick: () => preferences.reset("units") }, "Reset unit preferences")), tab === "Profiles" && /* @__PURE__ */ h("section", { "aria-label": "Interface profiles" }, /* @__PURE__ */ h("div", { className: "v15-actions" }, /* @__PURE__ */ h(Button, { onClick: () => {
       preferences.set({ explanations: "concise", focus: true, density: "comfortable", motion: "reduced" });
       controller.setDetailMode("expert");
       setMessage("Expert focus profile applied.");
@@ -14358,7 +14627,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
         document.body.dataset.v160Page = place.view;
         document.body.dataset.v21State = calc.kind;
         delete document.body.dataset.v15Workspace;
-        document.title = place.title + " \xB7 PK/PD Sandbox v4.0.0";
+        document.title = place.title + " \xB7 PK/PD Sandbox v4.1.0";
       }, [prefs, systemDark, native, place.view, place.title, calc.kind]);
       React.useEffect(() => {
         const fn = (e) => {
@@ -14399,7 +14668,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
         setParameter2(e);
         setDialog("parameter");
       };
-      const exportSession = () => action(() => download("pkpd-session-v4.0.0.json", JSON.stringify(controller.project(true), null, 2)), "Session JSON prepared.");
+      const exportSession = () => action(() => download("pkpd-session-v4.1.0.json", JSON.stringify(controller.project(true), null, 2)), "Session JSON prepared.");
       const status2 = offline.status === "ready" ? offline.online ? "Offline ready" : "Offline \xB7 cached release" : offline.status === "standalone" ? "Standalone build" : offline.status === "failed" ? "Offline setup unavailable" : "Preparing offline cache";
       const notification = controller.notice, showNotification = notification && (notification.kind === "error" || prefs.notifications === "all");
       const group = navGroup(place), subnav = subRoutes(group);
@@ -14409,6 +14678,7 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
           const dest = ["calculate", "session/overview", "session/experience", "session/experiment", "session/validation"][Number(e.key) - 1];
           if (dest) {
             e.preventDefault();
+            if (dest === "calculate") setFull(false);
             navigate(...dest.split("/"));
           }
         };
@@ -14416,18 +14686,27 @@ return {maintenanceMax,maintenanceMin,maintenanceThresholdIntervals,maintenanceR
         return () => window.removeEventListener("keydown", onKey);
       }, [dialog]);
       const ui = { home, editors, person, add, edit, sizes, setSizes, reset: () => setSizes(defaults) };
-      const choice = /* @__PURE__ */ h(LayoutChoice, { ...{ layout, onLayout } });
+      const changingLayout = React.useRef(false);
+      React.useLayoutEffect(() => {
+        if (!changingLayout.current) return;
+        changingLayout.current = false;
+        document.querySelector(".pk-layout [aria-pressed=true]")?.focus({ preventScroll: true });
+      }, [layout]);
+      const choice = /* @__PURE__ */ h(LayoutChoice, { layout, onLayout: (v) => {
+        changingLayout.current = true;
+        onLayout(v);
+      } });
       return /* @__PURE__ */ h("div", { className: "v160-app", "data-layout": layout, "data-desk": desk, "data-depth": depth, "data-group": group }, /* @__PURE__ */ h("a", { className: "v160-skip", href: "#main-content", onClick: (e) => {
         e.preventDefault();
         document.getElementById("main-content")?.focus();
-      } }, "Skip to workspace"), modern ? /* @__PURE__ */ h(CommandBar, { ...{ state, ui, exportSession }, layoutChoice: choice, openDialog: setDialog, nav: /* @__PURE__ */ h(WorkspaceNav, { group }) }) : /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("header", { className: "v160-header" }, /* @__PURE__ */ h("div", { className: "v160-brand" }, /* @__PURE__ */ h("a", { href: "#calculate", "aria-label": "PK/PD Sandbox session home" }, /* @__PURE__ */ h("span", { className: "v160-mark", "aria-hidden": "true" }, "pk"), /* @__PURE__ */ h("span", null, "PK/PD Sandbox ", /* @__PURE__ */ h("small", null, "4.0.0"))), /* @__PURE__ */ h("span", { className: "v160-session-name", title: state.document.title }, state.document.title || "Untitled session"), choice), /* @__PURE__ */ h("div", { className: "v160-header-actions" }, /* @__PURE__ */ h(Button, { "aria-label": "Find a control or parameter", onClick: () => setDialog("search") }, /* @__PURE__ */ h("span", { "aria-hidden": "true" }, "\u2315"), " Find", /* @__PURE__ */ h("span", { className: "v26-long" }, " control"), " ", /* @__PURE__ */ h("kbd", null, "Ctrl K")), /* @__PURE__ */ h("a", { className: "v26-saved", href: "#session/projects", "aria-current": place.group === "saved" ? "page" : void 0, "aria-label": "Saved sessions" }, "Saved", /* @__PURE__ */ h("span", { className: "v26-long" }, " sessions")), /* @__PURE__ */ h(Button, { onClick: () => navigate("session", "report") }, "Report"), /* @__PURE__ */ h("details", { className: "v160-document-menu" }, /* @__PURE__ */ h("summary", null, "Export"), /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("button", { type: "button", disabled: !controller.canSave(), onClick: exportSession }, "Session JSON"), /* @__PURE__ */ h("a", { href: "#export" }, "Analytical data"), /* @__PURE__ */ h("a", { href: "./standalone-v4.0.0.html", download: true }, "Standalone HTML"))), /* @__PURE__ */ h(Button, { onClick: () => navigate("help", depth) }, "Help"), /* @__PURE__ */ h(Button, { onClick: () => setDialog("settings") }, "Settings"))), /* @__PURE__ */ h("div", { className: "v160-navigation" }, /* @__PURE__ */ h(WorkspaceNav, { group }), /* @__PURE__ */ h("div", { className: "v160-view-controls" }, /* @__PURE__ */ h("div", { className: "v160-undo-controls", role: "group", "aria-label": "Editing history" }, /* @__PURE__ */ h(Button, { "aria-label": "Undo committed scenario edit", "aria-disabled": !controller.history.canUndo, onClick: () => {
+      } }, "Skip to workspace"), modern ? /* @__PURE__ */ h(CommandBar, { ...{ state, ui, exportSession }, layoutChoice: choice, openDialog: setDialog, nav: /* @__PURE__ */ h(WorkspaceNav, { group, onSession: () => setFull(false) }) }) : /* @__PURE__ */ h(Fragment, null, /* @__PURE__ */ h("header", { className: "v160-header" }, /* @__PURE__ */ h("div", { className: "v160-brand" }, /* @__PURE__ */ h("a", { href: "#calculate", "aria-label": "PK/PD Sandbox session home" }, /* @__PURE__ */ h("span", { className: "v160-mark", "aria-hidden": "true" }, "pk"), /* @__PURE__ */ h("span", null, "PK/PD", /* @__PURE__ */ h("span", { className: "pk-long-name" }, " Sandbox"), " ", /* @__PURE__ */ h("small", null, "4.1.0"))), /* @__PURE__ */ h("span", { className: "v160-session-name", title: state.document.title }, state.document.title || "Untitled session"), choice), /* @__PURE__ */ h("div", { className: "v160-header-actions" }, /* @__PURE__ */ h(Button, { "aria-label": "Find a control or parameter", onClick: () => setDialog("search") }, /* @__PURE__ */ h("span", { "aria-hidden": "true" }, "\u2315"), " Find", /* @__PURE__ */ h("span", { className: "v26-long" }, " control"), " ", /* @__PURE__ */ h("kbd", null, "Ctrl K")), /* @__PURE__ */ h("a", { className: "v26-saved", href: "#session/projects", "aria-current": place.group === "saved" ? "page" : void 0, "aria-label": "Saved sessions" }, "Saved", /* @__PURE__ */ h("span", { className: "v26-long" }, " sessions")), /* @__PURE__ */ h(Button, { onClick: () => navigate("session", "report") }, "Report"), /* @__PURE__ */ h("details", { className: "v160-document-menu" }, /* @__PURE__ */ h("summary", null, "Export"), /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("button", { type: "button", disabled: !controller.canSave(), onClick: exportSession }, "Session JSON"), /* @__PURE__ */ h("a", { href: "#export" }, "Analytical data"), /* @__PURE__ */ h("a", { href: "./standalone-v4.1.0.html", download: true }, "Standalone HTML"))), /* @__PURE__ */ h(Button, { onClick: () => navigate("help", depth) }, "Help"), /* @__PURE__ */ h(Button, { onClick: () => setDialog("settings") }, "Settings"))), /* @__PURE__ */ h("div", { className: "v160-navigation" }, /* @__PURE__ */ h(WorkspaceNav, { group }), /* @__PURE__ */ h("div", { className: "v160-view-controls" }, /* @__PURE__ */ h("div", { className: "v160-undo-controls", role: "group", "aria-label": "Editing history" }, /* @__PURE__ */ h(Button, { "aria-label": "Undo committed scenario edit", "aria-disabled": !controller.history.canUndo, onClick: () => {
         if (controller.history.canUndo) action(() => controller.undo());
       } }, "\u21B6 ", /* @__PURE__ */ h("span", null, "Undo")), /* @__PURE__ */ h(Button, { "aria-label": "Redo committed scenario edit", "aria-disabled": !controller.history.canRedo, onClick: () => {
         if (controller.history.canRedo) action(() => controller.redo());
       } }, "\u21B7 ", /* @__PURE__ */ h("span", null, "Redo"))), /* @__PURE__ */ h(DepthChoice, { depth })))), /* @__PURE__ */ h("main", { id: "main-content", tabIndex: "-1" }, /* @__PURE__ */ h("div", { className: "v160-page-heading" }, /* @__PURE__ */ h("h1", { tabIndex: "-1" }, place.title), !desk && subnav.length > 0 && /* @__PURE__ */ h("nav", { "aria-label": group === "session" ? "Session views" : group === "compare" ? "Comparison views" : group === "research" ? "Scientific workbench views" : group === "experience" ? "Experience views" : "Analysis views" }, subnav.map(([label, route, view]) => /* @__PURE__ */ h("a", { key: label, href: "#" + route + (view ? "/" + view : ""), "aria-current": (route === "session" ? place.view === view : route === "explore" ? state.presentation.selectedWorkspace === route && state.presentation.exploreView === view : routeActive(state, route, view)) ? "page" : void 0 }, label)))), /* @__PURE__ */ h(Orientation, { state, place, pins, desk, modern }, /* @__PURE__ */ h(CalculationState, { state, scope: place.view === "experiment" ? "Main scenario" : void 0 })), modern && full && place.view === "inputs" && /* @__PURE__ */ h("button", { className: "pk-return", onClick: home }, "\u2190 Back to workbench"), (modern || place.view === "inputs") && /* @__PURE__ */ h(SessionReadout, { state, Trace, renderDesk: modern ? (session) => /* @__PURE__ */ h(Workbench, { ...{ state, ui, pins, session }, compact: !desk }) : null, desk }), place.view === "inputs" && calc.kind !== "current" && /* @__PURE__ */ h(ModelContext, { inputMode: true }), showNotification && /* @__PURE__ */ h("div", { className: "v160-feedback " + notification.kind, role: notification.kind === "error" ? "alert" : "status" }, /* @__PURE__ */ h("span", null, notification.text), /* @__PURE__ */ h("button", { type: "button", "aria-label": "Dismiss message", onClick: () => {
         controller.notice = null;
         controller.emit();
-      } }, "\xD7")), !showNotification && notification && /* @__PURE__ */ h("span", { className: "v160-sr", role: "status" }, notification.text), offline.waiting && /* @__PURE__ */ h("div", { className: "v160-update" }, /* @__PURE__ */ h("span", null, "An application update is ready."), /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.activate()) }, "Save session and update")), native && /* @__PURE__ */ h("div", { className: "v160-workspace v15-main", "data-detail-mode": depth }, place.view === "models" ? /* @__PURE__ */ h(ModelLab, null) : group === "experience" ? /* @__PURE__ */ h(Experience, { view: place.view }) : place.view === "overview" ? /* @__PURE__ */ h(Overview, { onAdd: add, onEditPerson: person, onEditIntake: edit }) : place.view === "timeline" ? /* @__PURE__ */ h(V15Timeline, null) : place.view === "observations" ? /* @__PURE__ */ h(Observations, null) : ["calibration", "uncertainty", "validation", "evidence"].includes(place.view) ? /* @__PURE__ */ h(ScienceWorkspace, { view: place.view }) : place.view === "explain" ? /* @__PURE__ */ h(V15Explain, null) : place.view === "experiment" ? /* @__PURE__ */ h(ExperimentalWorkbench, null) : place.view === "compare" ? /* @__PURE__ */ h(V15Comparison, null) : place.view === "projects" ? /* @__PURE__ */ h(V15Projects, null) : place.view === "report" ? /* @__PURE__ */ h(V15Report, null) : place.view === "parameters" ? /* @__PURE__ */ h(Parameters, { onParameter: param }) : /* @__PURE__ */ h(V15Help, null)), /* @__PURE__ */ h("div", { className: "v160-legacy-slot", hidden: native || desk }, legacy), !desk && place.view === "inputs" && calc.kind === "current" && /* @__PURE__ */ h(ModelContext, { inputMode: true })), /* @__PURE__ */ h("footer", { className: "v160-footer" }, /* @__PURE__ */ h("span", null, "Educational model \xB7 modelled concentrations and heuristic response indices"), /* @__PURE__ */ h("span", null, status2, controller.recoveryEnabled ? " \xB7 recovery " + controller.storageStatus : ""), /* @__PURE__ */ h("button", { type: "button", className: "v160-link", onClick: () => bridge.openSurface("about") }, "Model sources and release identity")), dialog === "search" && /* @__PURE__ */ h(SearchDialog, { onClose: close, onParameter: param, onAdd: add, onPerson: person }), dialog === "settings" && /* @__PURE__ */ h(PreferencesDialog, { onClose: close }), dialog === "intake" && /* @__PURE__ */ h(IntakeDialog, { event, onClose: close, full: modern ? editors : null }), dialog === "person" && /* @__PURE__ */ h(PersonDialog, { onClose: close }), dialog === "parameter" && parameter && /* @__PURE__ */ h(ParameterDialog, { entry: parameter, onClose: close }));
+      } }, "\xD7")), !showNotification && notification && /* @__PURE__ */ h("span", { className: "v160-sr", role: "status" }, notification.text), offline.waiting && /* @__PURE__ */ h("div", { className: "v160-update" }, /* @__PURE__ */ h("span", null, "An application update is ready."), /* @__PURE__ */ h(Button, { onClick: () => action(() => pwa.activate()) }, "Save session and update")), native && /* @__PURE__ */ h("div", { className: "v160-workspace v15-main", "data-detail-mode": depth }, place.view === "models" ? /* @__PURE__ */ h(ModelLab, null) : group === "experience" ? /* @__PURE__ */ h(Experience, { view: place.view }) : place.view === "overview" ? /* @__PURE__ */ h(Overview, { onAdd: add, onEditPerson: person, onEditIntake: edit }) : place.view === "timeline" ? /* @__PURE__ */ h(V15Timeline, null) : place.view === "observations" ? /* @__PURE__ */ h(Observations, null) : ["calibration", "uncertainty", "validation", "evidence"].includes(place.view) ? /* @__PURE__ */ h(ScienceWorkspace, { view: place.view }) : place.view === "explain" ? /* @__PURE__ */ h(V15Explain, null) : place.view === "experiment" ? /* @__PURE__ */ h(ExperimentalWorkbench, null) : place.view === "compare" ? /* @__PURE__ */ h(V15Comparison, null) : place.view === "projects" ? /* @__PURE__ */ h(V15Projects, null) : place.view === "report" ? /* @__PURE__ */ h(V15Report, null) : place.view === "parameters" ? /* @__PURE__ */ h(Parameters, { onParameter: param }) : /* @__PURE__ */ h(V15Help, null)), /* @__PURE__ */ h("div", { className: "v160-legacy-slot", hidden: native || desk }, legacy), !desk && place.view === "inputs" && calc.kind === "current" && /* @__PURE__ */ h(ModelContext, { inputMode: true })), /* @__PURE__ */ h("footer", { className: "v160-footer" }, /* @__PURE__ */ h("span", null, "Educational model \xB7 modelled concentrations and heuristic response indices"), /* @__PURE__ */ h("span", null, status2, controller.recoveryEnabled ? " \xB7 recovery " + controller.storageStatus : ""), /* @__PURE__ */ h("button", { type: "button", className: "v160-link", onClick: () => bridge.openSurface("about") }, "Model sources and release identity")), dialog === "search" && /* @__PURE__ */ h(SearchDialog, { onClose: close, onParameter: param, onAdd: add, onPerson: person }), (dialog === "settings" || dialog === "appearance") && /* @__PURE__ */ h(PreferencesDialog, { initialTab: dialog === "appearance" ? "Appearance" : "Reading", onClose: close }), dialog === "intake" && /* @__PURE__ */ h(IntakeDialog, { event, onClose: close, full: modern ? editors : null }), dialog === "person" && /* @__PURE__ */ h(PersonDialog, { onClose: close }), dialog === "parameter" && parameter && /* @__PURE__ */ h(ParameterDialog, { entry: parameter, onClose: close }));
     }
     return { ...integration, Shell, RingGuide, PreviewCaption };
   }
@@ -61742,7 +62021,7 @@ function Ane() {
         label: "a",
         timeH: -2
       }
-    })?.timeH === -.5 && Date.parse(zB("2026-01-01T10:00:00Z", 2, -1)) === Date.parse("2026-01-01T13:00:00Z"), "Elapsed historical reference and preserved first-instant rebinding."), Se("v0.8.5 horizon and shortcuts", () => Oj(-.1, 24).status === "before" && Oj(24.1, 24).status === "after" && Vf(2, 2.04, .1) && !Vf(2, 2.06, .1), "Outside-horizon status is explicit; pressed tolerance is half the output interval."), Se("v0.8.5 structured account", () => !!(B?.pkStateSentence && B.subjectiveSentence && B.functionalSentence && B.expressionSentence && B.trajectorySentence && B.selectedClauseIds.includes(`presentation.severity.${B.severityTierId}`)), B?.compactAccount ?? "no presentation"), Se("v0.8.4 presentation numerical invariance", () => JSON.stringify(l.analysisPoints) === f, "Selected-time composition leaves canonical numerical arrays unchanged."), Se("v1.0 release identity", () => Vi === "4.0.0" && qt.appVersion === Vi && (typeof document > "u" || document.title.includes(Vi)) && (typeof document > "u" || !document.querySelector(".metadata-panel .status-pill") || document.querySelector(".metadata-panel .status-pill").textContent.trim() === `v${qt.appVersion}`), `app ${qt.appVersion}; title ${typeof document > "u" ? "unavailable" : document.title}`), Se("v1.0 scope declaration", () => iN.toString().includes("Scope and intended use") && iN.toString().includes("A modelled BAC threshold crossing represents a numerical property of the simulated trajectory."), "Canonical educational/sandbox scope is present in About."), Se("v1.0 BAC-reference vocabulary", () => kJ(0, .01) === "Below vehicle reference threshold" && kJ(.02, .01) === "At or above vehicle reference threshold" && !kJ.toString().includes(["vehicle", "warning"].join("-")) && !PJ.toString().includes(["vehicle", "warning"].join(" ")), `${kJ(0, .01)} / ${kJ(.02, .01)}`), Se("v1.0.1 retained scientific contracts", () => qt.scenarioSchemaVersion === "0.8.2" && qt.modelEngineVersion === "0.4.4" && qt.constantsVersion === "0.3.0" && qt.presetSetVersion === "0.4.2" && qt.behaviouralModelVersion === "0.6.0" && qt.behaviouralCoefficientVersion === "0.6.0" && qt.behaviouralAxisRegistryVersion === "0.6.0" && qt.behaviouralInteractionRegistryVersion === "0.6.0" && qt.behaviouralCoefficientRegistryVersion === "0.6.0" && qt.behaviouralNarrativeVersion === "0.6.0" && qt.bacPhenotypeRegistryVersion === "0.3.0" && qt.bacSeverityRegistryVersion === "0.3.1", `schema ${qt.scenarioSchemaVersion}; engine ${qt.modelEngineVersion}; constants ${qt.constantsVersion}; behaviour ${qt.behaviouralModelVersion}`), Se("v1.0 release copy excludes affirmative clearance", () => { const q = [kJ(0, .01), kJ(.02, .01), PJ(0, .08), PJ(.1, .08), iN.toString()].join(" ").toLowerCase(), Ne = [["safe", "to", "drive"], ["legal", "to", "drive"], ["fit", "to", "drive"]].map(ce => ce.join(" ")); return Ne.every(ce => !q.includes(ce)); }, "No affirmative driving-clearance phrase is emitted by the audited release surfaces.")],
+    })?.timeH === -.5 && Date.parse(zB("2026-01-01T10:00:00Z", 2, -1)) === Date.parse("2026-01-01T13:00:00Z"), "Elapsed historical reference and preserved first-instant rebinding."), Se("v0.8.5 horizon and shortcuts", () => Oj(-.1, 24).status === "before" && Oj(24.1, 24).status === "after" && Vf(2, 2.04, .1) && !Vf(2, 2.06, .1), "Outside-horizon status is explicit; pressed tolerance is half the output interval."), Se("v0.8.5 structured account", () => !!(B?.pkStateSentence && B.subjectiveSentence && B.functionalSentence && B.expressionSentence && B.trajectorySentence && B.selectedClauseIds.includes(`presentation.severity.${B.severityTierId}`)), B?.compactAccount ?? "no presentation"), Se("v0.8.4 presentation numerical invariance", () => JSON.stringify(l.analysisPoints) === f, "Selected-time composition leaves canonical numerical arrays unchanged."), Se("v1.0 release identity", () => Vi === "4.1.0" && qt.appVersion === Vi && (typeof document > "u" || document.title.includes(Vi)) && (typeof document > "u" || !document.querySelector(".metadata-panel .status-pill") || document.querySelector(".metadata-panel .status-pill").textContent.trim() === `v${qt.appVersion}`), `app ${qt.appVersion}; title ${typeof document > "u" ? "unavailable" : document.title}`), Se("v1.0 scope declaration", () => iN.toString().includes("Scope and intended use") && iN.toString().includes("A modelled BAC threshold crossing represents a numerical property of the simulated trajectory."), "Canonical educational/sandbox scope is present in About."), Se("v1.0 BAC-reference vocabulary", () => kJ(0, .01) === "Below vehicle reference threshold" && kJ(.02, .01) === "At or above vehicle reference threshold" && !kJ.toString().includes(["vehicle", "warning"].join("-")) && !PJ.toString().includes(["vehicle", "warning"].join(" ")), `${kJ(0, .01)} / ${kJ(.02, .01)}`), Se("v1.0.1 retained scientific contracts", () => qt.scenarioSchemaVersion === "0.8.2" && qt.modelEngineVersion === "0.4.4" && qt.constantsVersion === "0.3.0" && qt.presetSetVersion === "0.4.2" && qt.behaviouralModelVersion === "0.6.0" && qt.behaviouralCoefficientVersion === "0.6.0" && qt.behaviouralAxisRegistryVersion === "0.6.0" && qt.behaviouralInteractionRegistryVersion === "0.6.0" && qt.behaviouralCoefficientRegistryVersion === "0.6.0" && qt.behaviouralNarrativeVersion === "0.6.0" && qt.bacPhenotypeRegistryVersion === "0.3.0" && qt.bacSeverityRegistryVersion === "0.3.1", `schema ${qt.scenarioSchemaVersion}; engine ${qt.modelEngineVersion}; constants ${qt.constantsVersion}; behaviour ${qt.behaviouralModelVersion}`), Se("v1.0 release copy excludes affirmative clearance", () => { const q = [kJ(0, .01), kJ(.02, .01), PJ(0, .08), PJ(.1, .08), iN.toString()].join(" ").toLowerCase(), Ne = [["safe", "to", "drive"], ["legal", "to", "drive"], ["fit", "to", "drive"]].map(ce => ce.join(" ")); return Ne.every(ce => !q.includes(ce)); }, "No affirmative driving-clearance phrase is emitted by the audited release surfaces.")],
     L = In.filter(q => q.passed).length,
     Pe = In.length - L;
   return {
@@ -63608,7 +63887,7 @@ const V15Integration=PKPDV15.createV15UI({
   V15Integration.controller.restore(frame,'Loaded worked example');
  }
 });
-const V160_PUBLIC=Object.freeze({version:'4.0.0',releaseLabel:'4.0.0',controller:V15Integration.controller,pwa:V15Integration.pwa,preferences:V15Integration.preferences,science:V15Integration.science,experiments:V15Integration.experiments,store:canonicalStore,runtime:simulationRuntime,versions:V2_VERSIONS});
+const V160_PUBLIC=Object.freeze({version:'4.1.0',releaseLabel:'4.1.0',controller:V15Integration.controller,pwa:V15Integration.pwa,preferences:V15Integration.preferences,science:V15Integration.science,experiments:V15Integration.experiments,store:canonicalStore,runtime:simulationRuntime,versions:V2_VERSIONS});
 Object.defineProperty(window,'__PK_SANDBOX_V15__',{value:V160_PUBLIC,enumerable:false});
 Object.defineProperty(window,'__PK_SANDBOX_V160__',{value:V160_PUBLIC,enumerable:false});
 Object.defineProperty(window,'__PK_SANDBOX_V2__',{value:V160_PUBLIC,enumerable:false});
@@ -63635,6 +63914,7 @@ Dee.unshift({version:'2.6.0',summary:'Experience, exposure and scientific interp
 Dee.unshift({version:'3.0.0',summary:'Response history, factorial interpretation and model comparison.',bullets:['Pin selected model outputs and track changes across workspaces.','Inspect paired trajectories, lagged effects, scale limits and trait sensitivity in Experience.','Compare two gastric pools with the unchanged reference in Research.']});
 Dee.unshift({version:'3.1.0',summary:'Three views and an explicit session clock.',bullets:['Log a drink with its time and check the body and food assumptions in Quick check.','Follow absorption, elimination and concentration changes in Detailed.','Step between events and compare input, output and net rates in Expert.']});
 Dee.unshift({version:'4.0.0',summary:'A responsive scientific workbench with a reversible Classical HTML layout.',bullets:['Inspect two aligned concentrations and linked response traces.','Drag an intake to preview a new time, pin a reference or focus the plots.','Choose Classical HTML in Layout to return to the original document presentation.']});
+Dee.unshift({version:'4.1.0',summary:'Visible layout controls, clearer navigation and a shared colour gallery.',bullets:['Switch between Workbench and Classical HTML in the title bar. The tick identifies the active layout.','Select Concentrations or Responses to change the Session plots. Exposure and Experience open the full workspaces.','Preview eleven palettes or follow the device theme in Appearance. Royal Vaporwave includes light and dark variants.']});
 
 let appRoot=null;function mountApplication(){if(appRoot)return;appRoot=sR.createRoot(document.getElementById("root"));appRoot.render(r.jsx(IN.StrictMode, {
   children: r.jsx(IQ, {

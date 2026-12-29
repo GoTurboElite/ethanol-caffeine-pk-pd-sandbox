@@ -21,21 +21,30 @@ try{
  page.on('pageerror',err=>{errors.push(err.message);console.error(err.stack?.slice(0,800))});
  const shot=async label=>{if(process.env.PKPD_CAPTURE)await page.screenshot({path:path.join(art,'400-'+label+'.png')});};
  const role=(role,name)=>page.getByRole(role,{name,exact:typeof name==='string'});
- const url=pathToFileURL(path.join(root,'public/standalone-v4.0.0.html')).href;
+ const url=pathToFileURL(path.join(root,'public/standalone-v4.1.0.html')).href;
  const ready=()=>page.waitForFunction(()=>window.__PK_SANDBOX_V2__?.store.state.snapshots.relationToDraft==='current');
  const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Document width');
  const frame=()=>page.evaluate(()=>window.__PK_SANDBOX_V2__.controller.capture());
  const time=()=>page.evaluate(()=>window.__PK_SANDBOX_V2__.store.state.presentation.selectedTimeH);
  const button=name=>role('button',name).click();
- const desk=page.locator('.pk-home'),header=page.locator('.pk-header'),layout=role('combobox','Interface layout');
+ const desk=page.locator('.pk-home'),header=page.locator('.pk-header'),layout=role('group','Interface layout');
+ const switchTo=name=>layout.getByRole('button',{name,exact:true}).click();
+ const activeLayout=()=>layout.getByRole('button',{pressed:true}).getAttribute('title');
+ const visibleSwitch=async()=>{
+  const flags=await layout.getByRole('button').evaluateAll(nodes=>nodes.map(el=>{
+   const r=el.getBoundingClientRect(),at=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+   return r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth+1&&el.scrollWidth<=el.clientWidth+1&&el.contains(at);
+  }));
+  assert.deepEqual(flags,[true,true],'Both layout choices should be visible and clickable');
+ };
  const depth=name=>header.locator('.pk-set').getByRole('button',{name,exact:true}).click();
  const tab=name=>desk.locator('.pk-tabs').getByRole('button',{name,exact:true}).click();
  const size=(width,height=870)=>page.setViewportSize({width,height});
  const nav=name=>header.getByRole('link',{name,exact:true}).click();
  await page.clock.setFixedTime(new Date('2026-12-26T14:00:00Z'));
  await page.goto(url);await ready();await desk.waitFor();
- assert.equal(await layout.inputValue(),'workbench');
- await fit();await audit('Empty workbench');await shot('start');
+ assert.equal(await activeLayout(),'Workbench is active');
+ await fit();await visibleSwitch();await audit('Empty workbench');await shot('start');
  await button(/Log a drink/);await role('button',/^Pint 568/).click();
  const form=page.locator('.q31-form');
  await form.getByLabel('Weight (kg)').fill('78');
@@ -51,9 +60,25 @@ try{
  await fit();await audit('Quick check');await shot('quick');
  await depth('Detailed');await tab('Inspector');await page.locator('.pk-inspector').waitFor();
  await fit();assert.match(await page.locator('.pk-inspector').innerText(),/Change over/);
- await tab('Exposure');await depth('Expert');await tab('Experience');
+ await tab('Concentrations');await depth('Expert');await tab('Responses');
  await page.locator('.pk-psych').waitFor();await fit();await shot('mobile');
- await size(320);await fit();
+ await size(320);await fit();await visibleSwitch();
+ await page.locator('.pk-title summary').click();
+ await page.locator('.pk-title').getByRole('button',{name:'Appearance'}).click();
+ const gallery=role('group','Theme previews');
+ assert.equal(await gallery.getByRole('button').count(),12);
+ await gallery.getByRole('button',{name:'Royal Vaporwave dark'}).click();
+ await page.waitForFunction(()=>document.documentElement.dataset.v160Palette==='royal-vapor-dark');
+ await button('Done');await visibleSwitch();
+ await layout.getByRole('button',{name:'Classical HTML'}).press('Enter');
+ await page.locator('#calculator-drinks').waitFor();
+ await visibleSwitch();
+ assert.equal(await layout.getByRole('button',{name:'Classical HTML'}).evaluate(el=>el===document.activeElement),true);
+ await switchTo('Workbench');await desk.waitFor();await visibleSwitch();
+ assert.deepEqual((await frame()).document,baseline.document);
+ await page.locator('.pk-title summary').click();
+ await page.locator('.pk-title').getByRole('button',{name:'Appearance'}).click();
+ await role('combobox','Colour theme').selectOption('clarity-system');await button('Done');
  for(const width of [630,631,636,760]){
   await size(width);await fit();
   if(width<=630)await role('button','Inspector').waitFor();
@@ -64,7 +89,7 @@ try{
  const initial=Number(await split.getAttribute('aria-valuenow'));
  await split.press('ArrowRight');assert.equal(Number(await split.getAttribute('aria-valuenow')),initial+10);
  await button('Focus plot');assert.equal(await split.count(),0);await button('Restore panes');
- await tab('Exposure');await button('Pin');await button('+5 min');
+ await tab('Concentrations');await button('Pin');await button('+5 min');
  assert.ok(Math.abs((await time())-1-5/60)<1e-6);
  assert.equal(await desk.locator('.pk-delta').count(),2);
  await role('slider','Inspection time').press('ArrowRight');
@@ -74,10 +99,23 @@ try{
  await button('Pan earlier');await windowSize.selectOption('6');await button('Align +1 h 00 min');
  assert.equal(await time(),1);
  await audit('Expert');await shot('expert');
+ await button('Appearance');
+ const themes=role('combobox','Colour theme');
+ const keys=await themes.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value).filter(k=>k!=='clarity-system'));
+ const variants=new Set();
+ for(const key of keys){
+  await themes.selectOption(key);
+  await page.waitForFunction(key=>document.documentElement.dataset.v160Palette===key,key);
+  variants.add(await page.evaluate(()=>['.pk-title','.pk-meter','.pk-pane','.pk-primary'].map(s=>{
+   const css=getComputedStyle(document.querySelector(s));return [css.backgroundColor,css.backgroundImage,css.color].join('/');
+  }).join('|')));
+ }
+ assert.equal(variants.size,11,'Every fixed palette styles the main application');
+ await themes.selectOption('clarity-system');await button('Done');
  const before=await frame();
- await layout.selectOption('classic');await page.locator('#calculator-drinks').waitFor();
+ await switchTo('Classical HTML');await page.locator('#calculator-drinks').waitFor();
  assert.deepEqual((await frame()).document,before.document);assert.equal(await time(),1);
- await layout.selectOption('workbench');await desk.waitFor();await role('button','Unpin').waitFor();
+ await switchTo('Workbench');await desk.waitFor();await role('button','Unpin').waitFor();
  assert.deepEqual((await frame()).document,before.document);
  await button('Unpin');
  const handle=page.locator('.pk-event-strip button').first();
@@ -94,10 +132,10 @@ try{
   await nav(target);await page.locator('.pk-band .pk-meter').waitFor();await fit();
   await nav('Session');await desk.waitFor();
  }
- await page.emulateMedia({colorScheme:'dark'});await tab('Experience');
+ await page.emulateMedia({colorScheme:'dark'});await tab('Responses');
  await page.locator('.pk-psych').waitFor();await audit('Experience');await fit();
- await layout.selectOption('classic');await page.reload();await ready();assert.equal(await layout.inputValue(),'classic');
+ await switchTo('Classical HTML');await page.reload();await ready();assert.equal(await activeLayout(),'Classical HTML is active');
  await page.goto(url+'?layout=workbench');await ready();await desk.waitFor();
- await page.goto(url+'?layout=classic');await ready();assert.equal(await layout.inputValue(),'classic');
+ await page.goto(url+'?layout=classic');await ready();assert.equal(await activeLayout(),'Classical HTML is active');
  assert.deepEqual(errors,[]);console.log('PASS '+engine+' Workbench time, editing, pins, depth, resizing, layouts, navigation and accessibility');
 }finally{await browser.close()}
