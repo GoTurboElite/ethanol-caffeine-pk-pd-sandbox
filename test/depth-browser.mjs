@@ -29,7 +29,7 @@ await page.addInitScript(()=>{try{localStorage.setItem('pkpd.layout','classic')}
  const frame=()=>page.evaluate(()=>window.__PK_SANDBOX_V2__.controller.capture());
  const fixed=Date.parse('2026-12-26T14:00:00Z');
  await page.clock.setFixedTime(new Date(fixed));
- await page.goto(pathToFileURL(path.join(root,'public/standalone-v4.0.0.html')).href);
+ await page.goto(pathToFileURL(path.join(root,'public/standalone-v4.1.0.html')).href);
  await ready();await fit();
  const live=page.locator('.q31-card.live'),sim=page.locator('.q31-card:not(.live)');
  const confirm=()=>page.getByLabel(/^I checked/).check(),submit=()=>page.locator('.q31-submit button').first().click();

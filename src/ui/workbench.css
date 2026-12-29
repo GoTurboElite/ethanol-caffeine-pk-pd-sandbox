@@ -23,7 +23,6 @@
 .v160-app[data-layout=workbench] .pk-title .pk-description{border-left:1px solid #ffffff50;padding-left:12px;margin-left:4px;line-height:1.2;color:#f1eafb}
 .v160-app[data-layout=workbench] .pk-app .pk-icon{width:16px;height:16px;flex-shrink:0;display:block;stroke-width:1.75;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .v160-app[data-layout=workbench] .pk-app .pk-logo{width:28px;height:28px;flex-shrink:0}
-.v160-app[data-layout=workbench] .pk-app .pk-switch{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:calc(12px * var(--v160-scale,1));font-weight:500}
 .v160-app[data-layout=workbench] .pk-app select{appearance:auto;display:inline-block;background:var(--paper);color:var(--ink);font-weight:600;min-height:28px;padding:4px 3px;border-radius:4px}
 .v160-app[data-layout=workbench] .pk-app .pk-tools,.v160-app[data-layout=workbench] .pk-app .pk-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .v160-app[data-layout=workbench] .pk-app .pk-tools{background:linear-gradient(var(--face),var(--rail));padding:7px 9px;box-shadow:var(--rimlight);border-bottom:1px solid var(--rim)}
@@ -92,7 +91,7 @@
 @container pk (max-width:630px){
  .v160-app[data-layout=workbench] .pk-app .pk-title{padding:6px 8px;gap:6px}
  .v160-app[data-layout=workbench] .pk-app .pk-title strong{font-size:14px}
- .v160-app[data-layout=workbench] .pk-app .pk-title .pk-description,.v160-app[data-layout=workbench] .pk-app .pk-title .pk-switch span,.v160-app[data-layout=workbench] .pk-app .pk-desktop{display:none}
+ .v160-app[data-layout=workbench] .pk-app .pk-title .pk-description,.v160-app[data-layout=workbench] .pk-app .pk-desktop{display:none}
  .v160-app[data-layout=workbench] .pk-app .pk-tools{display:grid;grid-template-columns:1fr;gap:4px;padding:6px}
  .v160-app[data-layout=workbench] .pk-app .pk-tools .pk-set button{flex:1;padding-inline:4px;font-size:calc(12px * var(--v160-scale,1))}
  .v160-app[data-layout=workbench] .pk-app .pk-meter{grid-template-columns:1fr 1fr}
@@ -117,8 +116,6 @@
 @media(prefers-reduced-motion:no-preference){.v160-app[data-layout=workbench] .pk-app button{transition:box-shadow .12s,background-color .12s}}
 
 /* The document layout remains independent of the instrument frame. */
-.v160-app[data-layout=classic] .pk-switch{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--v160-muted);font-size:13px}
-.v160-app[data-layout=classic] .pk-switch select{font-size:13px;padding:4px 24px 4px 7px;width:auto;min-width:118px}
 .v160-app[data-layout=classic] .v160-brand{min-width:0;gap:10px;flex-wrap:wrap}
 .v160-app[data-layout=workbench]{padding:0 10px 6px;max-width:none;--v4-font:"Segoe UI",system-ui,sans-serif}
 html[data-v160-theme=dark] .v160-app[data-layout=workbench] .pk-app{color-scheme:dark;--q31-warning:#ffbfa2}
@@ -222,7 +219,6 @@ html[data-v160-theme=light] .v160-app[data-layout=workbench] .pk-app{color-schem
  .v160-app[data-layout=workbench] .pk-app .pk-pane{max-height:640px}
 }
 @media(max-width:700px){
- .v160-app[data-layout=classic] .pk-switch span{display:none}
  .v160-app[data-layout=classic] .v160-brand{width:100%;gap:3px}
  .v160-app[data-layout=workbench]{padding:0 3px 62px}
  .v160-app[data-layout=workbench] .pk-header .pk-tools nav{position:fixed;left:0;bottom:0;right:0;z-index:60;background:var(--face);border-top:1px solid var(--rim);flex-wrap:nowrap;padding-bottom:env(safe-area-inset-bottom)}
@@ -237,8 +233,7 @@ html[data-v160-theme=light] .v160-app[data-layout=workbench] .pk-app{color-schem
  .v160-app[data-layout=workbench] .pk-samples .pk-icon{grid-row:span 2}
  .v160-app[data-layout=workbench] .pk-actions{gap:4px}
  .v160-app[data-layout=workbench] .pk-actions button{flex:auto;font-size:13px;padding:4px 5px}
- .v160-app[data-layout=workbench] .pk-title .pk-description,.v160-app[data-layout=workbench] .pk-title .pk-switch span{display:none}
- .v160-app[data-layout=workbench] .pk-title .pk-switch select{max-width:116px;font-size:12px}
+ .v160-app[data-layout=workbench] .pk-title .pk-description{display:none}
  .v160-app[data-layout=workbench] .pk-title>a{gap:4px}
  .v160-app[data-layout=workbench] .pk-title .pk-logo{width:22px}
  .v160-app[data-layout=workbench] .pk-app .pk-title{padding:4px;gap:3px}

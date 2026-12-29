@@ -192,7 +192,7 @@ export function Experience({view}){
  if(!result.summary.peakBACGdL&&!result.summary.peakCaffeineMgL&&!input.subject.initialConditions.paraxanthineCentralMg)return <Panel title="Start with a scenario"><p>Add an intake to see the response projection.</p><a href="#calculate">Open Session →</a></Panel>;
  const selected=context.at(time);
  if(!selected)return <EmptyResult/>;
- const save=()=>action(()=>download('pkpd-experience-v4.0.0.json',JSON.stringify({version:responseVersion,build:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,input,profile,experience:controller.experience,time,values:selected.values,referencePD:selected.point,adjustments:selected.adjustments,interpretation:'Exploratory indices. Individual performance and behaviour are unmeasured.'},null,2)));
+ const save=()=>action(()=>download('pkpd-experience-v4.1.0.json',JSON.stringify({version:responseVersion,build:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,input,profile,experience:controller.experience,time,values:selected.values,referencePD:selected.point,adjustments:selected.adjustments,interpretation:'Exploratory indices. Individual performance and behaviour are unmeasured.'},null,2)));
  return <div className="v26-workspace">
  <div className="v26-mobile-summary"><b>Exploratory · Profile {profile.applied?'on':'off'}</b><span>Hypotheses only. Cannot establish impairment or fitness.</span></div>
  <aside className="v26-side"><strong>Exploratory model</strong>
