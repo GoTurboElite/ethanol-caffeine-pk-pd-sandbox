@@ -12,7 +12,7 @@ export const axes={
  continuationPressure:'Pressure to continue intake',protectiveRegulatoryStrength:'Regulatory restraint',
  socialExpressivity:'Social expression',affectiveVolatility:'Affective volatility',conflictReactivity:'Conflict sensitivity'
 };
-export const ratings={stimulation:'Stimulation',sedation:'Sedation',anxiety:'Tension',control:'Perceived control',intoxication:'Perceived intoxication',engagement:'Social engagement'};
+export const ratings={stimulation:'Stimulation',sedation:'Sedation',anxiety:'Tension',control:'Perceived control',intoxication:'Perceived intoxication',engagement:'Social engagement',urge:'Urge to continue drinking'};
 export const situations={
  socialScale:['unknown','alone','small','large'],socialFamiliarity:['unknown','familiar','mixed','unfamiliar'],
  environmentalStimulation:['unknown','low','moderate','high'],accountability:['unknown','none','peer','formal','supervised'],

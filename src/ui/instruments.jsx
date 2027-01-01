@@ -37,7 +37,7 @@ export function LayoutChoice({layout,onLayout}){
  return <div className="pk-layout" role="group" aria-label="Interface layout">
  {[['workbench','Workbench'],['classic','Classical HTML']].map(([value,label])=>
  <button key={value} type="button" aria-pressed={layout===value} title={layout===value?label+' is active':'Switch to '+label}
- onClick={()=>{if(layout!==value)onLayout(value)}}>
+ onClick={()=>onLayout(value)}>
  <span aria-hidden="true" className="pk-tick">✓</span>{label}</button>)}
  </div>;
 }
@@ -56,7 +56,7 @@ function Menu({title,items}){
 export function CommandBar({state,ui,nav,layoutChoice,openDialog,exportSession}){
  const depth=state.presentation.detailMode,undo=()=>action(()=>controller.undo()),redo=()=>action(()=>controller.redo());
  const disabled=!controller.canSave(),menus=[
- ['File',[['Saved sessions','#session/projects'],['Session JSON',exportSession,disabled],['Analysis report','#session/report'],['Export data','#export'],['Standalone HTML','./standalone-v5.0.0.html']]],
+ ['File',[['Saved sessions','#session/projects'],['Session JSON',exportSession,disabled],['Analysis report','#session/report'],['Export data','#export'],['Standalone HTML','./standalone-v5.1.0.html']]],
  ['Edit',[['Undo',undo,!controller.history.canUndo],['Redo',redo,!controller.history.canRedo],['Find a control · Ctrl K',()=>openDialog('search')],['Person and horizon',ui.person],['New intake',ui.add,disabled]]],
  ['Session',[['Workbench inputs',ui.home],['Full inputs',ui.editors],['Schedule','#session/timeline'],['Observations','#session/observations']]],
  ['View',[['Quick check',()=>controller.setDetailMode('default')],['Detailed',()=>controller.setDetailMode('detailed')],['Expert',()=>controller.setDetailMode('expert')],['Settings',()=>openDialog('settings')]]],
@@ -69,7 +69,7 @@ export function CommandBar({state,ui,nav,layoutChoice,openDialog,exportSession})
  return <header className="pk-frame pk-header"><div className="pk-app">
  <div className="pk-title"><a href="#calculate" onClick={ui.home} aria-label="PK/PD Sandbox session home">
  <svg className="pk-logo" aria-hidden="true" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="6" fill="#24183f" stroke="#9583bf"/><path d="M5 24C10 24 7 6 13 6S15 23 27 23" fill="none" stroke="#ffc46e" strokeWidth="2.3"/><path d="M5 24Q7 14 14 14T27 16" stroke="#75ceff" strokeWidth="2.2" fill="none"/></svg>
- <strong>PK/PD<span className="pk-long-name"> Sandbox</span></strong></a><span className="pk-description">5.0.0　·　{state.document.title||'Untitled session'}</span><span className="pk-horizon" aria-hidden="true"/>{layoutChoice}
+ <strong>PK/PD<span className="pk-long-name"> Sandbox</span></strong></a><span className="pk-description">5.1.0　·　{state.document.title||'Untitled session'}</span><span className="pk-horizon" aria-hidden="true"/>{layoutChoice}
  <Menu title="Menu" items={[['Appearance',()=>openDialog('appearance')],...menus[0][1],...menus[1][1],...menus[2][1],...menus[7][1],...menus[8][1]]}/></div>
  <div className="pk-menu-row">{menus.map(([title,items])=><Menu key={title} title={title} items={items}/>)}
  <button className="pk-spacer pk-appearance" type="button" onClick={()=>openDialog('appearance')}><i aria-hidden="true"/>Appearance</button>

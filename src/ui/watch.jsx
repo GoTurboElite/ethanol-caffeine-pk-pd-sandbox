@@ -45,7 +45,7 @@ export function Watch({state,pins,embedded=false}){
  {base&&Object.hasOwn(axes,k)&&<small className="v5-watch-reference">Off {fmt(base[k],k)} · Δ {fmt(values[k]-base[k],k,true)} with profile</small>}
  {pin&&<small className={fmt(values[k]-pin.values[k],k,true)==='0'?'':'q31-change'}>Δ {fmt(values[k]-pin.values[k],k,true)} vs pin {v15TimeLabel(pin.time)}</small>}</div>)}</div>
  {showProfile&&<div className="v5-watch-source">Exploratory · {base?'profile on · '+(origins.join(', ')||'profile settings'):'profile off'} · {v15TimeLabel(time)}</div>}
- {pin&&<div className="v3-pinned">{changes.mixed&&<b>Mixed comparison · align time</b>}<b>Δ from pinned main state · {v15TimeLabel(pin.time)}</b>
+ {pin&&<div className="v3-pinned">{changes.mixed&&<b>Mixed comparison · {changes.elapsed?'align time':'time matched'}</b>}<b>Δ from pinned main state · {v15TimeLabel(pin.time)}</b>
  <span>{pin.snapshot} · {differences.filter(r=>!r.summary).length} scenario changes{altered?' · profile or context changed':''}{changes.elapsed?' · time changed':''}</span>
  <button type="button" disabled={pin.time>input.subject.simulationDurationH} onClick={()=>action(()=>controller.inspect(pin.time))}>Align time</button>
  <button type="button" onClick={()=>setPin(null)}>Clear pin</button>

@@ -16,6 +16,17 @@ export function portableWorkspace(value){
   tab:v?.tab==='experience'?'experience':'exposure',
   exposure:v?.exposure==='caffeineMgL'?'caffeineMgL':'bacGdL',
   experience:measures.has(v?.experience)?v.experience:'wakefulActivation',
-  plot:valid?{start:plot.start,width:plot.width,fit:plot.fit}:{...defaultPlotView}
+  plot:valid?{start:plot.start,width:plot.width,fit:plot.fit,...(plot.hold===true?{hold:true}:{})}:{...defaultPlotView}
  };
+}
+
+export function workspaceNotice(saved,restored){
+ if(saved==null)return '';
+ if(saved.version!==1)return 'The saved workspace version is unavailable. Showing the default plots.';
+ const issues=[];
+ if(saved.tab!=null&&saved.tab!==restored.tab)issues.push('plot family');
+ if(saved.experience!=null&&saved.experience!==restored.experience)issues.push('response (using Wakeful activation)');
+ if(saved.exposure!=null&&saved.exposure!==restored.exposure)issues.push('concentration (using Blood alcohol)');
+ if(saved.plot!=null&&['start','width','fit'].some(k=>saved.plot[k]!==restored.plot[k]))issues.push('plot window');
+ return issues.length?'Some saved selections were unavailable. Defaults applied for '+issues.join(', ')+'.':'';
 }

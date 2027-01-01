@@ -27,7 +27,7 @@ try{
   for(const v of result.violations)console.log(label,v.id,v.nodes.slice(0,3).map(n=>n.target+' '+n.failureSummary));
   assert.equal(result.violations.length,0,label);
  };
- await page.goto(pathToFileURL(path.join(root,'public/standalone-v5.0.0.html')).href);
+ await page.goto(pathToFileURL(path.join(root,'public/standalone-v5.1.0.html')).href);
  await ready();await page.locator('.pk-empty').waitFor();
  const emergency=async()=>{
   await page.evaluate(()=>window.scrollTo(0,0));

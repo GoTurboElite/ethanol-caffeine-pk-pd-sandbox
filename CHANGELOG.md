@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.1.0 - 2027-01-01
+
+Royal Vaporwave light is the initial palette. Appearance stays independent of layout, and opening Model sources preserves the active Workbench. Mobile time review shows the invalid field and keeps emergency guidance accessible while scrolling.
+
+Session now carries the selected response into Full plots and Inspect assumptions. The temporary trajectory inherits the current interval. Selection markers, recent changes in Focus, local magnification, held inspection time, comparison dimensions and unavailable-selection notices help users resume work. Recovery includes manual cursor movements when enabled.
+
+Sensitivity selections persist during navigation within a project. A masked rating can use another time without moving the session cursor. Urge ratings use the independent 0–10 scale. Use 5.1 or later to reopen a session containing this new rating. The reference kinetics, constants and response equations are unchanged.
+
 ## 5.0.0 - 2027-01-01
 
 Quick check separates a simulated example from a reviewed intake and the live clock. Urgent UK guidance is accessible before data entry. Focus plot works on phones and desktops at every scientific depth. Saved sessions preserve plot selection and scale. The linked timeline groups overlapping events for keyboard and touch selection.

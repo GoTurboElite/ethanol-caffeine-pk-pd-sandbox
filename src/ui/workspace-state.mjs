@@ -25,12 +25,14 @@ export function workspaceReducer(state,action){
 
 // Snapshot identity also changes for non-numerical edits. Compare the actual inputs.
 export function makePin({time,input,profile,events,snapshot},values){
- return {time,input,values,snapshot:snapshot.snapshotId,profileKey:v15Stable([profile,events])};
+ return {time,input,values,snapshot:snapshot.snapshotId,profileKey:v15Stable(profile),eventsKey:v15Stable(events)};
 }
 export function pinChanges(pin,time,input,profile,events){
  if(!pin)return null;
  const inputs=pin.input!==input&&v15Stable(pin.input)!==v15Stable(input);
- const assumptions=pin.profileKey!==v15Stable([profile,events]);
+ const traits=pin.profileKey!==v15Stable(profile),context=pin.eventsKey!==v15Stable(events);
+ const assumptions=traits||context;
  const elapsed=Math.abs(pin.time-time)>1e-8;
- return {inputs,assumptions,elapsed,mixed:elapsed&&(inputs||assumptions)};
+ const dimensions=[elapsed&&'time',inputs&&'inputs',traits&&'profile',context&&'context'].filter(Boolean);
+ return {inputs,assumptions,elapsed,dimensions,mixed:dimensions.length>1};
 }

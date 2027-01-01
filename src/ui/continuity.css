@@ -1,0 +1,24 @@
+/* The selected lane keeps the same plot origin as its neighbours. */
+.v160-app[data-layout=workbench] .pk-app .pk-track[data-selected=true] {
+ box-shadow:-4px 0 var(--accent);
+ background:color-mix(in srgb,var(--accent) 5%,var(--paper));
+}
+.v160-app[data-layout=workbench] .pk-app .pk-track[data-selected=true] .pk-trace-label {
+ background:var(--select);
+ color:var(--ink);
+}
+.v160-app[data-layout=workbench] .pk-app .pk-track[data-selected=true] .pk-trace-label>:first-child::before {
+ content:"";display:inline-block;width:8px;height:8px;background:var(--accent);transform:rotate(45deg);margin:0 6px;
+}
+.v160-app[data-layout=workbench] .pk-app .pk-track[data-selected=true] .pk-point {
+ border-radius:1px;transform:translate(-50%,-50%) rotate(45deg);
+ width:11px;height:11px;background:currentColor;border:2px solid var(--paper);outline:1px solid currentColor
+}
+.v160-app .v5-context .v51-recent {font-variant-numeric:tabular-nums;white-space:normal}
+.v160-app .v5-context .v51-recent b {color:var(--accent)}
+.v160-app .v5-context .v5-pin>span {min-width:0;max-width:100%;overflow-wrap:anywhere}
+.v160-app .v51-notice {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v160-app .v51-dimensions {font-weight:650}
+@media (forced-colors:active){
+ .v160-app .pk-track[data-selected=true] {outline:2px solid Highlight;outline-offset:1px}
+}

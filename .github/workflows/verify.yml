@@ -83,6 +83,10 @@ jobs:
         if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         env:
           TEST_BROWSER: ${{ matrix.browser }}
+      - run: node test/continuity-v51-browser.mjs && node test/transfer-v51-browser.mjs && node test/ratings-v51-browser.mjs
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}
       - run: node test/experience-browser.mjs
         if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         env:

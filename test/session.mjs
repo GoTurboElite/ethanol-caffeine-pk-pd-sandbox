@@ -44,7 +44,7 @@ await check('Canonical transactions become one history operation',async()=>{cons
 await check('Session export survives an inspection-cursor change and restores atomically',async()=>{const {api,store}=controller();await api.ready;store.field('title','Portable');api.inspect(3);const exported=api.project(true);const {api:other}=controller();await other.ready;other.importText(JSON.stringify(exported));assert.equal(other.store.state.document.title,'Portable');assert.equal(other.store.state.presentation.selectedTimeH,3);assert.equal(other.importedHistory.length,exported.history.entries.length);other.undo();assert.equal(other.store.state.document.title,'Test session');api.dispose();other.dispose();});
 await check('Malformed imported history cannot partially replace the working document',async()=>{const {api,store}=controller();await api.ready;const p=api.project();p.frame.document.title='Should not apply';p.history.entries[0].frame.document.mainScenario.subject.bodyMassKg=0;const before=v15Stable(api.capture());assert.throws(()=>api.importObject(p));assert.equal(v15Stable(api.capture()),before);api.dispose();});
 await check('Invalid working documents cannot be saved as accepted sessions',async()=>{const {api,store}=controller();await api.ready;store.state.editingInvalidCount=1;assert.throws(()=>api.project(),/Finish or correct/);api.dispose();});
-await check('Storage denial is surfaced while portable export remains available',async()=>{const {api}=controller();await api.ready;api.env.localStorage.setItem=()=>{throw Error('Quota exceeded');};await assert.rejects(api.saveNamed('Probe'));assert.equal(api.project().appVersion,'5.0.0');api.dispose();});
+await check('Storage denial is surfaced while portable export remains available',async()=>{const {api}=controller();await api.ready;api.env.localStorage.setItem=()=>{throw Error('Quota exceeded');};await assert.rejects(api.saveNamed('Probe'));assert.equal(api.project().appVersion,'5.1.0');api.dispose();});
 await check('Recovery writes are ordered and report the latest document',async()=>{const {api,store}=controller();await api.ready;await api.setRecovery(true);store.field('title','First');const a=api.flushRecovery();store.field('title','Second');const b=api.flushRecovery();await Promise.all([a,b]);assert.equal((await api.storage.get('recovery')).project.frame.document.title,'Second');assert.equal(api.storageStatus,'saved');api.dispose();});
 await check('Report escapes notes and keeps complete calculation identity',()=>{
  const f=initial();f.document.notes='<img src=x onerror=alert(1)>';const r=c.Mr(f.document.mainScenario.subject,f.document.mainScenario.doseEvents,f.document.mainScenario.constants);const html=v15BuildReport({frame:f,result:r,snapshotId:'test-snapshot',versions:c.qt,depth:'expert'});assert.ok(html.includes('&lt;img'));assert.ok(!html.includes('<img src=x'));assert.ok(html.includes('test-snapshot'));assert.ok(html.includes('Complete constants'));assert.ok(html.includes('Full-horizon concentration curves'));assert.equal((html.match(/<svg /g)||[]).length,2);assert.ok(html.includes('stroke-dasharray="7 4"'));assert.ok(html.includes('Accepted BAC concentration curve in g/dL'));assert.ok(html.includes('Accepted Caffeine concentration curve in mg/L'));
@@ -81,7 +81,7 @@ await check('Cursor inspection avoids document snapshots and preserves history w
 });
 await check('Workspace bookmarks restore validated selections, never transient state or a live clock',async()=>{
  const {api}=controller();await api.ready;
- const saved={version:1,exposure:'caffeineMgL',experience:'continuationPressure',tab:'experience',plot:{start:.5,width:3,fit:true}};
+ const saved={version:1,exposure:'caffeineMgL',experience:'continuationPressure',tab:'experience',plot:{start:.5,width:3,fit:true,hold:true}};
  api.workspace=saved;
  const project=api.project(false);assert.deepEqual(project.workspace,saved);assert.equal(project.history,undefined);
  const other=controller().api;await other.ready;
@@ -89,9 +89,9 @@ await check('Workspace bookmarks restore validated selections, never transient s
  assert.equal(other.capture().presentation.followNow,false);
  project.workspace={...saved,experience:'unknown',plot:{start:0,width:0,fit:true},pin:{time:77},focus:true};
  other.importObject(project);
- assert.equal(other.workspace.experience,'wakefulActivation');assert.deepEqual(other.workspace.plot,{start:0,width:6,fit:false});
+ assert.match(other.workspaceNotice,/Wakeful activation/);assert.equal(other.workspace.experience,'wakefulActivation');assert.deepEqual(other.workspace.plot,{start:0,width:6,fit:false});
  assert.ok(!('pin' in other.workspace)&&!('focus' in other.workspace));
- delete project.workspace;other.importObject(project);assert.equal(other.workspace.tab,'exposure');
+ delete project.workspace;other.importObject(project);assert.equal(other.workspaceNotice,'');assert.equal(other.workspace.tab,'exposure');
  api.dispose();other.dispose();
 });
 fs.mkdirSync(path.join(root,'test/artifacts'),{recursive:true});const output={passed:results.filter(x=>x.passed).length,failed:results.filter(x=>!x.passed).length,results};fs.writeFileSync(path.join(root,'test/artifacts/session-results.json'),JSON.stringify(output,null,2));console.log(JSON.stringify({passed:output.passed,failed:output.failed}));if(output.failed)process.exitCode=1;

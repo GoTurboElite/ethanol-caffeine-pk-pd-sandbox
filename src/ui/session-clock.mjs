@@ -53,10 +53,13 @@ export function prepareClock(source,inputs,now,id){
  const {exampleDoseIds}=intakeOrigin(p,doseEvents);
  let anchor=Date.parse(p.scenarioAnchorInstant);
  if(!Number.isFinite(anchor)||!Number.isFinite(now))throw Error('Check the session date and time in Schedule.');
- const number=(s,label,min,max)=>{
-  if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(String(s).trim()))throw Error('Use a decimal number for '+label.toLowerCase()+'.');
+ // Keep the editor's focus target attached to the same rule used on commit.
+ const fieldError=(field,message)=>Object.assign(Error(message),{field});
+ const number=(field,label,min,max)=>{
+  const s=inputs[field];
+  if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(String(s).trim()))throw fieldError(field,'Use a decimal number for '+label.toLowerCase()+'.');
   const n=v15Finite(s,label);
-  if(n<min||n>max)throw Error(label+' must be between '+min+' and '+max+'.');
+  if(n<min||n>max)throw fieldError(field,label+' must be between '+min+' and '+max+'.');
   return n;
  };
  const move=canMoveClock(frame);
@@ -72,15 +75,15 @@ export function prepareClock(source,inputs,now,id){
  const first=doseEvents.reduce((v,d)=>Math.min(v,d.startTimeH),Infinity);
  if(inputs.shift){
   if(!move||!Number.isFinite(first))throw Error('Use Schedule to review linked times before moving this session.');
-  const ago=number(inputs.firstAgo,'Minutes since the first intake',0,horizon*60);
+  const ago=number('firstAgo','Minutes since the first intake',0,horizon*60);
   anchor=now-(first+ago/60)*HOUR;
  }
  let amount;
  if(inputs.add||inputs.reviewAmount){
-  const ml=number(inputs.ml,'Volume in mL',1,5000),abv=number(inputs.abv,'Alcohol by volume (%)',0,100);
-  const caffeine=number(inputs.caffeine,'Caffeine in mg',0,3000);
-  const durationMin=number(inputs.duration,'Drink duration in minutes',1,horizon*60);
-  if(!abv&&!caffeine)throw Error('Enter the alcohol strength or caffeine content.');
+  const ml=number('ml','Volume in mL',1,5000),abv=number('abv','Alcohol by volume (%)',0,100);
+  const caffeine=number('caffeine','Caffeine in mg',0,3000);
+  const durationMin=number('duration','Drink duration in minutes',1,horizon*60);
+  if(!abv&&!caffeine)throw fieldError('abv','Enter the alcohol strength or caffeine content.');
   amount={label:ml+' mL · '+abv+'% ABV'+(caffeine?' · '+caffeine+' mg caffeine':''),
    durationMin,servingVolumeMl:ml,ethanolVolumeMl:ml,abvPercent:abv,caffeineMg:caffeine};
  }
@@ -94,7 +97,7 @@ export function prepareClock(source,inputs,now,id){
  }
  if(inputs.add){
   if(doseEvents.length>=256)throw Error('This session already has 256 intakes.');
-  const ago=number(inputs.ago,'Minutes since starting this drink',0,horizon*60);
+  const ago=number('ago','Minutes since starting this drink',0,horizon*60);
   const started=now-ago*60000;
   if(move&&!doseEvents.length)anchor=started;
   if(started<anchor){
@@ -103,7 +106,7 @@ export function prepareClock(source,inputs,now,id){
    for(const event of doseEvents)event.startTimeH+=shift;
    anchor=started;
   }
-  if(amount.durationMin>ago)throw Error('For a finished drink, the duration cannot exceed the time since you started. For a drink in progress, enter only the amount already consumed and elapsed minutes.');
+  if(amount.durationMin>ago)throw fieldError('duration','For a finished drink, the duration cannot exceed the time since you started. For a drink in progress, enter only the amount already consumed and elapsed minutes.');
   doseEvents.push({id:id??v15Id('dose'),...amount,startTimeH:(started-anchor)/HOUR,
    servings:1,beverageType:'custom',doseBasis:'volume x ABV x density',caffeineDoseMode:'direct'});
  }
@@ -111,7 +114,7 @@ export function prepareClock(source,inputs,now,id){
  if(timeH<0||timeH>horizon)throw Error('Now falls outside this session. Review the start and duration in Schedule.');
  if(!doseEvents.some(d=>d.startTimeH<=timeH))throw Error('All intakes are in the future. Check the first intake time.');
  if(doseEvents.some(d=>d.startTimeH+d.durationMin/60>horizon+1e-8))throw Error('An intake extends beyond the calculation. Extend the session window first.');
- if(inputs.mass!=null)subject.bodyMassKg=number(inputs.mass,'Body mass',1,Number.MAX_SAFE_INTEGER);
+ if(inputs.mass!=null)subject.bodyMassKg=number('mass','Body mass',1,Number.MAX_SAFE_INTEGER);
  if(inputs.food)subject.foodState=inputs.food;
  if(inputs.physiology)subject.sexOrPhysiologyMode=inputs.physiology;
  p.exampleDoseIds=[];

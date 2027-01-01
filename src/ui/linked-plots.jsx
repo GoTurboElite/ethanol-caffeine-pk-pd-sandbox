@@ -4,6 +4,7 @@ import {axes} from '../science/experience.mjs';
 import {bacValue,bacUnit,bacText,caffeineText} from './units.mjs';
 import {Icon} from './instruments.jsx';
 import {defaultPlotView} from '../session/workspace.mjs';
+import {ResponseLink} from './response-link.jsx';
 import {domains,responseGroup,concentrationScales,groupIntakes} from './linked-plot-model.mjs';
 export {domains};
 
@@ -15,15 +16,28 @@ export function useBounds(horizon,time,controlled){
  const start=time<left?Math.max(0,time-width*.7):time>left+width?Math.min(time-width*.3,horizon-width):left;
  React.useEffect(()=>{if(start!==view.start)set(v=>({...v,start}));},[start,view.start]);
  const zoom=size=>{const span=Math.min(size,horizon);set(v=>({...v,start:clamp(time-span/2,0,horizon-span),width:span}));};
- const pan=(x,inspect)=>{const a=clamp(start+x*width/2,0,horizon-width);set(v=>({...v,start:a,width}));inspect(clamp(time+a-start,0,horizon));};
+ // A held cursor stays inside the visible window. Shorten the last step
+ // at either boundary and advertise the actual movement on each control.
+ const hold=!!view.hold;
+ const setHold=hold=>set(v=>({...v,hold}));
+ const step=x=>{
+  const left=hold?Math.max(0,time-width):0,right=hold?Math.min(time,horizon-width):horizon-width;
+  const target=clamp(start+x*width/2,left,right);
+  return {target,delta:target-start,next:hold?time:clamp(time+(target-start),0,horizon)};
+ };
+ const pan=({target,next},inspect)=>{
+  set(v=>({...v,start:target,width}));
+  if(next!==time)inspect(next);
+ };
  const setFit=fit=>set(v=>({...v,fit}));
- return {start,width,end:start+width,zoom,pan,fit:view.fit,setFit};
+ return {start,width,end:start+width,zoom,pan,step,hold,setHold,fit:view.fit,setFit};
 }
-function Lane({data,column,label,colour,scale,unit,now,reading,time,start,width,inspect,pin,select,doses,preview,selected}){
+function Lane({data,column,label,colour,scale,unit,now,reading,time,start,width,inspect,pin,select,doses,preview,selected,local}){
  const ref=React.useRef(),drag=React.useRef(false),raf=React.useRef(0);
  React.useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
- const x=t=>1000*(t-start)/width,y=v=>97-94*clamp(v/scale,0,1);
- const path=React.useMemo(()=>data.map((r,i)=>(i?'L':'M')+x(r.tH).toFixed(2)+' '+y(r[column]).toFixed(2)).join(' '),[data,start,width,scale,column]);
+ const low=local?.low??0,high=local?.high??scale;
+ const x=t=>1000*(t-start)/width,y=v=>97-94*clamp((v-low)/(high-low),0,1);
+ const path=React.useMemo(()=>data.map((r,i)=>(i?'L':'M')+x(r.tH).toFixed(2)+' '+y(r[column]).toFixed(2)).join(' '),[data,start,width,low,high,column]);
  const scrub=e=>{
   const box=ref.current.getBoundingClientRect(),t=start+clamp((e.clientX-box.left)/box.width,0,1)*width;
   cancelAnimationFrame(raf.current);raf.current=requestAnimationFrame(()=>inspect(t));
@@ -31,7 +45,7 @@ function Lane({data,column,label,colour,scale,unit,now,reading,time,start,width,
  return <div className="pk-track" data-selected={selected} style={{color:'var(--'+colour+')'}}>
  <div className="pk-trace-label">
  {select?<button type="button" className="pk-plain" aria-pressed={selected} onClick={select}>{label}&nbsp;›</button>:<strong>{label}</strong>}
- <b className="pk-reading">{reading} {unit}</b><span className="pk-sub">0–{v15Number(scale,column==='caffeineMgL'?2:5)} {unit}</span></div>
+ <b className="pk-reading">{reading} {unit}</b><span className="pk-sub">{local&&'Local · '}{low}–{v15Number(high,column==='caffeineMgL'?2:5)} {unit}</span></div>
  <div className="pk-graph" ref={ref} role="img" aria-label={label+' · '+v15TimeLabel(time)+' · '+reading+' '+unit}
  onPointerDown={e=>{if(e.button!==0)return;drag.current=true;e.currentTarget.setPointerCapture(e.pointerId);scrub(e);}}
  onPointerMove={e=>{if(drag.current)scrub(e)}} onLostPointerCapture={()=>drag.current=false}>
@@ -39,7 +53,7 @@ function Lane({data,column,label,colour,scale,unit,now,reading,time,start,width,
  {doses.map(d=><rect key={d.id} x={x(d.startTimeH)} width={Math.max(2,1000*d.durationMin/60/width)} y="0" height="100" fill="var(--select)" opacity=".75"/>)}
  {[0,1,2,3,4,5,6].map(i=><path key={i} d={'M'+1000*i/6+' 0v100'} stroke="var(--soft)" vectorEffect="non-scaling-stroke"/>)}
  {[25,50,75,99].map(i=><path key={i} d={'M0 '+i+'h1000'} stroke="var(--soft)" vectorEffect="non-scaling-stroke"/>)}
- <path d={path+'L1000 100H0Z'} fill="currentColor" opacity=".09"/>
+ {!local&&<path d={path+'L1000 100H0Z'} fill="currentColor" opacity=".09"/>}
  <path d={path} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" strokeWidth="2.4" strokeDasharray={colour==='caf'?'7 3':undefined}/>
  {pin&&<path d={'M'+x(pin.time)+' 0v100'} stroke="var(--accent)" strokeDasharray="4 3" strokeWidth="2" vectorEffect="non-scaling-stroke"/>}
  {preview&&<rect x={x(preview.time)} y="0" width={Math.max(3,preview.duration/60*1000/width)} height="100" fill="var(--accent)" opacity=".3"/>}
@@ -126,7 +140,7 @@ function EventStrip({doses,constants,bounds,inspect,setPreview,pick,edit,horizon
 }
 export function LinkedPlots({session,ctxResponse,response,pin,mode,setMode,bounds,pick,edit,select,focus,focusKey,narrow,inspectPanel,openInspector}){
  const {ctx,input,selection,inspect,horizon,time,p}=session;
- const {start,end,width,pan,zoom,fit,setFit}=bounds,[preview,setPreview]=React.useState(null);
+ const {start,end,width,pan,step,hold,setHold,zoom,fit,setFit}=bounds,[preview,setPreview]=React.useState(null);
  const psych=mode==='experience',domain=responseGroup(focusKey),chosen=domains[domain][1];
  const samples=React.useMemo(()=>{
   if(psych)return Array.from({length:161},(_,i)=>{const tH=start+i*width/160;return {tH,...ctxResponse.at(tH,'profile',true).values};});
@@ -142,8 +156,26 @@ export function LinkedPlots({session,ctxResponse,response,pin,mode,setMode,bound
  ['caffeineMgL','Caffeine','caf','mg/L',caffeineMgL,caffeineText(caffeineMgL)]];
  const single=focus&&lanes.some(([key])=>key===focusKey);
  const shown=single?lanes.filter(([key])=>key===focusKey):lanes;
- const options=psych?<div className="pk-plot-options">
+ const [localKey,setLocalKey]=React.useState(null);
+ React.useEffect(()=>{setLocalKey(null);},[focus,focusKey,controller.projectRevision]);
+ const local=React.useMemo(()=>{
+  if(!psych||!single||localKey!==focusKey)return null;
+  const values=data.map(p=>p[focusKey]);
+  // Whole-point padding prevents a nearly flat trace filling the chart.
+  return {low:Math.max(0,Math.floor(Math.min(...values,response.values[focusKey]))-1),
+   high:Math.min(100,Math.ceil(Math.max(...values,response.values[focusKey]))+1)};
+ },[psych,single,localKey,focusKey,data,response]);
+ const panButton=direction=>{
+  const movement=step(direction),amount=Math.abs(movement.delta),earlier=direction<0;
+  const label=earlier?'Pan earlier':'Pan later';
+  const hint=label+' by '+v15Number(amount*60,3)+' min · '+(hold?'hold time at ':'move time to ')+v15TimeLabel(movement.next);
+  return <button aria-label={label} aria-description={hint} title={hint} disabled={amount<1e-8}
+   onClick={()=>pan(movement,inspect)}>{earlier?'‹':'›'}</button>;
+ };
+ const options=psych?<div className="pk-plot-options" data-fit={!!local}>
  <span>Speculative</span>
+ {focus&&<select aria-label="Response scale" value={local?'local':'fixed'} onChange={e=>setLocalKey(e.target.value==='local'?focusKey:null)}>
+  <option value="fixed">Fixed 0–100</option><option value="local">Fit local range</option></select>}
  {!focus&&<select aria-label="Response group" value={domain} onChange={e=>select(domains[+e.target.value][1][0],false)}>{domains.map(([d],i)=><option key={d} value={i}>{d}</option>)}</select>}
  <a href="#session/profile">Profile {response.profile.applied?'on':'off'}</a>
  {preview&&<span>Move to {v15TimeLabel(preview.time)}</span>}</div>:
@@ -160,15 +192,17 @@ export function LinkedPlots({session,ctxResponse,response,pin,mode,setMode,bound
  </div>}
  {input.doseEvents.length>0&&<EventStrip {...{doses:input.doseEvents,constants:input.constants,bounds,inspect,setPreview,pick,edit,horizon}}/>}
  <div className={'pk-plots'+(psych?' pk-psych':'')+(single?' pk-single':'')}>{shown.map(([key,label,colour,unit,now,reading])=>
- <Lane key={key} column={key} select={p.detailMode==='default'||single?null:()=>select(key)} selected={key===focusKey} doses={input.doseEvents} scale={psych?100:scales[key]} {...{preview,data,now,reading,label,colour,unit,time,start,width,inspect,pin}}/>)}</div>
+ <Lane key={key} column={key} select={p.detailMode==='default'||single?null:()=>select(key)} selected={key===focusKey} doses={input.doseEvents} scale={psych?100:scales[key]} {...{local,preview,data,now,reading,label,colour,unit,time,start,width,inspect,pin}}/>)}</div>
  <div className="pk-scrub"><div className="pk-scale">{Array.from({length:7},(_,i)=><span key={i}>{v15Number(start+width*i/6,2)}h</span>)}</div>
  <input aria-label="Inspection time" type="range" min={start} max={end} step="any" value={time} aria-valuetext={v15TimeLabel(time)}
  onKeyDown={e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();inspect(clamp(time+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?5:1)/60,0,horizon));}}}
  onChange={e=>inspect(+e.target.value)}/></div>
  <div className="pk-transport"><div className="pk-set"><button disabled={time<=0} onClick={()=>inspect(Math.max(0,time-5/60))}>−5 min</button><button disabled={time>=horizon} onClick={()=>inspect(Math.min(horizon,time+5/60))}>+5 min</button></div>
- <div className="pk-set"><button aria-label="Pan earlier" disabled={start<=0} onClick={()=>pan(-1,inspect)}>‹</button>
+ <select aria-label="Pan behaviour" title="Move the selected time with the window or keep it in view" value={hold?'hold':'move'} onChange={e=>setHold(e.target.value==='hold')}>
+ <option value="move">Pan + time</option><option value="hold">Pan · hold time</option></select>
+ <div className="pk-set">{panButton(-1)}
  <select aria-label="Plot window" value={width} onChange={e=>zoom(+e.target.value)}>{[...new Set([1,3,6,12,24,horizon,width])].filter(h=>h<=horizon).sort((a,b)=>a-b).map(hours=><option key={hours} value={hours}>{hours===horizon?'All · ':''}{hours} h</option>)}</select>
- <button aria-label="Pan later" disabled={end>=horizon-1e-8} onClick={()=>pan(1,inspect)}>›</button></div>
- <a href={psych?'#session/trajectory':'#session/overview'}>Full plots →</a></div>
+ {panButton(1)}</div>
+ {psych?<ResponseLink to="trajectory" measure={focusKey} bounds={bounds}>Full plots →</ResponseLink>:<a href="#session/overview">Full plots →</a>}</div>
  </section>;
 }

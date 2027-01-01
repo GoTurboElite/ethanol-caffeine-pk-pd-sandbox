@@ -1,4 +1,14 @@
-# Ethanol + Caffeine PK/PD Sandbox 5.0.0
+# Ethanol + Caffeine PK/PD Sandbox 5.1.0
+
+## v5.1 Returning to an analysis
+
+A new installation opens in Workbench with Royal Vaporwave light. The title bar controls the layout. Appearance changes the palette and keeps the selected layout and session. Existing theme choices, including System, remain available. Reset appearance preferences selects Royal Vaporwave light.
+
+In Detailed or Expert, choose a response by its label. A rail and diamond mark the selected lane. **Full plots** opens the selected measure over the Session interval. **Inspect assumptions** opens that measure in Factors. Use the restore command in either temporary view to see your own preferred selection.
+
+**Focus plot** keeps the recent change and pinned reference visible. The optional local response range magnifies small movements and displays its bounds. Choose **Pan · hold time** to keep the inspection time fixed. **Pan + time** moves the cursor with the window. A saved session carries this choice.
+
+In Quick check, use **Rate before reveal** to record a rating before inspecting the model responses for that time. A rating and the model index have separate scales. A prior view of the prediction can still influence a rating. Sessions with the new urge rating require 5.1 or later to reopen.
 
 ## v5.0 Workspace and calculation changes
 
@@ -20,7 +30,7 @@ Open Appearance from the Workbench menu bar, Menu on a phone, or Settings in Cla
 
 ## Workbench and Classical HTML
 
-[Open Workbench](https://pkpd.goturbo.one/?layout=workbench) · [Open Classical HTML](https://pkpd.goturbo.one/?layout=classic) · [Standalone v5.0.0](public/standalone-v5.0.0.html) · [Layout and scope](docs/V4.0-DESIGN.md)
+[Open Workbench](https://pkpd.goturbo.one/?layout=workbench) · [Open Classical HTML](https://pkpd.goturbo.one/?layout=classic) · [Standalone v5.1.0](public/standalone-v5.1.0.html) · [Layout and scope](docs/V4.0-DESIGN.md)
 
 Workbench opens with Quick check for new visitors. Log a drink starts a clock review. Sample drinks start a simulation. The time display identifies which is active. Pinned readings and the cursor share the accepted calculation across both interfaces. Changing layout requires no session export.
 
@@ -103,11 +113,11 @@ Help provides action/result/check walkthroughs at Default, Detailed and Expert l
 
 ## Reproducibility and compatibility
 
-Application 5.0.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
+Application 5.1.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
 
 Session wrapper 1.0.0 and legacy scenarios remain importable. Earlier documents receive empty scientific defaults while retaining their scenario. Wrapper 1.1.0 preserves observations, fitting/sampling configuration, applied calibration records and the latest three captured scientific result archives. Imported result archives require recomputation before application. Scientific edits use the existing bounded history; update recovery and named states include them. Frozen reports include captured scientific summaries and provenance, with additional source records at Expert depth.
 
-Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v5.0.0.html supports offline use. Archived standalone releases remain available.
+Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v5.1.0.html supports offline use. Archived standalone releases remain available.
 
 ## Development and tests
 

@@ -64,8 +64,8 @@ export function Orientation({state,place,children,modern=false,pins,desk}){
   {!desk&&<Watch state={state} pins={pins}/>}
  </div>;
 }
-export function Trace({samples,field,end,time,colour,ceiling,onTime,label,markers=[]}){
- const width=520,height=58,x=t=>Math.max(0,Math.min(width,width*t/end));
+export function Trace({samples,field,start=0,end,time,colour,ceiling,onTime,label,markers=[]}){
+ const width=520,height=58,x=t=>Math.max(0,Math.min(width,width*(t-start)/(end-start)));
  const y=n=>height-4-Math.min(1,Math.max(0,n/(ceiling||1)))*(height-8);
  const coordinates=samples.map(p=>x(p.tH).toFixed(2)+','+y(p[field]).toFixed(2)).join(' ');
  const point=v15Interpolate(samples,time);
@@ -74,10 +74,10 @@ export function Trace({samples,field,end,time,colour,ceiling,onTime,label,marker
   {[.25,.5,.75].map(f=><path key={f} d={'M'+width*f+' 0v58'} stroke="var(--v160-line)" fill="none"/>)}
   <polygon points={'0,58 '+coordinates+' 520,58'} fill="currentColor" opacity=".08"/>
   <polyline points={coordinates} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
-  {markers.map((m,i)=><path key={i} d={'M'+x(m.timeH)+' 0v58'} stroke="var(--v160-muted)" strokeDasharray="3 3"/>)}
+  {markers.filter(m=>m.timeH>=start&&m.timeH<=end).map((m,i)=><path key={i} d={'M'+x(m.timeH)+' 0v58'} stroke="var(--v160-muted)" strokeDasharray="3 3"/>)}
   <path d={'M'+x(time)+' 0v58'} stroke="var(--v160-text)" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
   {point&&<circle cx={x(time)} cy={y(point[field])} r="3.5" fill="var(--v160-text)"/>}
  </svg>
- <input aria-label={label+' inspection time'} type="range" min="0" max={end} step={Math.min(.01,end/200)} value={time} aria-valuetext={v15TimeLabel(time)} onChange={e=>onTime(+e.target.value)}/>
+ <input aria-label={label+' inspection time'} type="range" min={start} max={end} step={Math.min(.01,(end-start)/200)} value={time} aria-valuetext={v15TimeLabel(time)} onChange={e=>onTime(+e.target.value)}/>
  </div>;
 }

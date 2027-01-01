@@ -3,6 +3,7 @@ import {Table,Button,Panel,Disclosure,Inspector,EmptyResult} from './common.jsx'
 import {RateFirst,AssumptionReview,profileSource} from './response-review.jsx';
 import {SourceFields,Factors,Dynamics} from './dynamics.jsx';
 import {useChoice,fieldList} from './watch.jsx';
+import {ResponseOrigin,useResponseLink} from './response-link.jsx';
 import {Trace} from './orientation.jsx';
 import {v15TimeLabel,v15Number} from '../session/core.mjs';
 import {bacText,bacUnit} from './units.mjs';
@@ -115,21 +116,33 @@ function State({selected:s,depth,context}){
 }
 
 function Trajectory({context,time,end,selected,events}){
- const [chosen,setChosen]=useChoice('traces',['wakefulActivation','sedativeFatigueLoad','dividedAttentionLoad'],fieldList(axes,2,4));
- const samples=React.useMemo(()=>responseSeries(context,end,events,'profile',chosen).map(p=>({tH:p.time,...p.values})),[context,end,events,chosen]);
+ const [intent,restore]=useResponseLink('trajectory');
+ const [preferred,changePreferred]=useChoice('traces',['wakefulActivation','sedativeFatigueLoad','dividedAttentionLoad'],fieldList(axes,2,4));
+ const [temporary,changeTemporary]=React.useState(()=>intent&&[intent.measure,...preferred.filter(id=>id!==intent.measure)].slice(0,4));
+ const [chosen,setChosen]=intent?[temporary,changeTemporary]:[preferred,changePreferred];
+ const inWindow=intent&&intent.start<=time&&time<=intent.end&&intent.end<=end;
+ const start=inWindow?intent.start:0,finish=inWindow?intent.end:end;
+ const samples=React.useMemo(()=>{
+  // Keep the original time basis for the model. Include the exact left edge
+  // when the carried window starts between the regular trajectory samples.
+  const points=responseSeries(context,finish,events,'profile',chosen).filter(p=>p.time>=start).map(p=>({tH:p.time,...p.values}));
+  if(points[0]?.tH!==start)points.unshift({tH:start,...context.at(start,'profile',true).values});
+  return points;
+ },[context,start,finish,events,chosen]);
  return <div className="v15-stack">
  <Panel title="Response trajectories" kicker="Shared time · illustrative 0–100 indices">
+ {intent&&<ResponseOrigin {...{intent,time,restore}}> · {inWindow?v15TimeLabel(start)+' to '+v15TimeLabel(finish):'Outside the original window · showing the full session'}</ResponseOrigin>}
  <div className="v26-fields">{chosen.map((id,i)=><label key={i}>Trace {i+1}<select value={id} onChange={e=>setChosen(chosen.map((v,j)=>j===i?e.target.value:v))}>{Object.entries(axes).map(([k,v])=><option key={k} value={k} disabled={chosen.includes(k)&&k!==id}>{v}</option>)}</select></label>)}</div>
  <div className="v26-between">{chosen.length<4&&<Button onClick={()=>setChosen([...chosen,Object.keys(axes).find(k=>!chosen.includes(k))])}>Add trace</Button>}{chosen.length>2&&<Button onClick={()=>setChosen(chosen.slice(0,-1))}>Remove last trace</Button>}</div>
  {chosen.map(id=>{
   const peak=samples.reduce((a,b)=>a[id]>=b[id]?a:b,{tH:time,[id]:selected.values[id]});
   return <section className="v26-track" key={id}><div className="v26-between"><b>{axes[id]} · {fmt(selected.values[id])}</b><button className="v160-link" onClick={()=>controller.inspect(peak.tH)}>Sampled maximum {fmt(peak[id])} · {v15TimeLabel(peak.tH)}</button></div>
-  <Trace samples={samples} field={id} end={end} time={time} colour="var(--v160-accent)" ceiling={100} onTime={t=>controller.inspect(t)} label={axes[id]} markers={events.flatMap(e=>e.durationH?[e,{timeH:e.timeH+e.durationH}]:[e]).filter(e=>e.timeH<=end)}/>
+  <Trace samples={samples} field={id} start={start} end={finish} time={time} colour="var(--v160-accent)" ceiling={100} onTime={t=>controller.inspect(t)} label={axes[id]} markers={events.flatMap(e=>e.durationH?[e,{timeH:e.timeH+e.durationH}]:[e])}/>
   </section>;
  })}
- <div className="v26-between"><small>0 h</small><span>{v15TimeLabel(time)}</span><small>{end} h</small></div>
+ <div className="v26-between"><small>{v15Number(start,4)} h</small><span>{v15TimeLabel(time)}</span><small>{v15Number(finish,4)} h</small></div>
  {controller.experience.ratings.length>0&&<div className="v26-reports">
- <strong>Independent ratings · 0–10</strong>
+ <strong>Independent ratings · 0–10 · full session</strong>
  {Object.entries(ratings).map(([key,label])=>{
  const records=controller.experience.ratings.filter(e=>e.key===key&&e.timeH<=end);
  if(!records.length)return null;
@@ -194,7 +207,7 @@ export function Experience({view}){
  if(!result.summary.peakBACGdL&&!result.summary.peakCaffeineMgL&&!input.subject.initialConditions.paraxanthineCentralMg)return <Panel title="Start with a scenario"><p>Add an intake to see the response projection.</p><a href="#calculate">Open Session →</a></Panel>;
  const selected=context.at(time);
  if(!selected)return <EmptyResult/>;
- const save=()=>action(()=>download('pkpd-experience-v5.0.0.json',JSON.stringify({version:responseVersion,build:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,input,profile,experience:controller.experience,time,values:selected.values,
+ const save=()=>action(()=>download('pkpd-experience-v5.1.0.json',JSON.stringify({version:responseVersion,build:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,input,profile,experience:controller.experience,time,values:selected.values,
   assumptions:{source:profileSource(profile,controller.experience),profileApplied:profile.applied,
    reference:'Profile off at the same time and intake',profileOff:context.at(time,'neutral',true).values,
    units:'Exploratory index 0–100',ratingUnits:'Independent ratings 0–10'},referencePD:selected.point,adjustments:selected.adjustments,interpretation:'Exploratory indices. Individual performance and behaviour are unmeasured.'},null,2)));
