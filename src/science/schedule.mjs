@@ -43,11 +43,25 @@ export function planSeries(scenario,keys,operation,count,offsetH,makeId=v15Id){
    planned.push(event);
    for(let i=1;i<=count;i++){
     const copy={...event,id:makeId(kind),startTimeH:event.startTimeH+i*offsetH,label:((event.label||kind).slice(0,145)+' (copy '+i+')')};
-    planned.push(copy);review.push({kind,event:copy});
+    planned.push(copy);review.push({kind,event:copy,sourceId:event.id});
    }
   }
   if(kind==='dose')next.doseEvents=planned;else next.subject.mealEvents=planned;
  }
  if(!review.length)throw Error('Selected events are no longer present.');
  return {next,review,sourceKey:v15Stable(v15Clone(scenario)),operation};
+}
+
+// Apply a reviewed change to a fresh capture. IDs used to track example
+// origin stay outside the numerical input and do not enter the solver.
+export function applySeries(frame,plan){
+ if(!plan||v15Stable(frame.document.mainScenario)!==plan.sourceKey)throw Error('The schedule changed. Review the operation again.');
+ if(plan.operation==='repeat'){
+  const examples=new Set(frame.presentation.exampleDoseIds);
+  for(const {kind,event,sourceId} of plan.review){
+   if(kind==='dose'&&examples.has(sourceId))frame.presentation.exampleDoseIds.push(event.id);
+  }
+ }
+ frame.document.mainScenario=plan.next;
+ return frame;
 }

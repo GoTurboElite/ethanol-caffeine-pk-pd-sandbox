@@ -5,12 +5,14 @@ export const V15_GUIDES = {
   sections:[
    {id:'workbench-layout',title:'Choose an interface',steps:[
     ['Change layout','Choose Workbench or Classical HTML in the title bar. The tick marks the current layout. Both buttons stay visible on a phone.','The same scenario and time remain selected. The browser remembers the layout when storage is available.','The layout choice is independent of Quick check, Detailed and Expert. Use Appearance on the menu bar, Menu on a phone, or Settings in Classical HTML to preview colours.'],
+    ['Use Focus plot','After logging or loading a drink, choose Focus plot and select one measure. Restore panes brings back the standard workspace.','The same time and scientific depth stay selected.','Focus plot is temporary. Settings → Reading controls optional help panels.'],
+    ['Convert an example','Choose Check now. Review the intake and enter when it began. Use Drink log to correct amounts.','The clock shows elapsed time from the first intake. The earlier example reading used a simulated time.','Treat changes of time basis separately from changes in concentration.'],
     ['Inspect time','Choose a sample, then move the slider underneath the two plots. The arrow keys step by one minute.','Both concentrations update at the same time. Pin keeps the current values for a comparison.','Moving the cursor exits Now. Review the clock again with Check now.']
    ]},
    {id:'quick-check',title:'Check a time or explore a scenario',steps:[
     ['Record one drink','In Session choose Log a drink. Enter the volume consumed, strength, minutes since starting and minutes spent drinking it. Review the personal assumptions and tick the check box.','Save drink and check now adds a timed entry. Now indicates the device clock in the session time zone. The model updates the selected time every 15 seconds while this view is open.','Missing drinks or incorrect assumptions can lead to serious underestimation. A calculated value cannot establish sobriety or fitness to drive.'],
     ['Use existing entries','Choose Check now. Review the time of each entry. To move a simple schedule, set the minutes since the first intake began. Confirm after checking all entries.','Each existing intake keeps its spacing. Adding an earlier drink preserves the existing clock times when the start can move.','Use Schedule to review linked records. Edits and navigation away from Session inputs end the clock check.'],
-    ['Read a simulation','Choose a sample drink in Simulate an intake or pause the clock and move the time cursor.','Simulation displays elapsed time from the scenario start. The arrow shows the local direction of change.','Current calculation describes whether the calculator has finished processing your edits.']
+    ['Read a simulation','Choose a sample in Explore an example, or pause the clock and move the time cursor.','Simulation displays elapsed time from the scenario start. The arrow shows the local direction of change.','Current calculation describes whether the calculator has finished processing your edits.']
    ]},
    {id:'orientation',title:'Orient the interface before editing',steps:[
     ['Choose the working area','Use Session for inputs, Exposure for concentration plots, Experience for conditional response hypotheses, Experiments for A/B scenarios and Research for empirical checks. Saved sessions is in the toolbar.','The selected workspace and its secondary views stay visible above the content.','Report, Export, Help and Settings are always available in the top toolbar.'],
@@ -48,6 +50,11 @@ export const V15_GUIDES = {
   title:'Detailed: inspect assumptions and compare explanations',
   scope:'Use this level for meal and physiology assumptions, compartment interpretation, selected-time rates, repeated episodes and comparisons. Begin with the Default walkthrough when entering the app for the first time.',
   sections:[
+   {id:'linked-views',title:'Keep the measurement in view',steps:[
+    ['Select an intake','Use a numbered intake marker or open Drink log. If entries overlap, choose one from the time-ordered list.','Edit changes the selected entry. You can Undo a move.','Use the list to select entries with identical times.'],
+    ['Change the window','Zoom with Fixed scales to preserve height. Choose Fit visible range for a closer look.','The selected number is independent of the vertical scale.','The scale limits for blood alcohol and caffeine have different units.'],
+    ['Rate before reveal','From the Session toolbar open Rate before reveal. Check the scenario and time, select a source and save your rating.','Saved ratings are shown on their own 0–10 scale. The illustrative model uses 0–100 indices.','These scales cannot be compared by subtraction.']
+   ]},
    {id:'chronology',title:'Calendar and schedule operations',steps:[
     ['Choose the calendar anchor','Choose Session → Schedule and expand Calendar anchor. Enter the local date and time for model zero and an IANA time zone, such as Europe/London.','The form displays the corresponding absolute instant or a clock-change explanation.','An anchor is model zero. Each intake retains a separate elapsed start.'],
     ['Resolve ambiguous clock time','If the local time occurs twice, select Earlier occurrence or Later occurrence. If it falls in a clock-change gap, enter an existing local time.','The chosen UTC instant is unambiguous.','Two identical local clock labels can identify different absolute instants.'],
@@ -78,6 +85,11 @@ export const V15_GUIDES = {
   title:'Expert: audit the model, execution and exported analysis',
   scope:'Use this level for numerical configuration, model assumptions, provenance, conservation, structural comparisons and reproducibility. The same accepted calculation authority serves every expertise level.',
   sections:[
+   {id:'workspace-return',title:'Resume an investigation',steps:[
+    ['Reopen the same curve','Select Responses and a measure. Save a session. Load it and return to Session at Detailed or Expert depth.','The saved time, selected curve, window and scale return. The clock stays paused.','Pins and temporary Focus stay in the open workspace.'],
+    ['Identify the reference','Use Pin, advance the cursor and read the reference time beside each difference. Align time after editing inputs.','A mixed comparison identifies changes to time and inputs together.','The five-minute change uses a separate reference.'],
+    ['Check a trait assumption','Enable a profile in Experience. Open State and choose the response index and a trait to omit.','The paired display holds the time and intake fixed. The saved profile stays unchanged.','Index changes describe model sensitivity. They cannot establish a personality trait.']
+   ]},
    {id:'model-contract',title:'Define the calculation contract',steps:[
     ['Record model identity','Choose Exposure → Diagnostics and record the application, engine, constants, schema and behavioural-model versions. Inspect the source fingerprint.','The analysis can be associated with a specific implementation and parameter set.','Application features and scientific component versions advance independently.'],
     ['Choose distribution explicitly','Inspect the selected demographic TBW, FFM-derived TBW, Watson estimate or apparent-Vd formulation. Enter only the inputs used by that formulation.','The resolved distribution volume and its source are visible.','A body-composition estimate carries assumptions about tissue water and measurement quality.'],

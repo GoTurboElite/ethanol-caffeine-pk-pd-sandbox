@@ -1,0 +1,45 @@
+/* Keep the timeline aligned with the graph. The measured strip height is
+   also the marker width used for collision testing, including touch mode. */
+.v160-app[data-layout=workbench] .pk-app .pk-central{container:plotpane / inline-size}
+.v160-app[data-layout=workbench] .pk-app .pk-tabs.pk-plot-tabs{flex-wrap:wrap}
+.v160-app[data-layout=workbench] .pk-app .pk-plot-options{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;padding:4px 10px 0;color:var(--mut);font-size:calc(12px * var(--v160-scale,1))}
+.v160-app[data-layout=workbench] .pk-app .pk-plot-tabs .pk-plot-options{margin-left:auto;padding:0 2px 3px;color:var(--ink)}
+.v160-app[data-layout=workbench] .pk-app .pk-plot-tabs .pk-plot-options a{color:inherit;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:24px}
+@container plotpane (max-width:535px){
+ .v160-app[data-layout=workbench] .pk-app .pk-plot-tabs .pk-plot-options{flex-basis:100%;margin-top:1px;padding:2px;border-top:1px solid var(--line)}
+}
+.v160-app[data-layout=workbench] .pk-app .pk-plot-options select{font-size:inherit;margin-left:auto}
+.v160-app[data-layout=workbench] .pk-app .pk-plot-options[data-fit=true] select{color:var(--accent);border-color:var(--accent);background:var(--select)}
+.v160-app[data-layout=workbench] .pk-app .pk-event-strip{height:max(34px,2.9em);font-size:calc(12px * var(--v160-scale,1));padding:0;display:grid;place-items:center;touch-action:pan-y}
+.v160-app[data-layout=workbench] .pk-app .pk-event-strip button{height:100%;min-height:0;min-width:0;padding:0;line-height:1;font-weight:650;white-space:nowrap;touch-action:pan-y}
+.v160-app[data-layout=workbench] .pk-app .pk-event-strip .pk-intake-cluster{cursor:pointer;border:3px double var(--accent)}
+.v160-app[data-layout=workbench] .pk-app .pk-event-strip .pk-intake-cluster[aria-expanded=true]{background:var(--accent);color:var(--paper)}
+.v160-app[data-layout=workbench] .pk-app .pk-intake-picker{margin:5px 10px 0;border:1px solid var(--line);border-radius:4px;background:var(--face);padding:4px;max-height:min(45vh,320px);overflow:auto;display:grid;gap:4px}
+.v160-app[data-layout=workbench] .pk-app .pk-intake-row{display:grid;grid-template-columns:1fr auto;gap:4px}
+.v160-app[data-layout=workbench] .pk-app button.pk-intake-inspect{background:var(--paper);display:grid;justify-content:stretch;gap:3px;text-align:left;font-size:calc(12px * var(--v160-scale,1));padding:6px;overflow-wrap:anywhere}
+.v160-app[data-layout=workbench] .pk-app .pk-plots{container:traces / inline-size}
+.v160-app[data-layout=workbench] .pk-app .pk-trace-label .pk-reading{font-weight:650;white-space:nowrap}
+.v160-app[data-layout=workbench] .pk-app .pk-trace-label .pk-sub{margin-left:auto}
+.v160-app[data-layout=workbench] .pk-app .pk-trace-label .pk-plain{min-height:24px;justify-content:start;text-align:start}
+.v160-app[data-layout=workbench] .pk-app .pk-track[data-selected=true] .pk-plain{text-decoration:underline;text-underline-offset:3px}
+.v160-app[data-layout=workbench] .pk-app .pk-plots .pk-graph{min-height:86px}
+.v160-app[data-layout=workbench] .pk-app .pk-plots.pk-psych .pk-graph{min-height:48px}
+.v160-app[data-layout=workbench] .pk-app .pk-plots.pk-single .pk-graph{min-height:200px}
+/* Allow for the mobile control text minimum when switching to two rows. */
+@media(max-width:700px){
+ .v160-app[data-layout=workbench] .pk-app .pk-plots{font-size:max(16px,1em)}
+}
+@container traces (max-width:27em){
+ .v160-app[data-layout=workbench] .pk-app .pk-track .pk-trace-label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px}
+ .v160-app[data-layout=workbench] .pk-app .pk-trace-label>:first-child{grid-row:span 2}
+ .v160-app[data-layout=workbench] .pk-app .pk-trace-label .pk-reading{justify-self:end}
+}
+@media(max-width:630px){
+ .v160-app[data-layout=workbench] .pk-app .pk-pane.pk-central{max-height:none}
+ .v160-app[data-layout=workbench] .pk-app .pk-plots.pk-psych:not(.pk-single) .pk-graph{min-height:68px}
+}
+@media(pointer:coarse),(max-width:630px){
+ .v160-app[data-layout=workbench] .pk-app .pk-event-strip{height:max(44px,2.9em)}
+ .v160-app[data-layout=workbench] .pk-app .pk-intake-row button{min-width:44px}
+ .v160-app[data-layout=workbench] .pk-app .pk-trace-label .pk-plain{min-height:44px}
+}

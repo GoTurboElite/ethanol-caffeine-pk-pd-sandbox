@@ -1,6 +1,7 @@
 import {h,React,Fragment,controller,bridge,action,requestSurface,navigate} from './runtime.mjs';
 import {v15TimeLabel,v15FormatInstant,v15Number,v15Stable} from '../session/core.mjs';
 import {bacText,bacValue,bacUnit,caffeineText} from './units.mjs';
+import {Emergency} from './emergency.jsx';
 import {changeLabel} from './session-clock.mjs';
 const icons={
 time:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2",
@@ -55,7 +56,7 @@ function Menu({title,items}){
 export function CommandBar({state,ui,nav,layoutChoice,openDialog,exportSession}){
  const depth=state.presentation.detailMode,undo=()=>action(()=>controller.undo()),redo=()=>action(()=>controller.redo());
  const disabled=!controller.canSave(),menus=[
- ['File',[['Saved sessions','#session/projects'],['Session JSON',exportSession,disabled],['Analysis report','#session/report'],['Export data','#export'],['Standalone HTML','./standalone-v4.1.0.html']]],
+ ['File',[['Saved sessions','#session/projects'],['Session JSON',exportSession,disabled],['Analysis report','#session/report'],['Export data','#export'],['Standalone HTML','./standalone-v5.0.0.html']]],
  ['Edit',[['Undo',undo,!controller.history.canUndo],['Redo',redo,!controller.history.canRedo],['Find a control · Ctrl K',()=>openDialog('search')],['Person and horizon',ui.person],['New intake',ui.add,disabled]]],
  ['Session',[['Workbench inputs',ui.home],['Full inputs',ui.editors],['Schedule','#session/timeline'],['Observations','#session/observations']]],
  ['View',[['Quick check',()=>controller.setDetailMode('default')],['Detailed',()=>controller.setDetailMode('detailed')],['Expert',()=>controller.setDetailMode('expert')],['Settings',()=>openDialog('settings')]]],
@@ -68,7 +69,7 @@ export function CommandBar({state,ui,nav,layoutChoice,openDialog,exportSession})
  return <header className="pk-frame pk-header"><div className="pk-app">
  <div className="pk-title"><a href="#calculate" onClick={ui.home} aria-label="PK/PD Sandbox session home">
  <svg className="pk-logo" aria-hidden="true" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="6" fill="#24183f" stroke="#9583bf"/><path d="M5 24C10 24 7 6 13 6S15 23 27 23" fill="none" stroke="#ffc46e" strokeWidth="2.3"/><path d="M5 24Q7 14 14 14T27 16" stroke="#75ceff" strokeWidth="2.2" fill="none"/></svg>
- <strong>PK/PD<span className="pk-long-name"> Sandbox</span></strong></a><span className="pk-description">4.1.0　·　{state.document.title||'Untitled session'}</span><span className="pk-horizon" aria-hidden="true"/>{layoutChoice}
+ <strong>PK/PD<span className="pk-long-name"> Sandbox</span></strong></a><span className="pk-description">5.0.0　·　{state.document.title||'Untitled session'}</span><span className="pk-horizon" aria-hidden="true"/>{layoutChoice}
  <Menu title="Menu" items={[['Appearance',()=>openDialog('appearance')],...menus[0][1],...menus[1][1],...menus[2][1],...menus[7][1],...menus[8][1]]}/></div>
  <div className="pk-menu-row">{menus.map(([title,items])=><Menu key={title} title={title} items={items}/>)}
  <button className="pk-spacer pk-appearance" type="button" onClick={()=>openDialog('appearance')}><i aria-hidden="true"/>Appearance</button>
@@ -77,9 +78,9 @@ export function CommandBar({state,ui,nav,layoutChoice,openDialog,exportSession})
  <button disabled={!controller.history.canRedo} onClick={redo} type="button">↷ Redo</button></div>
  <div className="pk-tools"><div className="pk-set" role="group" aria-label="Scientific depth">
  {['Quick check','Detailed','Expert'].map((name,i)=>{const mode=['default','detailed','expert'][i];return <button key={name} type="button" aria-pressed={depth===mode} onClick={()=>controller.setDetailMode(mode)}>{name}</button>})}</div>
- {nav}</div></div></header>;
+ <Emergency/>{nav}</div></div></header>;
 }
-export function Meter({selection,has,time,current,active,input,p,pin,compact}){
+export function Meter({selection,has,time,current,active,input,p,pin,compact,timing}){
  const at=Date.parse(p.scenarioAnchorInstant)+time*3600000,pt=selection?.state;
  const depth=p.detailMode,ok=has&&current&&!!pt;
  const tile=(alc)=>{
@@ -93,12 +94,12 @@ export function Meter({selection,has,time,current,active,input,p,pin,compact}){
    <div className="pk-m-head"><i/>{alc?'Estimated BAC':'Caffeine'}</div>
    <div className="pk-value">{ok&&!empty?(alc?bacText(raw,p,n):caffeineText(raw)):'—'} <small>{unit}</small></div>
    <div className="pk-m-foot"><span>{!current?'Paused':!ok?'No input':empty?'No intake yet':(direction==='Rising'?'↗ ':direction==='Falling'?'↘ ':'→ ')+direction}</span>
-   {delta!=null&&!empty?<span className="pk-delta">Δ {signed(delta,n)}</span>:alc&&depth==='default'&&ok&&!empty&&!compact?<span className="pk-sub">{raw>0&&raw<.001?'<1':v15Number(raw*1000,0)} mg/dL</span>:null}</div>
+   {delta!=null&&!empty?<span className="pk-delta">Δ {signed(delta,n)} {unit} vs pin {v15TimeLabel(pin.time)}</span>:alc&&depth==='default'&&ok&&!empty&&!compact?<span className="pk-sub">{raw>0&&raw<.001?'<1':v15Number(raw*1000,0)} mg/dL</span>:null}</div>
   </div>;
  };
  return <div className={'pk-meter'+(compact?' compact':'')} aria-label="Main scenario instruments">
- <div className={'pk-at'+(active?' live':'')}><div className="pk-m-head"><Icon name="time"/>{!current?'Estimate paused':active?'Now':compact?'Main simulation':'Simulation'}</div>
- <div className="pk-value">{active?v15FormatInstant(at,p.scenarioTimeZone).match(/\d{1,2}:\d{2}/)?.[0]??v15TimeLabel(time):v15TimeLabel(time)}</div>
- <div className="pk-m-foot">{active?p.scenarioTimeZone:pin?'Pin '+v15TimeLabel(pin.time):'Elapsed time'}</div></div>
+ <div data-origin={timing.source} className={'pk-at'+(active?' live':'')}><div className="pk-m-head"><Icon name="time"/>{!current?'Estimate paused':active?'Now':timing.example?'Example':timing.source==='Recorded'?'Record · selected':compact?'Main simulation':'Simulation'}</div>
+ <div className="pk-value">{!current?'—':active?v15FormatInstant(at,p.scenarioTimeZone).match(/\d{1,2}:\d{2}/)?.[0]??v15TimeLabel(time):v15TimeLabel(time)}</div>
+ <div className="pk-m-foot">{current&&timing.elapsed}{current&&timing.underway>0&&<b>{timing.underway} in progress</b>}</div></div>
  {tile(true)}{tile(false)}</div>;
 }

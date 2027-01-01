@@ -1,23 +1,25 @@
-import {h,React,Fragment,controller,action} from './runtime.mjs';
+import {h,React,Fragment,controller,action,bridge} from './runtime.mjs';
 import {v15TimeLabel,v15Interpolate,v15Number,v15ChartSamples} from '../session/core.mjs';
 import {axes} from '../science/experience.mjs';
-import {bacValue,bacUnit} from './units.mjs';
+import {bacValue,bacUnit,bacText,caffeineText} from './units.mjs';
 import {Icon} from './instruments.jsx';
+import {defaultPlotView} from '../session/workspace.mjs';
+import {domains,responseGroup,concentrationScales,groupIntakes} from './linked-plot-model.mjs';
+export {domains};
 
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
-const domains=[
- ['Functional',['wakefulActivation','inhibitoryControlLoss','dividedAttentionLoad']],
- ['Subjective',['perceivedControl','confidencePerformanceMismatch','continuationPressure']]
-];
-export function useBounds(horizon,time){
- const [window,set]=React.useState([0,6]);
- const width=Math.min(horizon,window[1]),left=clamp(window[0],0,horizon-width);
+export {defaultPlotView};
+export function useBounds(horizon,time,controlled){
+ const local=React.useState(defaultPlotView),[view,set]=controlled??local;
+ const width=Math.min(horizon,view.width),left=clamp(view.start,0,horizon-width);
  const start=time<left?Math.max(0,time-width*.7):time>left+width?Math.min(time-width*.3,horizon-width):left;
- React.useEffect(()=>{if(start!==window[0])set([start,window[1]]);},[start]);
- const zoom=size=>{const span=Math.min(size,horizon);set([clamp(time-span/2,0,horizon-span),span]);};
- return {start,width,end:start+width,zoom,pan:(x,inspect)=>{const a=clamp(start+x*width/2,0,horizon-width);set([a,width]);inspect(clamp(time+a-start,0,horizon));}};
+ React.useEffect(()=>{if(start!==view.start)set(v=>({...v,start}));},[start,view.start]);
+ const zoom=size=>{const span=Math.min(size,horizon);set(v=>({...v,start:clamp(time-span/2,0,horizon-span),width:span}));};
+ const pan=(x,inspect)=>{const a=clamp(start+x*width/2,0,horizon-width);set(v=>({...v,start:a,width}));inspect(clamp(time+a-start,0,horizon));};
+ const setFit=fit=>set(v=>({...v,fit}));
+ return {start,width,end:start+width,zoom,pan,fit:view.fit,setFit};
 }
-function Lane({data,column,label,colour,scale,unit,now,time,start,width,inspect,pin,select,doses,preview}){
+function Lane({data,column,label,colour,scale,unit,now,reading,time,start,width,inspect,pin,select,doses,preview,selected}){
  const ref=React.useRef(),drag=React.useRef(false),raf=React.useRef(0);
  React.useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
  const x=t=>1000*(t-start)/width,y=v=>97-94*clamp(v/scale,0,1);
@@ -26,9 +28,11 @@ function Lane({data,column,label,colour,scale,unit,now,time,start,width,inspect,
   const box=ref.current.getBoundingClientRect(),t=start+clamp((e.clientX-box.left)/box.width,0,1)*width;
   cancelAnimationFrame(raf.current);raf.current=requestAnimationFrame(()=>inspect(t));
  };
- return <div className="pk-track" style={{color:'var(--'+colour+')'}}>
- <div className="pk-trace-label">{select?<button type="button" className="pk-plain" onClick={select}>{label} ›</button>:<strong>{label}</strong>}<span className="pk-sub">0–{v15Number(scale,5)} {unit}</span></div>
- <div className="pk-graph" ref={ref} role="img" aria-label={label+' · '+v15TimeLabel(time)+' · '+v15Number(now,5)+' '+unit}
+ return <div className="pk-track" data-selected={selected} style={{color:'var(--'+colour+')'}}>
+ <div className="pk-trace-label">
+ {select?<button type="button" className="pk-plain" aria-pressed={selected} onClick={select}>{label}&nbsp;›</button>:<strong>{label}</strong>}
+ <b className="pk-reading">{reading} {unit}</b><span className="pk-sub">0–{v15Number(scale,column==='caffeineMgL'?2:5)} {unit}</span></div>
+ <div className="pk-graph" ref={ref} role="img" aria-label={label+' · '+v15TimeLabel(time)+' · '+reading+' '+unit}
  onPointerDown={e=>{if(e.button!==0)return;drag.current=true;e.currentTarget.setPointerCapture(e.pointerId);scrub(e);}}
  onPointerMove={e=>{if(drag.current)scrub(e)}} onLostPointerCapture={()=>drag.current=false}>
  <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
@@ -42,45 +46,121 @@ function Lane({data,column,label,colour,scale,unit,now,time,start,width,inspect,
  <path d={'M'+x(time)+' 0v100'} stroke="var(--ink)" strokeWidth="1.3" vectorEffect="non-scaling-stroke"/>
  </svg><i className="pk-point" style={{left:x(time)/10+'%',top:y(now)+'%'}}/></div></div>;
 }
-function EventStrip({doses,bounds,inspect,setPreview,preview,pick,horizon}){
- const {start,width,end}=bounds;
- const active=React.useRef(null),dragged=React.useRef(false);
- return <div className="pk-event-strip">
- {doses.filter(d=>d.startTimeH>=start&&d.startTimeH<=end).map((d,i)=>
- <button key={d.id} type="button" title={d.label+' · drag to shift in 5 min steps'} aria-label={'Inspect '+d.label+' at '+v15TimeLabel(d.startTimeH)}
- style={{left:'clamp(0px,'+100*(d.startTimeH-start)/width+'%,calc(100% - 24px))'}}
- onPointerDown={e=>{dragged.current=false;if(e.button!==0||!controller.canSave())return;e.currentTarget.setPointerCapture(e.pointerId);active.current={left:e.clientX,scale:width/e.currentTarget.parentElement.clientWidth,id:d.id};}}
- onPointerMove={e=>{const a=active.current;if(a?.id!==d.id||Math.abs(e.clientX-a.left)<4)return;
- const t=clamp(Math.round(12*(d.startTimeH+(e.clientX-a.left)*a.scale))/12,0,Math.max(0,horizon-d.durationMin/60));
- dragged.current=true;a.time=t;setPreview({time:t,duration:d.durationMin});}}
- onPointerCancel={()=>{setPreview(null);active.current=null;}}
- onPointerUp={e=>{const a=active.current;active.current=null;setPreview(null);
- if(a?.id===d.id&&a.time!=null&&a.time!==d.startTimeH&&controller.canSave()){
- action(()=>{controller.shift(['dose:'+d.id],a.time-d.startTimeH);inspect(a.time);});}}}
- onClick={e=>{if(e.detail===0||!dragged.current)pick(d);}}>{i+1}</button>)}
- <span>{preview?'Move to '+v15TimeLabel(preview.time):'Intakes · drag to move'}</span></div>;
+function IntakeChoices({entries,constants,pick,edit,close}){
+ const ref=React.useRef(null);
+ React.useLayoutEffect(()=>{ref.current.querySelector('button')?.focus();},[]);
+ return <div id="pk-intake-picker" className="pk-intake-picker" role="group" aria-label="Choose an intake" ref={ref}
+ onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();close();}}}>
+ {entries.map(({dose,number})=>{
+  const label=number+'. '+dose.label,at=v15TimeLabel(dose.startTimeH);
+  return <div className="pk-intake-row" key={dose.id}>
+   <button type="button" className="pk-intake-inspect" aria-label={'Inspect '+label+' at '+at} onClick={()=>{close();pick(dose);}}>
+    <b>{label}</b>
+    <span>{at} · {dose.durationMin} min</span>
+    <span><span className="pk-eth">{v15Number(bridge.ethanolAmount(dose,constants),2)} g ethanol</span> · <span className="pk-caf">{v15Number(bridge.caffeineAmount(dose),2)} mg caffeine</span></span>
+   </button>
+   <button type="button" aria-label={'Edit '+label+' at '+at} disabled={!controller.canSave()} onClick={()=>edit(dose)}>Edit</button>
+  </div>;
+ })}
+ <button type="button" onClick={close}>Close intake list</button>
+ </div>;
 }
-export function LinkedPlots({session,ctxResponse,response,pin,mode,setMode,bounds,pick,select,narrow,inspectPanel,openInspector}){
+
+function EventStrip({doses,constants,bounds,inspect,setPreview,pick,edit,horizon}){
+ const {start,width,end}=bounds;
+ const strip=React.useRef(null),active=React.useRef(null),dragged=React.useRef(false),trigger=React.useRef(null);
+ const [open,setOpen]=React.useState(null),[[pixels,target],resize]=React.useState([0,0]);
+ React.useLayoutEffect(()=>{
+  const measure=()=>{
+   const {width,height}=strip.current.getBoundingClientRect();
+   resize(old=>old[0]===width&&old[1]===height?old:[width,height]);
+  };
+  measure();
+  const observer=new ResizeObserver(measure);observer.observe(strip.current);
+  return ()=>observer.disconnect();
+ },[]);
+ const groups=React.useMemo(()=>groupIntakes(doses,start,end,pixels,target),[doses,start,end,pixels,target]);
+ const opened=groups.find(g=>g.entries.length>1&&g.entries[0].dose.id===open);
+ React.useEffect(()=>{if(open&&!opened)setOpen(null);},[open,opened]);
+ const close=()=>{setOpen(null);trigger.current?.focus();};
+ const cancel=()=>{setPreview(null);active.current=null;};
+ return <>
+ <div className="pk-event-strip" ref={strip} role="group" aria-label="Intake timeline">
+ {!groups.length&&pixels>0&&<span>No intake starts in this window</span>}
+ {groups.map(({left,size,entries})=>{
+  const {dose:d,number}=entries[0],count=entries.length;
+  const style={left,width:size};
+  if(count>1){
+   const label='Choose from '+count+' intakes starting at '+v15TimeLabel(d.startTimeH);
+   return <button key={'cluster-'+d.id} type="button" style={style} className="pk-intake-cluster"
+    aria-label={label} title={label} aria-expanded={open===d.id} aria-controls={open===d.id?'pk-intake-picker':undefined}
+    onClick={e=>{trigger.current=e.currentTarget;setOpen(open===d.id?null:d.id);}}>×{count>99?'99+':count}</button>;
+  }
+  return <button key={'event-'+d.id} type="button" title={d.label+' · drag to shift in 5 min steps'} aria-label={'Inspect '+d.label+' at '+v15TimeLabel(d.startTimeH)}
+   style={style}
+   onPointerDown={e=>{
+    if(e.button!==0||!e.isPrimary||!controller.canSave())return;
+    dragged.current=false;setOpen(null);e.currentTarget.setPointerCapture(e.pointerId);
+    active.current={left:e.clientX,scale:width/pixels,id:d.id,pointer:e.pointerId};
+   }}
+   onPointerMove={e=>{
+    const a=active.current;
+    if(a?.id!==d.id||a.pointer!==e.pointerId||(!dragged.current&&Math.abs(e.clientX-a.left)<4))return;
+    const t=clamp(Math.round(12*(d.startTimeH+(e.clientX-a.left)*a.scale))/12,0,Math.max(0,horizon-d.durationMin/60));
+    dragged.current=true;a.time=t;setPreview({time:t,duration:d.durationMin});
+   }}
+   onPointerCancel={cancel} onLostPointerCapture={cancel}
+   onPointerUp={e=>{
+    const a=active.current;
+    if(a?.id!==d.id||a.pointer!==e.pointerId)return;
+    cancel();
+    if(a.time!=null&&a.time!==d.startTimeH&&controller.canSave()){
+     action(()=>{controller.shift(['dose:'+d.id],a.time-d.startTimeH);inspect(a.time);});
+    }
+   }}
+   onClick={e=>{if(e.detail===0||!dragged.current){setOpen(null);pick(d);}}}>{number}</button>;
+ })}
+ </div>
+ {opened&&<IntakeChoices key={open} entries={opened.entries} {...{constants,pick,edit,close}}/>}
+ </>;
+}
+export function LinkedPlots({session,ctxResponse,response,pin,mode,setMode,bounds,pick,edit,select,focus,focusKey,narrow,inspectPanel,openInspector}){
  const {ctx,input,selection,inspect,horizon,time,p}=session;
- const {start,end,width,pan,zoom}=bounds,[preview,setPreview]=React.useState(null),[domain,setDomain]=React.useState(0);
- const psych=mode==='experience',chosen=domains[domain][1];
- const data=React.useMemo(()=>{
+ const {start,end,width,pan,zoom,fit,setFit}=bounds,[preview,setPreview]=React.useState(null);
+ const psych=mode==='experience',domain=responseGroup(focusKey),chosen=domains[domain][1];
+ const samples=React.useMemo(()=>{
   if(psych)return Array.from({length:161},(_,i)=>{const tH=start+i*width/160;return {tH,...ctxResponse.at(tH,'profile',true).values};});
   const cropped=ctx.points.filter(t=>t.tH>start&&t.tH<end);
-  return v15ChartSamples([v15Interpolate(ctx.points,start),...cropped,v15Interpolate(ctx.points,end)],700).map(t=>({...t,bacGdL:bacValue(t.bacGdL,p)}));
- },[ctx,ctxResponse,start,end,psych,p.bacDisplayUnit]);
- const lanes=psych?chosen.map(key=>[key,axes[key]+' · '+v15Number(response.values[key],2),'violet','index',response.values[key],100]):
- [['bacGdL','Blood alcohol','eth',bacUnit(p),bacValue(selection.state.bacGdL,p)],['caffeineMgL','Caffeine','caf','mg/L',selection.state.caffeineMgL]];
+  return v15ChartSamples([v15Interpolate(ctx.points,start),...cropped,v15Interpolate(ctx.points,end)],700);
+ },[ctx,psych?ctxResponse:null,start,end,psych]);
+ const scalePoints=psych?null:fit?samples:ctx.points;
+ const scales=React.useMemo(()=>scalePoints&&concentrationScales(scalePoints,p),[scalePoints,p.bacDisplayUnit]);
+ const data=React.useMemo(()=>psych?samples:samples.map(t=>({...t,bacGdL:bacValue(t.bacGdL,p)})),[samples,psych,p.bacDisplayUnit]);
+ const {bacGdL,caffeineMgL}=selection.state;
+ const lanes=psych?chosen.map(key=>[key,axes[key],'violet','index',response.values[key],v15Number(response.values[key],2)]):
+ [['bacGdL','Blood alcohol','eth',bacUnit(p),bacValue(bacGdL,p),bacText(bacGdL,p,p.detailMode==='expert'?5:p.detailMode==='detailed'?4:3)],
+ ['caffeineMgL','Caffeine','caf','mg/L',caffeineMgL,caffeineText(caffeineMgL)]];
+ const single=focus&&lanes.some(([key])=>key===focusKey);
+ const shown=single?lanes.filter(([key])=>key===focusKey):lanes;
+ const options=psych?<div className="pk-plot-options">
+ <span>Speculative</span>
+ {!focus&&<select aria-label="Response group" value={domain} onChange={e=>select(domains[+e.target.value][1][0],false)}>{domains.map(([d],i)=><option key={d} value={i}>{d}</option>)}</select>}
+ <a href="#session/profile">Profile {response.profile.applied?'on':'off'}</a>
+ {preview&&<span>Move to {v15TimeLabel(preview.time)}</span>}</div>:
+ <div className="pk-plot-options" data-fit={fit}>
+ {input.doseEvents.length>0&&<span>{preview?'Move to '+v15TimeLabel(preview.time):'Intakes · select or drag'}</span>}
+ <select aria-label="Concentration scale" value={fit?'fit':'fixed'} onChange={e=>setFit(e.target.value==='fit')}>
+ <option value="fixed">Fixed scales</option><option value="fit">Fit visible range</option></select>
+ </div>;
  return <section className="pk-pane pk-central" aria-label="Linked time plots">
- {p.detailMode!=='default'&&<div className="pk-tabs">{[['exposure','Concentrations','chart'],['experience','Responses','response']].map(([key,title,icon])=>
+ {p.detailMode==='default'?options:<div className="pk-tabs pk-plot-tabs">{[['exposure','Concentrations','chart'],['experience','Responses','response']].map(([key,title,icon])=>
  <button key={key} type="button" aria-pressed={!inspectPanel&&key===mode} onClick={()=>{openInspector(false);setMode(key)}}><Icon name={icon}/>{title}</button>)}
  {narrow&&<button type="button" aria-pressed={inspectPanel} onClick={()=>openInspector(!inspectPanel)}>Inspector</button>}
+ {!inspectPanel&&options}
  </div>}
- {psych&&<div className="pk-line pk-note">Speculative · <select aria-label="Response group" value={domain} onChange={e=>{setDomain(+e.target.value);select(domains[+e.target.value][1][0]);openInspector(false)}}>{domains.map(([d],i)=><option key={d} value={i}>{d}</option>)}</select>
- <a href="#session/profile">Profile {response.profile.applied?'on':'off'}</a></div>}
- {input.doseEvents.length>0&&<EventStrip {...{doses:input.doseEvents,bounds,inspect,preview,setPreview,pick,horizon}}/>}
- <div className={'pk-plots'+(psych?' pk-psych':'')}>{lanes.map(([key,label,colour,unit,now,ceiling])=>
- <Lane key={key} column={key} select={p.detailMode==='default'?null:()=>select(key)} doses={input.doseEvents} scale={ceiling||Math.max(key==='bacGdL'?.001:.1,...data.map(r=>r[key]))*1.1} {...{preview,data,now,label,colour,unit,time,start,width,inspect,pin}}/>)}</div>
+ {input.doseEvents.length>0&&<EventStrip {...{doses:input.doseEvents,constants:input.constants,bounds,inspect,setPreview,pick,edit,horizon}}/>}
+ <div className={'pk-plots'+(psych?' pk-psych':'')+(single?' pk-single':'')}>{shown.map(([key,label,colour,unit,now,reading])=>
+ <Lane key={key} column={key} select={p.detailMode==='default'||single?null:()=>select(key)} selected={key===focusKey} doses={input.doseEvents} scale={psych?100:scales[key]} {...{preview,data,now,reading,label,colour,unit,time,start,width,inspect,pin}}/>)}</div>
  <div className="pk-scrub"><div className="pk-scale">{Array.from({length:7},(_,i)=><span key={i}>{v15Number(start+width*i/6,2)}h</span>)}</div>
  <input aria-label="Inspection time" type="range" min={start} max={end} step="any" value={time} aria-valuetext={v15TimeLabel(time)}
  onKeyDown={e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();inspect(clamp(time+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?5:1)/60,0,horizon));}}}

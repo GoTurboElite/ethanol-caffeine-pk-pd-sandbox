@@ -1,9 +1,9 @@
 import {h,React,Fragment,controller,bridge,science,action,download,navigate,useScience} from './runtime.mjs';
 import {Panel,Button,Disclosure,Table} from './common.jsx';
 import {Dialog} from './dialog.jsx';
-import {publishedDataset,validateDatasetPackage} from '../science/datasets.mjs';
+import {publishedDataset,validateDatasetPackage,applyDataset} from '../science/datasets.mjs';
 import {BENCHMARKS,coverageInventory} from '../science/evidence.mjs';
-import {v15Clone,v15SafeParse,v15Stable} from '../session/core.mjs';
+import {v15SafeParse,v15Stable} from '../session/core.mjs';
 import {tickText} from '../science/metrics.mjs';
 
 export function ValidationCoverage({candidate=publishedDataset(bridge.scienceCore)}){
@@ -25,6 +25,11 @@ export function DatasetContext({context,observations,kind='current'}){
 export function DatasetLibrary(){
  useScience();const file=React.useRef(null),[pending,setPending]=React.useState(null),[error,setError]=React.useState(''),candidate=publishedDataset(bridge.scienceCore);
  const review=value=>{try{setPending(validateDatasetPackage(value,s=>bridge.validate(s)));setError('');}catch(e){setError(e.message);}};
- const load=()=>action(()=>{const value=validateDatasetPackage(pending,s=>bridge.validate(s)),frame=controller.capture();frame.document.mainScenario=v15Clone(value.context.scenario);frame.document.activePresetMetadata=null;frame.presentation.selectedTimeH=Math.min(frame.presentation.selectedTimeH,frame.document.mainScenario.subject.simulationDurationH);frame.science.observations=value.observations;frame.science.datasetContext=value.context;frame.science.observationSource=(value.context.citation+' '+value.context.source+' '+value.context.statistics).slice(0,2000);controller.restore(frame,'Loaded independent evaluation dataset',true,false,true);setPending(null);navigate('session','observations');},'Dataset and reconstructed scenario loaded; Undo restores both.');
+ const load=()=>action(()=>{
+  const value=validateDatasetPackage(pending,s=>bridge.validate(s));
+  const frame=applyDataset(controller.capture(),value);
+  controller.restore(frame,'Loaded independent evaluation dataset',true,false,true);
+  setPending(null);navigate('session','observations');
+ },'Dataset and reconstructed scenario loaded; Undo restores both.');
  return <Panel title="External concentration–time datasets"><p>Review the source, population and reconstruction before loading. Loading replaces the main scenario and observation dataset in one Undo operation. Group means are empirical summaries; they are neither synthetic data nor independent participant trajectories.</p><Table caption="Curated trajectory datasets" headers={['Dataset','Participants / samples','Evidence scope','Action']} rows={[[candidate.context.title,candidate.context.participants+' participants / '+candidate.observations.length+' repeated group means','Qualified reconstruction; cocktail coadministrations unmodelled',<Button onClick={()=>review(candidate)}>Review Tanaka 2014 dataset</Button>]]}/><div className="v15-actions"><Button onClick={()=>file.current.click()}>Import evaluation dataset package</Button><Button onClick={()=>download('pkpd-evaluation-dataset-example.json',JSON.stringify(candidate,null,2))}>Download dataset package example</Button><input type="file" hidden accept=".json,application/json" ref={file} onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{if(f.size>1000000)throw Error('Evaluation packages are limited to 1 MB.');review(v15SafeParse(await f.text()));}catch(e){setError(e.message);}}}/></div><p>Imported scientific claims are not independently verified. Packages retain a validated reconstructed scenario, observations, source URLs, participant count, population, administration, uncertainty meaning and preprocessing assumptions. Full metadata travel in scientific document 1.3.0. Import validates the complete package before any state changes.</p>{error&&<p role="alert" className="v160-error">{error}</p>}{pending&&<Dialog title="Review independent evaluation dataset" wide onClose={()=>setPending(null)}><DatasetContext kind="review" context={pending.context} observations={pending.observations}/><p><b>{pending.observations.length} observations will replace {science.document.observations.length} rows. The main scenario will also be replaced by the stated reconstruction.</b></p><p>{pending.context.assumptions}</p><Table caption="External observations before loading" headers={['Elapsed h','Analyte','Original value','Error scale','Role']} rows={pending.observations.map(o=>[o.timeH,o.analyte,o.qualifier+' '+o.value+' '+o.unit,(o.sd??'Default')+' '+o.unit,o.role])}/><div className="v15-actions"><Button onClick={()=>setPending(null)}>Cancel dataset load</Button><Button primary onClick={load}>Load dataset and reconstructed scenario</Button></div></Dialog>}</Panel>;
 }

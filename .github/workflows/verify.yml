@@ -79,6 +79,10 @@ jobs:
         if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         env:
           TEST_BROWSER: ${{ matrix.browser }}
+      - run: node test/clock-v5-browser.mjs && node test/linked-plots-browser.mjs && node test/workspace-v5-browser.mjs
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}
       - run: node test/experience-browser.mjs
         if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         env:
