@@ -7,6 +7,10 @@
 .v160-app[data-layout=workbench] .pk-app .pk-plot-tabs .pk-plot-options a{color:inherit;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:24px}
 @container plotpane (max-width:535px){
  .v160-app[data-layout=workbench] .pk-app .pk-plot-tabs .pk-plot-options{flex-basis:100%;margin-top:1px;padding:2px;border-top:1px solid var(--line)}
+ /* Wrap each button set as a unit so the window picker keeps its width. */
+ .v160-app[data-layout=workbench] .pk-app .pk-central .pk-transport>.pk-set,
+ .v160-app[data-layout=workbench] .pk-app .pk-central .pk-transport>select{flex:1 0 max-content;max-width:100%}
+ .v160-app[data-layout=workbench] .pk-app .pk-central .pk-transport>a{display:grid;place-items:center;width:auto;min-width:6em;min-height:44px}
 }
 .v160-app[data-layout=workbench] .pk-app .pk-plot-options select{font-size:inherit;margin-left:auto}
 .v160-app[data-layout=workbench] .pk-app .pk-plot-options[data-fit=true] select{color:var(--accent);border-color:var(--accent);background:var(--select)}

@@ -5,13 +5,14 @@ import {axes,words,origins,responseContext} from '../science/experience.mjs';
 import {facets,factorial,historyContext,dynamicsVersion,pairedTrajectory,sensitivity} from '../science/dynamics.mjs';
 import {v15TimeLabel,v15Number} from '../session/core.mjs';
 import {useChoice,fieldList} from './watch.jsx';
+import {ResponseOrigin,useResponseLink} from './response-link.jsx';
 
 const f=n=>v15Number(n,2),sign=n=>Math.abs(n)<.005?'0':(n>0?'+':'')+f(n);
 function output(name,ctx,time,data){
  const {snapshot}=accepted();
  const record={name,release:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,time,input:ctx.input,profile:ctx.profile,events:ctx.events,
   scope:'Exploratory scenario indices. Includes potentially sensitive assumptions. No measured individual performance.',...data};
- download('pkpd-'+name+'-v5.0.0.json',JSON.stringify(record,null,2));
+ download('pkpd-'+name+'-v5.1.0.json',JSON.stringify(record,null,2));
 }
 export function SourceFields({profile,change}){
  const entered=facets.filter(([group,key])=>Number.isFinite(profile.traits.bigFiveFacets[group]?.[key]));
@@ -48,11 +49,15 @@ function ExperimentResponses({time,context}){
 }
 export function Factors({context,time}){
  const rows=React.useMemo(()=>factorial(context,time),[context,time]);
- const [id,select]=useChoice('factor','continuationPressure',v=>Object.hasOwn(axes,v));
+ const [intent,restore]=useResponseLink('factors');
+ const [preferred,changePreferred]=useChoice('factor','continuationPressure',v=>Object.hasOwn(axes,v));
+ const [temporary,changeTemporary]=React.useState(intent?.measure);
+ const [id,select]=intent?[temporary,changeTemporary]:[preferred,changePreferred];
  const [width,setWidth]=React.useState(15),[run,setRun]=React.useState(null);
  const s=run?.ctx===context&&run.time===time&&run.width===width?run.result:null;
  const y=rows.find(r=>r.id===id);
  return <div className="v15-stack"><Panel kicker={'Fixed exposure · '+v15TimeLabel(time)} title="Traits × situation">
+ {intent&&<ResponseOrigin {...{intent,time,restore}}/>}
  <p>Each tile uses the same pharmacological state. Read across to add traits and down to apply the situation. All values are illustrative index points.</p>
  {!context.profile.applied&&<p className="v3-note">Profile off. All four conditions use the reference. <a href="#session/profile">Set assumptions</a></p>}
  <div className="v26-fields"><Axis title="Response to decompose" value={id} set={select}/></div>

@@ -1,0 +1,50 @@
+/* Reserve space for the title and emergency route. Only the fields scroll. */
+.v160-dialog[open]:has(.v51-clock) {
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+}
+.v160-dialog:has(.v51-clock)>header {
+ flex:none;
+ position:static;
+ padding-block:6px;
+}
+.v160-dialog-body:has(>.v51-clock),.q31-form.v51-clock {
+ display:flex;
+ flex-direction:column;
+ min-height:0;
+ padding:0;
+ gap:0;
+}
+.v51-clock-help {
+ flex:none;
+ max-height:44dvh;
+ overflow:auto;
+ padding:6px 14px;
+}
+.v51-clock-help .v5-emergency {margin:0}
+.v51-clock-help .v5-emergency summary {min-height:44px}
+.v51-clock-help .v5-emergency a {min-height:44px}
+.v51-clock-fields {
+ overflow:auto;
+ overscroll-behavior:contain;
+ padding:8px 14px 14px;
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ gap:12px;
+}
+.v51-clock input[aria-invalid=true] {
+ border:2px solid var(--q31-warning);
+}
+.v51-clock-error {
+ display:block;
+ color:var(--q31-warning);
+ font-weight:650;
+ line-height:1.35;
+}
+@media(max-height:460px),(max-width:350px) {
+ .v160-dialog:has(.v51-clock)>header {padding:2px 8px}
+ .v51-clock-help {padding:4px 8px}
+ .v51-clock-fields {padding:6px 8px 8px}
+ .v51-clock-help .v5-emergency summary {padding-block:5px}
+}

@@ -21,7 +21,7 @@ try{
  page.on('pageerror',err=>{errors.push(err.message);console.error(err.stack?.slice(0,800))});
  const shot=async label=>{if(process.env.PKPD_CAPTURE)await page.screenshot({path:path.join(art,'400-'+label+'.png')});};
  const role=(role,name)=>page.getByRole(role,{name,exact:typeof name==='string'});
- const url=pathToFileURL(path.join(root,'public/standalone-v5.0.0.html')).href;
+ const url=pathToFileURL(path.join(root,'public/standalone-v5.1.0.html')).href;
  const ready=()=>page.waitForFunction(()=>window.__PK_SANDBOX_V2__?.store.state.snapshots.relationToDraft==='current');
  const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Document width');
  const frame=()=>page.evaluate(()=>window.__PK_SANDBOX_V2__.controller.capture());

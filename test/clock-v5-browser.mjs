@@ -13,14 +13,39 @@ try{
  page.setDefaultTimeout(15000);
  const fixed=Date.parse('2026-12-26T14:00:00Z');
  await page.clock.setFixedTime(new Date(fixed));
- await page.goto(pathToFileURL(path.join(root,'public/standalone-v5.0.0.html')).href);
+ await page.goto(pathToFileURL(path.join(root,'public/standalone-v5.1.0.html')).href);
  const ready=()=>page.waitForFunction(()=>window.__PK_SANDBOX_V2__?.store.state.snapshots.relationToDraft==='current');
  const frame=()=>page.evaluate(()=>window.__PK_SANDBOX_V2__.controller.capture());
  const action=name=>page.getByRole('button',{name,exact:typeof name==='string'}).click();
  const form=page.locator('.q31-form');
  const confirm=()=>form.getByLabel(/^I checked/).check();
  const submit=()=>form.locator('button[type=submit]').click();
+ const hit=locator=>locator.evaluate(el=>{
+  const {x,y,width,height}=el.getBoundingClientRect();
+  return el.contains(document.elementFromPoint(x+width/2,y+height/2));
+ });
+ const visibleError=async(input,message)=>{
+  const notice=form.getByRole('alert');
+  assert.match(await notice.innerText(),message);
+  assert.equal(await input.getAttribute('aria-describedby'),await notice.getAttribute('id'));
+  assert.equal(await input.evaluate(el=>el===document.activeElement&&el.getAttribute('aria-invalid')==='true'),true);
+  assert.equal(await hit(input),true,'The invalid field must be reachable without scrolling');
+  assert.equal(await hit(notice),true,'The corrective message must be in view');
+ };
  await ready();
+ // Keep the emergency route accessible even from the bottom of the small entry form.
+ await page.setViewportSize({width:320,height:400});
+ await action(/Log a drink/);
+ const emergency=form.locator('.v5-emergency summary');
+ await form.locator('button[type=submit]').scrollIntoViewIfNeeded();
+ assert.equal(await hit(emergency),true);
+ await emergency.click();
+ assert.equal(await hit(form.locator('a[href="tel:999"]')),true);
+ await emergency.click();
+ await submit();
+ await visibleError(form.getByLabel('Volume (mL)'),/Volume/);
+ await form.getByRole('button',{name:'Cancel',exact:true}).click();
+ await page.setViewportSize({width:390,height:844});
  await action(/Vodka/);await ready();
  const initial=await frame(),id=initial.document.mainScenario.doseEvents[0].id;
  assert.deepEqual(initial.presentation.exampleDoseIds,[id]);
@@ -28,16 +53,22 @@ try{
  const saved=await page.evaluate(()=>window.__PK_SANDBOX_V2__.controller.project());
  await page.clock.setFixedTime(new Date(fixed+27000));
  await action('Check now');
- const emergency=form.locator('.v5-emergency summary');
- assert.equal(await emergency.evaluate(el=>{
-  const {x,y,width,height}=el.getBoundingClientRect();
-  return el.contains(document.elementFromPoint(x+width/2,y+height/2));
- }),true);
+ assert.equal(await hit(emergency),true);
  assert.match(await form.locator('.v5-clock-preview').innerText(),/60 min since first intake/);
- await confirm();await submit();
+ await confirm();
+ assert.equal(await hit(emergency),true);
+ await submit();
  assert.equal(await form.isVisible(),true);
  assert.deepEqual(await frame(),initial);
- await form.getByLabel('Minutes since the first intake started').fill('10');
+ const firstAgo=form.getByLabel('Minutes since the first intake started');
+ await visibleError(firstAgo,/first intake began/);
+ await firstAgo.fill('9999');
+ await confirm();await submit();
+ await visibleError(firstAgo,/between 0 and/);
+ assert.deepEqual(await frame(),initial);
+ await firstAgo.fill('10');
+ assert.equal(await form.getByRole('alert').count(),0);
+ assert.equal(await firstAgo.getAttribute('aria-invalid'),null);
  await form.getByLabel('Spirit volume (mL)').fill('35');
  await form.getByLabel('Caffeine (mg)').fill('55');
  await form.getByLabel('Total duration (min)').fill('12');
@@ -97,6 +128,7 @@ try{
  assert.equal(await form.getByLabel('Minutes since the first intake started').count(),0);
  await confirm();await submit();
  assert.equal(await form.isVisible(),true);
+ await visibleError(form.getByLabel(/Use these exact dates/),/Confirm the linked dates/);
  await form.getByLabel(/Use these exact dates/).check();await confirm();await submit();
  await page.locator('.q31-card.live').waitFor();
  const locked=await frame();

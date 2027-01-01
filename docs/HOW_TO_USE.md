@@ -1,6 +1,10 @@
-# How to use v5.0.0
+# How to use v5.1.0
 
 This is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.
+
+## New in 5.1
+
+Royal Vaporwave light is the initial theme. Use Appearance to change colours and the title bar to change layout. Select a response label to mark its plot with a diamond. Full plots opens the same response and interval. Inspect assumptions follows the selection into Factors. Focus plot shows the recent change and offers a local response scale. Choose Pan · hold time to keep the cursor fixed. In Quick check, Rate before reveal can record an urge score before viewing the model. Reopen sessions containing urge scores with v5.1 or later.
 
 ## New in 5.0
 

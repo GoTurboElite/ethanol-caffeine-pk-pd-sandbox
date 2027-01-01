@@ -32,12 +32,27 @@ export function ProfileEffect({context,selected,axis,compact=false}){
  </span>;
 }
 
+// Keep only control IDs in memory. An import starts a new project revision even
+// when the imported profile has the same facets as the previous one.
+const reviewChoices=new WeakMap();
+
 // The user can exclude one supplied facet without mutating the profile, cursor or PK run.
 export function AssumptionReview({context,selected}){
- const [axis,setAxis]=React.useState('continuationPressure');
- const [choice,choose]=React.useState('');
+ const revision=controller.projectRevision;
+ const [saved,update]=React.useState(()=>reviewChoices.get(controller));
+ const active=saved?.revision===revision?saved:null;
+ const axis=Object.hasOwn(axes,active?.axis)?active.axis:'continuationPressure';
+ const choice=active?.choice??'';
  const facets=profileSource(selected.profile,controller.experience);
  const facet=facets.find(f=>f.group+'.'+f.key===choice);
+ const choose=(axis,choice,unavailable=false)=>{
+  const next={revision,axis,choice,unavailable};
+  reviewChoices.set(controller,next);
+  update(next);
+ };
+ React.useLayoutEffect(()=>{
+  if(choice&&!facet)choose(axis,'',true);
+ },[choice,!!facet,revision]);
  const compare=React.useMemo(()=>{
   if(!facet)return context.at(selected.time,'neutral',true);
   const p=structuredClone(context.profile);
@@ -48,12 +63,13 @@ export function AssumptionReview({context,selected}){
  return <section className="v5-assumptions" aria-label="Profile sensitivity">
   <div className="v26-between"><h3>What depends on my assumptions?</h3><span>{v15TimeLabel(selected.time)} · same intake</span></div>
   <div className="v26-fields">
-   <label>Response index<select value={axis} onChange={e=>setAxis(e.target.value)}>{Object.entries(axes).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
-   <label>Compare with<select value={facet?choice:''} onChange={e=>choose(e.target.value)}>
+   <label>Response index<select value={axis} onChange={e=>choose(e.target.value,choice)}>{Object.entries(axes).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
+   <label>Compare with<select value={facet?choice:''} onChange={e=>choose(axis,e.target.value)}>
     <option value="">Entire profile off</option>
     {facets.map(f=><option key={f.group+'.'+f.key} value={f.group+'.'+f.key}>Omit {words(f.key)} ({f.score})</option>)}
    </select></label>
   </div>
+  {active?.unavailable&&<p role="status">The selected facet is no longer available. The reference now has the whole profile switched off.</p>}
   <div className="v5-pair">
    <span>{facet?'Facet omitted':'Profile off'}<b>{fmt(base)}</b></span>
    <span>Profile on<b>{fmt(current)}</b></span>
@@ -66,10 +82,11 @@ export function AssumptionReview({context,selected}){
 export function RateFirst(){
  const [entry,start]=React.useState(null);
  function begin(){
-  const {input,time,result,snapshot,current}=accepted();
+  const {input,time,result,snapshot,current,horizon}=accepted();
   if(!current||!result)return;
   const profile=bridge.store.state.document.behaviourProfile,events=controller.experience.events;
-  start({time,origin:clockContext(bridge.store.state,time).source,snapshot:snapshot.snapshotId,context:responseContext(bridge.scienceCore,input,result,profile,events),key:v15Stable([profile,events])});
+  start({time,horizon,origin:clockContext(bridge.store.state,time).source,snapshot:snapshot.snapshotId,revision:controller.projectRevision,
+   context:responseContext(bridge.scienceCore,input,result,profile,events),key:v15Stable([profile,events])});
  }
  return <><button type="button" className="v15-button v5-rate" disabled={!controller.canSave()} onClick={begin}>Rate before reveal</button>
  {entry&&<Rating entry={entry} close={()=>start(null)}/>}</>;
@@ -79,13 +96,21 @@ function Rating({entry,close}){
  const [key,setKey]=React.useState('stimulation'),[score,setScore]=React.useState('');
  const [record,setRecord]=React.useState(null),[error,setError]=React.useState('');
  const [source,setSource]=React.useState('self-report');
- const {context,time}=entry;
+ const [other,setOther]=React.useState(false),[minutes,setMinutes]=React.useState('');
+ const summary=React.useRef(null);
+ React.useLayoutEffect(()=>{if(record)summary.current?.focus();},[record]);
+ const {context,horizon}=entry;
+ const limit=Math.floor(horizon*60);
+ const time=record?.timeH??(other?(minutes.trim()?Number(minutes)/60:NaN):entry.time);
+ const validTime=Number.isFinite(time)&&time>=0&&time<=horizon&&(!other||Number.isInteger(Number(minutes)));
  function save(e){
   e.preventDefault();
   try{
    const next=controller.capture(),now=accepted();
-   if(!now.current||!controller.canSave()||now.snapshot.snapshotId!==entry.snapshot||
+   if(!now.current||!controller.canSave()||now.snapshot.snapshotId!==entry.snapshot||controller.projectRevision!==entry.revision||
+    clockContext(bridge.store.state,entry.time).source!==entry.origin||
     v15Stable([next.document.behaviourProfile,next.experience.events])!==entry.key)throw Error('The session changed. Reopen this rating to use the current scenario.');
+   if(!validTime)throw Error('Choose a whole minute between 0 and '+limit+'.');
    if(!score.trim()||!Number.isFinite(+score)||+score<0||+score>10)throw Error('Enter a rating from 0 to 10.');
    const item={timeH:time,key,value:+score,source};
    next.experience.ratings.push(item);
@@ -96,9 +121,15 @@ function Rating({entry,close}){
  const ref=record&&context.at(time);
  return <Dialog title="Rate before reveal" onClose={close}>
   <div className="v5-rating">
-   <p>{entry.origin} · selected time <strong>{v15TimeLabel(time)}</strong> · {record?words(record.source)+' saved':'Time held for this rating'}</p>
+   <p ref={summary} tabIndex={-1}>{entry.origin} · rating time <strong>{validTime?v15TimeLabel(time):'Choose a time'}</strong>{record?' · '+words(record.source)+' saved':validTime?' · Time held for this rating':''}</p>
    {!record?<form onSubmit={save}>
-    <p>{entry.origin==='Example'?'You are viewing an example. ':''}Saving adds a separate rating at this point on the session timeline. Undo or remove it in Trajectory.</p>
+    <p>Model values are hidden while you rate. A previous look at the model may still influence your rating.</p>
+    <Button aria-expanded={other} onClick={()=>setOther(!other)}>{other?'Use the original time '+v15TimeLabel(entry.time):'Rate a different time'}</Button>
+    {other&&<div>
+     <label>Minutes from session start<input type="number" step="1" min="0" max={limit} inputMode="numeric" required value={minutes} onChange={e=>setMinutes(e.target.value)}/></label>
+     <p>Choose an unseen time from 0 to {limit} minutes. This leaves the session cursor unchanged.</p>
+    </div>}
+    <p>{entry.origin==='Example'?'You are viewing an example. ':''}Undo or remove the saved rating in Trajectory.</p>
     <div className="v26-fields"><label>Rating source<select value={source} onChange={e=>setSource(e.target.value)}>
      {['self-report','observer','synthetic'].map(k=><option key={k} value={k}>{words(k)}</option>)}
     </select></label>
@@ -112,6 +143,11 @@ function Rating({entry,close}){
    </form>:<div role="status">
     <strong>{ratings[record.key]} · {record.value} / 10 · {words(record.source)}</strong>
     <h3>Exploratory model · independent 0–100 indices</h3>
+    {record.key==='urge'&&<div>
+     <div className="v26-between"><span>{axes.continuationPressure}</span><b>{fmt(ref.values.continuationPressure)}</b></div>
+     <ProfileEffect context={context} selected={ref} axis="continuationPressure"/>
+     <p>This index cannot establish a trait or predict a decision to drink.</p>
+    </div>}
     {['wakefulActivation','sedativeFatigueLoad','anxiousActivation','perceivedControl','socialExpressivity'].map(k=><div className="v26-between" key={k}><span>{axes[k]}</span><b>{fmt(ref.values[k])}</b></div>)}
     <p>Profile {ref.profile.applied?'on':'off'}. The scales describe different quantities. Your rating stays separate from the model.</p>
     <Button onClick={close}>Done</Button>

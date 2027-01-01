@@ -1,6 +1,6 @@
 export const UI_VERSION='1.0.0';
 export const UI_KEY='pkpd-v160-interface';
-export const UI_DEFAULTS=Object.freeze({explanations:'concise',density:'comfortable',textSize:16,lineSpacing:'standard',focus:false,theme:'clarity-system',contrast:false,motion:'system',palette:'standard',chartLayout:'stacked',notifications:'quiet',panels:{}});
+export const UI_DEFAULTS=Object.freeze({explanations:'concise',density:'comfortable',textSize:16,lineSpacing:'standard',focus:false,theme:'royal-vapor-light',contrast:false,motion:'system',palette:'standard',chartLayout:'stacked',notifications:'quiet',panels:{}});
 const choices={explanations:['concise','expanded','guided'],density:['comfortable','compact'],textSize:[16,18,20],lineSpacing:['standard','relaxed'],theme:['clarity-system','clarity-light','clarity-dark','workbench-dark','workbench-light','royal-vapor-dark','royal-vapor-light','chromatic','clinical','spectral','midnight','manuscript'],motion:['system','reduced'],palette:['standard','restrained'],chartLayout:['stacked','overlay'],notifications:['quiet','all']};
 const displayDefaults=Object.freeze({bacDisplayUnit:'g/dL',unitDisplay:'metric',timeDisplayMode:'elapsed',autoRecalculate:true});
 function validateDisplay(value){
@@ -23,7 +23,15 @@ export class InterfacePreferences {
  constructor(store,env=globalThis){
   this.store=store;this.env=env;this.listeners=new Set();this.revision=0;this.error='';this.status='saved';
   const old=store.state.presentation;
-  this.values=validatePreferences({...UI_DEFAULTS,theme:choices.theme.includes(old.theme)?old.theme:UI_DEFAULTS.theme,density:old.density==='comfortable'?'comfortable':'compact',contrast:!!old.enhancedContrast,motion:old.reducedMotion?'reduced':'system',palette:old.colourfulCharts===false?'restrained':'standard'});
+  // The legacy store supplies System even on an empty origin. Keep an existing
+  // System preference, including one explicitly chosen before v5.1.
+  let theme=choices.theme.includes(old.theme)?old.theme:UI_DEFAULTS.theme;
+  if(theme==='clarity-system'){
+   let saved=false;
+   try{saved=!!env.localStorage?.getItem('ethanol-caffeine-pk.v0.8.2.interface-settings');}catch{}
+   if(!saved)theme=UI_DEFAULTS.theme;
+  }
+  this.values=validatePreferences({...UI_DEFAULTS,theme,density:old.density==='comfortable'?'comfortable':'compact',contrast:!!old.enhancedContrast,motion:old.reducedMotion?'reduced':'system',palette:old.colourfulCharts===false?'restrained':'standard'});
   try{const raw=env.localStorage?.getItem(UI_KEY);if(raw){const data=JSON.parse(raw);if(data.version!==UI_VERSION)throw Error('This interface profile uses an unsupported version.');this.values=validatePreferences(data.values);}}catch(e){this.error='Interface preferences could not be restored: '+e.message;this.status='failed';}
   this.apply();
  }

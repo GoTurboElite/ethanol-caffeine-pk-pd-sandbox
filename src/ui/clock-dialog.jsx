@@ -15,31 +15,51 @@ export function ClockDialog({add,onClose,onConfirm}){
  const [data,set]=React.useState({add,shift:selected.example&&move,replaceExample:choose?null:false,firstAgo:'',ago:'',duration:'',ml:'',abv:'',caffeine:'0',
   ...(sample?{reviewAmount:true,ml:String(sample.ethanolVolumeMl),abv:String(sample.abvPercent),caffeine:String(sample.caffeineMg),duration:String(sample.durationMin)}:{}),
   mass:simple?String(subject.bodyMassKg):null,food:subject.foodState,physiology:subject.sexOrPhysiologyMode});
- const [error,warn]=React.useState('');
- const update=changes=>{set(v=>({...v,...changes,checked:false}));warn('');};
+ const form=React.useRef(null);
+ const [error,warn]=React.useState(null);
+ const update=changes=>{set(v=>({...v,...changes,checked:false}));warn(null);};
+ React.useLayoutEffect(()=>{
+  if(!error)return;
+  const target=form.current.querySelector('[aria-invalid="true"]')??form.current.querySelector('[role="alert"]');
+  target?.focus({preventScroll:true});
+  target?.scrollIntoView({block:'center',inline:'nearest'});
+ },[error]);
+ const validity=k=>error?.field===k?{'aria-invalid':true,'aria-describedby':'clock-error'}:{};
+ const feedback=k=>error?.field===k&&<span className="v51-clock-error" id="clock-error" role="alert">{error.message}</span>;
  const first=doseEvents.reduce((v,d)=>Math.min(v,d.startTimeH),Infinity);
  const stamp=(date)=>v15FormatInstant(date,p.scenarioTimeZone);
  const now=Date.now();
  const anchor=data.shift?(data.firstAgo.trim()!==''&&+data.firstAgo>=0&&+data.firstAgo<=subject.simulationDurationH*60?now-first*HOUR-60000*Number(data.firstAgo):null):Date.parse(p.scenarioAnchorInstant);
  const preview=anchor===null?null:clockContext(frame,(now-anchor)/HOUR);
- const field=(k,title,placeholder='')=><label>{title}<input type="text" inputMode="decimal" autoComplete="off" placeholder={placeholder} value={data[k]} required onChange={e=>update({[k]:e.target.value.replace(',','.')})}/></label>;
+ const field=(k,title,placeholder='')=><label>{title}<input name={k} aria-label={title} {...validity(k)} type="text" inputMode="decimal" autoComplete="off" placeholder={placeholder} value={data[k]} required onChange={e=>update({[k]:e.target.value.replace(',','.')})}/>{feedback(k)}</label>;
  const minutes=(k,title,times=[15,30,60,120])=><div className="q31-ago">{field(k,title,'Minutes')}<div className="q31-options">{times.map(n=><button type="button" aria-pressed={data[k]===String(n)} key={n} onClick={()=>update({[k]:String(n)})}>{n<60?n+' min':n/60+' h'}</button>)}</div></div>;
  function apply(e){
   e.preventDefault();
+  // A browser validation bubble can focus an input behind the dialog title.
+  // Use native constraints, then reveal one labelled error inside the scroll area.
+  const missing=e.currentTarget.querySelector('input:invalid');
+  if(missing){
+   const message=missing.name==='firstAgo'?'Enter when the first intake began.':
+    missing.name==='keepLinkedTime'?'Confirm the linked dates and times first.':
+    missing.name==='checked'?'Check the amounts, times and personal settings, then tick to confirm.':
+    'Enter a value for '+missing.getAttribute('aria-label')+'.';
+   warn({field:missing.name,message});
+   return;
+  }
   try{
    if(!controller.canSave()||initial.key!==clockKey(bridge.store.state))throw Error('The session has changed. Close this window and review it again.');
    if(data.replaceExample===null)throw Error('Choose how to handle the example first.');
-   if(data.shift&&!data.firstAgo.trim())throw Error('Enter when the first intake began.');
    const next=prepareClock(controller.capture(),data,Date.now());
    controller.restore(next,add?'Logged a drink at clock time':'Confirmed session timing and person',true,false,true);
    const transition=selected.example?(data.replaceExample?'Example replaced with your log. Undo restores the example.':
     'Example · '+selected.elapsed+'. The estimate now uses your intake times.'):'';
    onConfirm(clockKey(bridge.store.state),next.presentation.selectedTimeH,transition);
-  }catch(err){warn(err.message);}
+  }catch(err){warn({field:err.field,message:err.message});}
  }
  return <Dialog title={add?'Log a drink':selected.example?'Use my intake times':'Check the session clock'} onClose={onClose}>
- <form className="q31-form" onSubmit={apply}>
- <div data-initial-focus tabIndex={-1}><Emergency/></div>
+ <form ref={form} className="q31-form v51-clock" onSubmit={apply} noValidate>
+ <div className="v51-clock-help" data-initial-focus tabIndex={-1}><Emergency actionsFirst/></div>
+ <div className="v51-clock-fields">
  {choose&&<fieldset className="v5-clock-choice"><legend>What should happen to the example?</legend>
  {[true,false].map(replace=><label key={String(replace)}>
  <input type="radio" name="example-action" required checked={data.replaceExample===replace}
@@ -64,7 +84,8 @@ export function ClockDialog({add,onClose,onConfirm}){
  <b>{d.servings??1} × {d.label}</b><span>{anchor===null?v15TimeLabel(d.startTimeH-first)+' from first intake':stamp(anchor+d.startTimeH*HOUR)} · {d.durationMin} min</span>
  <span>{v15Number(bridge.ethanolAmount(d,constants),1)} g alcohol · {v15Number(bridge.caffeineAmount(d),1)} mg caffeine{preview&&(anchor+d.startTimeH*HOUR>now?' · Future entry':anchor+(d.startTimeH+d.durationMin/60)*HOUR>now?' · In progress':'')}</span></div>)}</div></>}
  {preview&&(sample?+data.firstAgo<+data.duration:preview.underway>0)&&<p><b>Still in progress.</b> Only the elapsed portion is included at the clock time.</p>}
- {!move&&selected.example&&<label className="q31-check"><input type="checkbox" required checked={!!data.keepLinkedTime} onChange={e=>update({keepLinkedTime:e.target.checked})}/>Use these exact dates and times for my log.</label>}
+ {!move&&selected.example&&<label className="q31-check"><input type="checkbox" name="keepLinkedTime" {...validity('keepLinkedTime')} required checked={!!data.keepLinkedTime} onChange={e=>update({keepLinkedTime:e.target.checked})}/>Use these exact dates and times for my log.</label>}
+ {feedback('keepLinkedTime')}
  </fieldset>}
  {add&&<><fieldset><legend>What did you drink?</legend>
  <p>Use the amount already consumed. Check the strength on the label.</p>
@@ -82,9 +103,10 @@ export function ClockDialog({add,onClose,onConfirm}){
  <label>Food at start<select value={data.food} onChange={e=>update({food:e.target.value})}>{[...new Set(['fasted','light meal','heavy meal',subject.foodState])].map(s=><option key={s}>{s}</option>)}</select></label></div>:
  <p>{subject.bodyMassKg} kg · {subject.bodyCompositionMode} · {subject.foodState}. Review advanced assumptions in Person.</p>}
  <p>The model can substantially underestimate blood alcohol. Check the starting settings, including any defaults.</p>
- <label className="q31-check"><input type="checkbox" required checked={!!data.checked} onChange={e=>set(v=>({...v,checked:e.target.checked}))}/>I checked the amounts, times and personal settings.{doseEvents.length>0&&!data.shift&&!data.replaceExample&&!selected.recorded&&!selected.example?' Use the listed dates and times for my log.':''}</label>
+ <label className="q31-check"><input type="checkbox" name="checked" {...validity('checked')} required checked={!!data.checked} onChange={e=>{set(v=>({...v,checked:e.target.checked}));if(error?.field==='checked')warn(null);}}/>I checked the amounts, times and personal settings.{doseEvents.length>0&&!data.shift&&!data.replaceExample&&!selected.recorded&&!selected.example?' Use the listed dates and times for my log.':''}</label>
+ {feedback('checked')}
  </fieldset></>}
- <div className="q31-submit">{error&&<p className="v160-error" role="alert">{error}</p>}
+ <div className="q31-submit">{error&&!error.field&&<p className="v160-error" role="alert" tabIndex={-1}>{error.message}</p>}
  {data.replaceExample!==null&&<Button primary type="submit">{add?'Save drink and check now':'Confirm times and check now'}</Button>}
- <Button onClick={onClose}>Cancel</Button></div></form></Dialog>;
+ <Button onClick={onClose}>Cancel</Button></div></div></form></Dialog>;
 }

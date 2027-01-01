@@ -19,7 +19,7 @@ try{
  const nav=name=>header.getByRole('link',{name,exact:true}).click();
  const tab=name=>plots.locator('.pk-tabs').getByRole('button',{name,exact:true}).click();
  const labels=()=>page.evaluate(()=>window.__PK_SANDBOX_V2__.controller.capture().document.mainScenario.doseEvents.map(d=>d.label));
- await page.goto(pathToFileURL(path.join(root,'public','standalone-v5.0.0.html')).href);
+ await page.goto(pathToFileURL(path.join(root,'public','standalone-v5.1.0.html')).href);
  await ready();
  await button(/Vodka/).click();await ready();
  await header.locator('.pk-set').getByRole('button',{name:'Expert',exact:true}).click();

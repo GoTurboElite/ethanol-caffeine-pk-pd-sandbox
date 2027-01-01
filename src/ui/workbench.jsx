@@ -2,6 +2,8 @@ import {h,React,Fragment,controller,bridge,action} from './runtime.mjs';
 import {v15Id,v15TimeLabel,v15Number,v15FormatInstant} from '../session/core.mjs';
 import {selectedState} from '../science/mechanism.mjs';
 import {axes,responseContext} from '../science/experience.mjs';
+import {ResponseLink} from './response-link.jsx';
+import {scenarioDifferences} from '../session/differences.mjs';
 import {Watch} from './watch.jsx';
 import {bacValue,bacUnit,bacText,caffeineText} from './units.mjs';
 import {Meter,Icon,signed} from './instruments.jsx';
@@ -86,7 +88,7 @@ function Inspector({session,response,ctxResponse,state,pins,mode,focusKey,picked
  <b>{v15Number(v,2)} / 100 · {v15TimeLabel(time)}</b>
  <span>{previous?signed(v-previous[key])+' since '+v15TimeLabel(time-5/60):'5 min change unavailable'}</span>
  <ProfileEffect context={ctxResponse} selected={response} axis={key}/></Fragment>)}
- <a href="#session/factors">Inspect assumptions →</a><a href="#session/trajectory">Reported ratings →</a></div></>:expert?<>
+ <ResponseLink to="factors" measure={focusKey}>Inspect assumptions →</ResponseLink><a href="#session/trajectory">Reported ratings →</a></div></>:expert?<>
  <h3><Icon name="sliders"/>Systemic rates</h3><table className="pk-tabular"><thead><tr><th>Flux</th><th className="pk-eth">EtOH<br/>g/h</th><th className="pk-caf">Caf<br/>mg/h</th></tr></thead>
  <tbody>{[['In',r.ethanolAppearance,r.caffeineAppearance],['Out',-r.ethanolElimination,-r.caffeineElimination],['Net',r.ethanolAppearance-r.ethanolElimination,r.caffeineAppearance-r.caffeineElimination]].map(([l,a,b])=><tr key={l}><td>{l}</td><td>{signed(a,3)}</td><td>{signed(b,3)}</td></tr>)}</tbody></table>
  {focusKey&&<div className="pk-detail">{focusKey==='bacGdL'?'Systemic ethanol · '+v15Number(selection.state.centralEthanolG,3)+' g':'Systemic caffeine · '+v15Number(selection.state.caffeineCentralMg,3)+' mg'}<a href="#session/explain">Inspect transfers →</a></div>}
@@ -144,6 +146,20 @@ export function useWorkspace(setPin){
 }
 
 const exposures={bacGdL:'Blood alcohol',caffeineMgL:'Caffeine'};
+function RecentChange({session,psych,focusKey,response,ctxResponse}){
+ const {time,ctx,p,selection}=session;
+ const then=time-5/60;
+ if(then<0)return <span className="v51-recent">5 min change unavailable</span>;
+ const alcohol=focusKey==='bacGdL';
+ const previous=psych?ctxResponse.at(then,'profile',true).values:selectedState(ctx,then).state;
+ const change=(psych?response.values:selection.state)[focusKey]-previous[focusKey];
+ const value=psych||!alcohol?change:bacValue(change,p);
+ const unit=psych?'pts':alcohol?bacUnit(p):'mg/L';
+ const places=psych?2:alcohol?5:3;
+ const amount=signed(value,places);
+ return <span className="v51-recent"><b>{amount==='0'&&value!==0?'≈0':amount} {unit}</b> since {v15TimeLabel(then)}</span>;
+}
+
 function SelectionBar({mode,focus,focusKey,select,session,response,ctxResponse,pin,changes}){
  const {time,selection,p,inspect,horizon}=session;
  const psych=mode==='experience',alcohol=focusKey==='bacGdL';
@@ -152,6 +168,8 @@ function SelectionBar({mode,focus,focusKey,select,session,response,ctxResponse,p
  const value=psych?v15Number(response.values[focusKey],2)+' / 100':
   alcohol?bacText(selection.state.bacGdL,p,p.detailMode==='expert'?5:p.detailMode==='detailed'?4:3)+' '+bacUnit(p):
   caffeineText(selection.state.caffeineMgL)+' mg/L';
+ const differences=React.useMemo(()=>pin&&changes?.inputs?scenarioDifferences(pin.input,session.input,bridge.parameters).filter(r=>!r.summary):[],[pin,changes?.inputs,session.input]);
+ const labels=changes?.dimensions.map(d=>d==='inputs'&&differences.length?differences.slice(0,2).map(r=>r.label).join(', ')+(differences.length>2?' +'+(differences.length-2):''):d);
  return <div className="v5-context" aria-label="Selected result">
   <span className="v5-trail"><Icon name={psych?'response':'chart'}/>{title}</span>
   {focus?<select aria-label="Focus measure" value={focusKey} onChange={e=>select(e.target.value,false)}>
@@ -159,8 +177,9 @@ function SelectionBar({mode,focus,focusKey,select,session,response,ctxResponse,p
      Object.entries(exposures).map(([k,label])=><option key={k} value={k}>{label}</option>)}
    </select>:<strong>{name}</strong>}
   <b>{value}</b><span>{v15TimeLabel(time)}</span>
+  {focus&&<RecentChange {...{session,psych,focusKey,response,ctxResponse}}/>}
   {psych&&<ProfileEffect context={ctxResponse} selected={response} axis={focusKey} compact/>}
-  {pin&&<span className="v5-pin"><span>Pin {v15TimeLabel(pin.time)}{psych&&' · Δ '+signed(response.values[focusKey]-pin.values[focusKey])+' index points'}{changes.mixed?' · mixed comparison':changes.inputs?' · inputs changed':changes.assumptions?' · profile changed':''}</span>
+  {pin&&<span className="v5-pin"><span>Pin {v15TimeLabel(pin.time)}{psych&&' · Δ '+signed(response.values[focusKey]-pin.values[focusKey])+' index points'}{(changes.inputs||changes.assumptions)&&<span className="v51-dimensions"> · {changes.mixed?'mixed comparison · ':''}{!changes.elapsed?'time matched · ':''}{labels.join(' + ')} changed</span>}</span>
    {changes.elapsed&&<button disabled={pin.time>horizon} onClick={()=>inspect(pin.time)}>Align {v15TimeLabel(pin.time)}</button>}</span>}
  </div>;
 }
@@ -190,6 +209,24 @@ export function Workbench({state,ui,session,pins,compact}){
   setPin(null);
  },[current,has]);
  const [narrow,setNarrow]=React.useState(()=>window.innerWidth<=630);
+ const focusRequested=React.useRef(false),work=React.useRef(null);
+ React.useLayoutEffect(()=>{
+  if(!focusRequested.current)return;
+  focusRequested.current=false;
+  if(!focus||!narrow)return;
+  // Only an explicit Focus action moves the document. Preserve scroll on return.
+  const frame=requestAnimationFrame(()=>{
+   const root=work.current,graph=root?.querySelector('.pk-track[data-selected=true] .pk-graph');
+   const bar=root?.querySelector('.v5-context');
+   if(!graph||!bar)return;
+   const nav=document.querySelector('nav[aria-label="Main workspaces"]');
+   const bottom=nav&&getComputedStyle(nav).position==='fixed'?nav.getBoundingClientRect().top:innerHeight-60;
+   const rect=graph.getBoundingClientRect(),clearance=bar.offsetHeight+12;
+   const distance=Math.min(rect.bottom-bottom+16,rect.top-clearance);
+   if(distance>0)window.scrollBy({top:Math.ceil(distance),behavior:'instant'});
+  });
+  return ()=>cancelAnimationFrame(frame);
+ },[focus,narrow]);
  const bounds=useBounds(horizon||24,time,plot);
  React.useEffect(()=>{const q=window.matchMedia('(max-width:630px)'),fn=()=>setNarrow(q.matches);q.addEventListener('change',fn);return()=>q.removeEventListener('change',fn);},[]);
  const changes=React.useMemo(()=>pin&&input?pinChanges(pin,time,input,profile,events):null,[pin,time,input,profile,events]);
@@ -208,7 +245,7 @@ export function Workbench({state,ui,session,pins,compact}){
  const inspector=()=> <Inspector {...{state,response,session,ui,mode,pins,focusKey,picked,close:()=>dispatch({type:'dismiss'})}} ctxResponse={responseCtx}/>;
  const log=<button className="pk-primary" disabled={!controller.canSave()} onClick={()=>open('add')}>＋ Log a drink</button>;
  if(!valid)return null;
- return <div className="pk-frame pk-home"><div className={'pk-app '+(quick?'pk-quick':'pk-full')+(focus?' pk-focus':'')} style={{'--left':sizes.left+'px','--right':sizes.right+'px'}}>
+ return <div ref={work} className="pk-frame pk-home"><div className={'pk-app '+(quick?'pk-quick':'pk-full')+(focus?' pk-focus':'')} style={{'--left':sizes.left+'px','--right':sizes.right+'px'}}>
  {!has?<Empty {...{ui,open}} subject={input.subject}/>:<>
  <Meter {...session} pin={pin}/>
 
@@ -220,10 +257,11 @@ export function Workbench({state,ui,session,pins,compact}){
  {timing.example&&<span className="v5-example">Check now to review and set times.</span>}
  {active&&<span className="pk-sub v5-now">{v15FormatInstant(Date.parse(p.scenarioAnchorInstant)+time*3600000,p.scenarioTimeZone)} · 15 s refresh</span>}
  <button className="pk-spacer" aria-pressed={!!pin} onClick={()=>pin?setPin(null):lock()}><Icon name="pin"/>{pin?'Unpin':'Pin'}</button>
- <button aria-pressed={focus} onClick={()=>dispatch({type:'focus'})}><Icon name={focus?'panel':'focus'}/>{focus?'Restore panes':'Focus plot'}</button>
- {!focus&&!quick&&<RateFirst/>}
+ <button aria-pressed={focus} onClick={()=>{focusRequested.current=!focus;dispatch({type:'focus'})}}><Icon name={focus?'panel':'focus'}/>{focus?'Restore panes':'Focus plot'}</button>
+ {!focus&&<RateFirst/>}
  </div>
  {(focus||!quick||pin)&&<SelectionBar {...{mode,focus,focusKey,select,session,response,ctxResponse:responseCtx,pin,changes}}/>}
+ {controller.workspaceNotice&&<div className="pk-note v51-notice" role="status">{controller.workspaceNotice} <button type="button" onClick={()=>{controller.workspaceNotice='';controller.emit()}}>Dismiss plot notice</button></div>}
  {message&&<div role="status" className="pk-note">{message}</div>}
  {safety}
  {ledger&&<Ledger {...{input,ui,inspect}}/>}

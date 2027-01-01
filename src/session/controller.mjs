@@ -4,7 +4,7 @@ import {emptyScience,validateScience} from '../science/schema.mjs';
 import {acceptedHorizon,portableInspection} from './accepted.mjs';
 import {validateExperience} from '../science/experience.mjs';
 import {validateExperiment} from './experiment.mjs';
-import {portableWorkspace} from './workspace.mjs';
+import {portableWorkspace,workspaceNotice} from './workspace.mjs';
 import {intakeOrigin} from './intake-origin.mjs';
 const cursorMove=Symbol('inspection cursor');
 export const V15_TIME_FIELDS=['scenarioAnchorInstant','scenarioTimeZone','timeDisplayMode','timeReferenceBasis','selectedTimeH','selectedTimeProvenance','selectedLandmarkId','followNow'];
@@ -126,6 +126,7 @@ export class V15Controller {
   const end=acceptedHorizon(this.store.state,this.bridge.snapshot?.());
   if(!Number.isFinite(timeH)||timeH<0||timeH>end)throw Error('The requested time is outside the accepted calculation horizon (0 to '+end+' h).');
   this.store.field('settings',{...this.store.state.presentation,selectedTimeH:timeH,selectedTimeProvenance:'manual',selectedLandmarkId:null,followNow:false},cursorMove);
+  if(this.recoveryEnabled)this.scheduleRecovery();
  }
  setDetailMode(mode){
   if(!['default','detailed','expert'].includes(mode))return;
@@ -168,7 +169,9 @@ export class V15Controller {
   const records=value?.schema===V15_PROJECT_SCHEMA?(value.scienceResults??[]):[];
   if(!Array.isArray(records)||records.length>5||records.some(r=>!r||!['fit','evaluate','uncertainty','benchmarks','convergence'].includes(r.kind)||typeof r.sourceKey!=='string'||r.sourceKey.length>300000||JSON.stringify(r).length>600000))throw Error('Scientific result archive is invalid or exceeds its size limit.');
   this.restore(frame,label);
-  this.workspace=portableWorkspace(value?.schema===V15_PROJECT_SCHEMA?value.workspace:null);
+  const saved=value?.schema===V15_PROJECT_SCHEMA?value.workspace:null;
+  this.workspace=portableWorkspace(saved);
+  this.workspaceNotice=workspaceNotice(saved,this.workspace);
   this.projectRevision++;
   this.scienceRuntime?.importRecords(records);
   this.experimentRuntime?.invalidateRestoration();
