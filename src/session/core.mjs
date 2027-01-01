@@ -1,4 +1,4 @@
-export const V15_VERSION = '4.1.0';
+export const V15_VERSION = '5.0.0';
 export const V15_PROJECT_SCHEMA = 'ethanol-caffeine-session';
 export const V15_PROJECT_SCHEMA_VERSION = '1.4.0';
 export const V15_HISTORY_LIMIT = 60;
@@ -80,7 +80,12 @@ export function v15ShiftFrame(frame, selectedKeys, deltaH, duplicate=false, make
     for(const item of items){
       if(!selected.has(type+':'+item.id))continue;
       count++;
-      if(duplicate){const copy=v15Clone(item);copy.id=makeId(type);copy.label=(copy.label||type)+' (copy)';copy.startTimeH+=deltaH;additions.push(copy);}
+      if(duplicate){
+        const copy=v15Clone(item);copy.id=makeId(type);copy.label=(copy.label||type)+' (copy)';copy.startTimeH+=deltaH;additions.push(copy);
+        // A copy of an example is still an example. A duplicated log entry
+        // needs a separate clock review before it becomes a recorded intake.
+        if(type==='dose'&&next.presentation?.exampleDoseIds?.includes(item.id))next.presentation.exampleDoseIds.push(copy.id);
+      }
       else item.startTimeH+=deltaH;
     }
     items.push(...additions);
@@ -95,6 +100,12 @@ export function v15Reanchor(frame,instant,zone,preserve='elapsed') {
   const next=v15Clone(frame);
   if(preserve==='absolute'){
     const delta=(old-now)/3600000;
+    if(delta&&next.science?.datasetContext)throw Error('The reconstructed dataset is tied to its original sampling times. Choose Preserve elapsed schedule to change its calendar anchor.');
+    for(const observation of next.science?.observations??[]){
+      const time=observation.timeH+delta;
+      if(time<0||time>8760)throw Error('This change would place an observation outside the supported 0 to 8760 hours. Review the new anchor or preserve the elapsed schedule.');
+      observation.timeH=time;
+    }
     for(const event of next.document.mainScenario.doseEvents)event.startTimeH+=delta;
     for(const meal of next.document.mainScenario.subject.mealEvents??[])meal.startTimeH+=delta;
     for(const marker of next.markers)marker.timeH+=delta;
@@ -124,12 +135,14 @@ export class V15History {
   undo(){return this.canUndo?this.move(this.index-1):null;}
   redo(){return this.canRedo?this.move(this.index+1):null;}
 }
-export function v15Interpolate(points,timeH) {
+// A caller that needs only the two concentrations can skip interpolating
+// dozens of compartment and diagnostic fields at every sampled time.
+export function v15Interpolate(points,timeH,fields=null) {
   if(!points?.length||!Number.isFinite(timeH)||timeH<points[0].tH-1e-10||timeH>points.at(-1).tH+1e-10)return null;
   let lo=0,hi=points.length-1;
   while(lo<hi){const m=Math.floor((lo+hi)/2);if(points[m].tH<timeH)lo=m+1;else hi=m;}
   const b=points[lo],a=points[Math.max(0,lo-1)],f=b.tH===a.tH?0:(timeH-a.tH)/(b.tH-a.tH),out={};
-  for(const key of Object.keys(b))out[key]=typeof b[key]==='number'&&typeof a[key]==='number'?a[key]+(b[key]-a[key])*f:(f<1?a[key]:b[key]);
+  for(const key of fields??Object.keys(b))out[key]=typeof b[key]==='number'&&typeof a[key]==='number'?a[key]+(b[key]-a[key])*f:(f<1?a[key]:b[key]);
   out.tH=timeH;return out;
 }
 // Finite differences alone cannot identify discrete oral inputs. A caller

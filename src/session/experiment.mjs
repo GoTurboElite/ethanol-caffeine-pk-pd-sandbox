@@ -28,7 +28,20 @@ export class ExperimentController{
  reset(){this.edit(this.record.reference.scenario,'Restored experimental reference');}
  clear(){const frame=this.session.capture();frame.experiment=null;this.session.restore(frame,'Closed experiment',true,false,true);this.cancel();this.result=null;this.sweep=null;for(const side of ['A','B'])this.bridge.runtime.releaseOwner('experiment-'+side);}
  invalidateRestoration(){this.cancel('');this.result=null;this.sweep=null;this.status='idle';this.error='';this.emit();}
- apply(){if(!this.current||['running','sweeping'].includes(this.status)||!this.session.canSave())throw Error('Calculate the current experimental draft and complete main inputs before applying.');const frame=this.session.capture();frame.document.mainScenario=v15Clone(this.record.draft);frame.document.activePresetMetadata=null;frame.presentation.selectedTimeH=Math.min(frame.presentation.selectedTimeH,frame.document.mainScenario.subject.simulationDurationH);this.session.restore(frame,'Applied experiment '+this.record.name,true,false,true);}
+ apply(){
+  if(!this.current||['running','sweeping'].includes(this.status)||!this.session.canSave())throw Error('Calculate the current experimental draft and complete main inputs before applying.');
+  const frame=this.session.capture(),draft=v15Clone(this.record.draft);
+  // An experimental edit can retain the original ID while changing a dose
+  // or its timing. Only unchanged entries retain a reviewed record's origin.
+  const recorded=new Set(frame.presentation.recordedDoseIds);
+  const original=new Map(frame.document.mainScenario.doseEvents.map(d=>[d.id,d]));
+  frame.presentation.recordedDoseIds=draft.doseEvents
+   .filter(d=>recorded.has(d.id)&&v15Stable(d)===v15Stable(original.get(d.id))).map(d=>d.id);
+  frame.document.mainScenario=draft;
+  frame.document.activePresetMetadata=null;
+  frame.presentation.selectedTimeH=Math.min(frame.presentation.selectedTimeH,draft.subject.simulationDurationH);
+  this.session.restore(frame,'Applied experiment '+this.record.name,true,false,true);
+ }
  cancel(message='Experiment calculation cancelled.'){
   this.serial++;if(this.requestId)for(const side of ['A','B'])this.bridge.runtime.cancelRequest(this.requestId+'-'+side,'superseded');this.worker?.terminate();this.worker=null;this.rejectSweep?.(Error(message||'Sweep superseded.'));this.rejectSweep=null;this.sweepCancelled=true;this.status='cancelled';this.error=message;this.emit();
  }

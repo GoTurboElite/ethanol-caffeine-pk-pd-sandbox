@@ -1,5 +1,6 @@
 import {h,React,Fragment,bridge,controller,useSession,accepted,action,download} from './runtime.mjs';
 import {Table,Button,Panel,Disclosure,Inspector,EmptyResult} from './common.jsx';
+import {RateFirst,AssumptionReview,profileSource} from './response-review.jsx';
 import {SourceFields,Factors,Dynamics} from './dynamics.jsx';
 import {useChoice,fieldList} from './watch.jsx';
 import {Trace} from './orientation.jsx';
@@ -103,11 +104,12 @@ function State({selected:s,depth,context}){
  {s.profile.applied&&<span>{strongest?<><b>{axes[strongest]} {signed(delta(strongest))}</b> · largest numerical shift · independent scales</>:'Profile on · no change at displayed precision'}</span>}</div>
  <p>Bars show 0–100 model indices. {s.profile.applied?'Ticks mark the profile-off value at the same time. Signed changes show the profile contribution.':''} These are separate scales, without probability or clinical cut-offs.</p>
  {depth==='expert'&&<div className="q31-axis-key">Δ5 = change over the preceding five minutes, including any context changes. {earlier?'':'A full interval is unavailable. '}{s.profile.applied?'ΔP = change against the profile-off state at the selected time.':''}</div>}
+ {s.profile.applied&&<AssumptionReview context={context} selected={s}/>}
  <div className="v26-stategrid">{rows.map(([label,body,keys])=><section key={label}><h3>{label}</h3><p>{body}</p>
  {keys.map(id=><div className="v26-axis" key={id}>
  <div className="v26-between"><span>{axes[id]}</span><strong>{depth!=='expert'&&s.profile.applied&&Math.abs(delta(id))>=.005&&<small aria-label="Change with profile">{signed(delta(id))}</small>} {fmt(v[id])}</strong></div>
  <div className="v26-meter" aria-hidden="true"><div style={{width:v[id]+'%'}}/>{s.profile.applied&&<i style={{left:ref[id]+'%'}}/>}</div>
- {depth==='expert'&&<div className="q31-deltas"><span>Δ5 <b>{earlier?signed(v[id]-earlier[id]):'—'}</b></span>{s.profile.applied&&<span>ΔP <b>{signed(delta(id))}</b></span>}</div>}
+ {depth==='expert'&&<div className="q31-deltas"><span>Δ5 <b>{earlier?signed(v[id]-earlier[id]):'—'}</b> {earlier?'vs '+v15TimeLabel(s.time-5/60):''}</span>{s.profile.applied&&<span>ΔP <b>{signed(delta(id))}</b> vs off {fmt(ref[id])}</span>}</div>}
  </div>)}</section>)}</div>
  </Panel><div className="v26-between"><Go href="profile">Edit assumptions</Go><Go href="trajectory">Inspect the timeline</Go><Go href="contrast">Compare profiles</Go><Go href="dynamics">Follow two responses</Go></div></div>;
 }
@@ -192,7 +194,10 @@ export function Experience({view}){
  if(!result.summary.peakBACGdL&&!result.summary.peakCaffeineMgL&&!input.subject.initialConditions.paraxanthineCentralMg)return <Panel title="Start with a scenario"><p>Add an intake to see the response projection.</p><a href="#calculate">Open Session →</a></Panel>;
  const selected=context.at(time);
  if(!selected)return <EmptyResult/>;
- const save=()=>action(()=>download('pkpd-experience-v4.1.0.json',JSON.stringify({version:responseVersion,build:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,input,profile,experience:controller.experience,time,values:selected.values,referencePD:selected.point,adjustments:selected.adjustments,interpretation:'Exploratory indices. Individual performance and behaviour are unmeasured.'},null,2)));
+ const save=()=>action(()=>download('pkpd-experience-v5.0.0.json',JSON.stringify({version:responseVersion,build:bridge.versions.buildFingerprint,snapshot:snapshot.snapshotId,input,profile,experience:controller.experience,time,values:selected.values,
+  assumptions:{source:profileSource(profile,controller.experience),profileApplied:profile.applied,
+   reference:'Profile off at the same time and intake',profileOff:context.at(time,'neutral',true).values,
+   units:'Exploratory index 0–100',ratingUnits:'Independent ratings 0–10'},referencePD:selected.point,adjustments:selected.adjustments,interpretation:'Exploratory indices. Individual performance and behaviour are unmeasured.'},null,2)));
  return <div className="v26-workspace">
  <div className="v26-mobile-summary"><b>Exploratory · Profile {profile.applied?'on':'off'}</b><span>Hypotheses only. Cannot establish impairment or fitness.</span></div>
  <aside className="v26-side"><strong>Exploratory model</strong>
@@ -203,6 +208,6 @@ export function Experience({view}){
  {profile.applied&&<div>{Object.entries(selected.profile.context).filter(([,v])=>v!=='unknown').map(([key,v])=><div key={key} className="v26-between"><span>{words(key)}</span><b>{words(v)}</b></div>)}</div>}
  <Go href="profile">Profile and context</Go>
  <Button onClick={save}>Export state and profile</Button></aside>
- <div className="v26-main">{view==='dynamics'?<Dynamics {...{context,time}} end={horizon}/>:view==='factors'?<Factors {...{context,time}}/>:view==='trajectory'?<Trajectory {...{context,time,selected}} end={horizon} events={profile.applied?events:noEvents}/>:view==='contrast'?<Contrast {...{context,time,mode,setMode,state,selected}}/>:view==='mechanisms'?<Mechanisms selected={selected}/>:<State selected={selected} depth={depth} context={context}/>}</div>
+ <div className="v26-main"><div className="v5-reviewbar"><RateFirst/><span>Independent rating · 0–10</span></div>{view==='dynamics'?<Dynamics {...{context,time}} end={horizon}/>:view==='factors'?<Factors {...{context,time}}/>:view==='trajectory'?<Trajectory {...{context,time,selected}} end={horizon} events={profile.applied?events:noEvents}/>:view==='contrast'?<Contrast {...{context,time,mode,setMode,state,selected}}/>:view==='mechanisms'?<Mechanisms selected={selected}/>:<State selected={selected} depth={depth} context={context}/>}</div>
  </div>;
 }

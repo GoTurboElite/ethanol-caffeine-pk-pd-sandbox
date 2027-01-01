@@ -1,0 +1,141 @@
+/* v5 workspace and shared safety controls */
+.v160-app .v5-emergency {
+ color:light-dark(#80211c,#ffc3b5);
+ background:light-dark(#fff3ec,#391e22);
+ border:1px solid currentColor;
+ border-radius:5px;
+ margin:6px 0;
+ font:600 calc(13px * var(--v160-scale,1))/1.4 "Segoe UI",system-ui,sans-serif;
+}
+.v160-app .v5-emergency summary {padding:8px 12px;cursor:pointer;color:inherit;min-height:32px}
+.v160-app .v5-emergency div {padding:0 12px 12px}
+.v160-app .v5-emergency p {color:inherit;margin:4px 0 8px}
+.v160-app .v5-emergency a {color:inherit;text-decoration:underline;display:inline-flex;align-items:center;min-height:36px;margin-right:18px}
+.v160-app .v5-emergency strong{white-space:nowrap}
+.v160-app .v5-emergency summary:focus-visible {outline:3px solid currentColor;outline-offset:1px}
+
+/* Keep the time, active variable and pinned reference together across breakpoints. */
+.v160-app .pk-app .v5-entry {display:grid;align-items:center;text-align:center;min-width:215px;gap:4px}
+.v160-app[data-layout=workbench] .pk-app .v5-entry button {justify-content:center;gap:8px;font-size:1.04em}
+.v160-app .v5-entry a {display:inline-flex;align-items:center;justify-content:center;min-height:30px;font-size:.92em}
+.v160-app[data-layout=workbench] .pk-app .pk-start {border-radius:4px;border-inline-start:5px solid var(--accent)}
+.v160-app[data-layout=workbench] .pk-app .pk-empty {padding:clamp(16px,2.2vw,32px);max-width:1360px;margin:auto}
+.v160-app[data-layout=workbench] .pk-app .pk-start>div:first-child {flex:1 1 270px}
+.v160-app[data-layout=workbench] .pk-app .pk-empty-body h3 {font-size:calc(14px * var(--v160-scale));min-height:37px}
+.v160-app .v5-tag {font-size:.82em;margin-left:auto;background:var(--paper);border:1px dashed var(--accent);border-radius:3px;padding:2px 6px;color:var(--accent)}
+.v160-app .v5-example {padding:5px 12px;color:var(--accent);font-weight:600;background:var(--select);border-inline-start:4px dashed currentColor}
+.v160-app .v5-context {display:flex;align-items:center;flex-wrap:wrap;gap:4px 11px;background:var(--paper);border-block:1px solid var(--line);padding:6px 11px;overflow-wrap:anywhere}
+.v160-app .v5-context>.v5-trail,.v160-app .v5-pin {display:flex;align-items:center;gap:5px;color:var(--accent);font-weight:600}
+.v160-app .v5-context>.v5-trail {border-inline-end:1px solid var(--line);padding-right:10px}
+.v160-app .v5-context>b {font-variant-numeric:tabular-nums;font-weight:700}
+.v160-app .v5-context select {max-width:100%}
+.v160-app .v5-pin {margin-inline-start:auto;flex-wrap:wrap}
+.v160-app .v5-source {display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--mut);font-size:calc(12px * var(--v160-scale))}
+.v160-app .v5-watch-reference {flex-basis:100%}
+.v160-app .v5-watch-source {font-size:calc(12px * var(--v160-scale));color:var(--v160-muted);overflow-wrap:anywhere;margin-top:3px}
+.v160-app .pk-inspector .v5-watch-source {color:var(--mut)}
+.v160-app[data-layout=workbench] .pk-app .pk-meter .pk-at[data-origin=Example] {border-left:4px dashed var(--accent)}
+.v160-app[data-layout=workbench] .pk-app .pk-meter .pk-m-foot {overflow-wrap:anywhere}
+.v160-app[data-layout=workbench] .pk-app .pk-meter .pk-at .pk-m-foot {display:flex;gap:4px 10px}
+.v160-app[data-layout=workbench] .pk-app .v5-actions {align-items:stretch}
+.v160-app[data-layout=workbench] .pk-app .v5-actions button {justify-content:center}
+.v160-app .v5-now {align-self:center}
+.v160-app[data-layout=workbench] .pk-app.pk-focus .pk-work {grid-template-columns:minmax(0,1fr)}
+.v160-app[data-layout=workbench] .pk-focus .v5-context {box-shadow:inset 4px 0 var(--accent)}
+.v160-app[data-layout=workbench] .pk-home .v5-context {position:sticky;top:0;z-index:5}
+.v160-app .v5-assumptions {background:var(--v160-surface);border:1px solid var(--v160-line);border-inline-start:4px solid var(--v160-accent);padding:12px;border-radius:6px;min-width:0;margin-block:12px;overflow-wrap:anywhere}
+.v160-app .v5-assumptions h3 {margin:0}
+.v160-app .v5-assumptions .v26-fields {margin:10px 0}
+.v160-app .v5-assumptions select {max-width:100%;width:100%;min-width:0}
+.v160-app .v5-pair {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:.92em;gap:8px}
+.v160-app .v5-pair span {display:flex;flex-direction:column;justify-content:space-between;border-top:2px solid var(--v160-line);padding-block:5px}
+.v160-app .v5-pair span:last-child {color:var(--v160-accent);border-color:currentColor}
+.v160-app .v5-pair b {font-size:1.32em;font-variant-numeric:tabular-nums}
+.v160-app .v5-reviewbar {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;font-size:.9em}
+.v160-app .v5-rating {max-width:52ch;color:var(--v160-text)}
+.v160-dialog:has(.v5-rating)::backdrop {background:light-dark(#eef1f7,#121722)}
+.v160-app .v5-rating input,.v160-app .v5-rating select {width:100%;min-width:0}
+.v160-app .v5-rating .v26-between {border-top:1px solid var(--v160-line);padding-block:6px}
+.v160-app .v5-rating button {margin-top:8px}
+.v160-app .q31-deltas {flex-wrap:wrap}
+@media(min-width:901px){
+ .v160-app[data-layout=workbench] .pk-app .pk-work {min-height:415px;height:clamp(415px,calc(100dvh - 425px),950px)}
+ .v160-app[data-layout=workbench] .pk-app .pk-samples button {min-height:115px;padding:14px}
+ .v160-app .pk-samples .pk-icon {color:var(--accent)}
+ .v160-app .v5-emergency summary {padding-block:4px;line-height:24px;min-height:32px}
+ .v160-app .pk-app .pk-status {gap:16px}
+}
+@media(max-width:700px){
+ .v160-app[data-layout=workbench] .pk-app .pk-empty {padding:8px}
+ .v160-app .pk-app .v5-entry {width:100%}
+ .v160-app[data-layout=workbench] .pk-app .v5-actions {display:grid;grid-template-columns:1.1fr 1fr 1.22fr;gap:5px;padding:6px}
+ .v160-app[data-layout=workbench] .pk-app .v5-actions button {margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.18;padding:4px;font-size:calc(13px * var(--v160-scale))}
+ .v160-app[data-layout=workbench] .v5-actions .v5-now {grid-column:1/-1;order:2;text-align:center}
+ .v160-app .v5-context {gap:4px 8px;padding:6px 8px}
+ .v160-app .v5-context .v5-trail {padding-right:6px}
+ .v160-app .v5-pin {margin-left:0;flex-basis:100%;justify-content:space-between}
+ .v160-app .v5-example {padding:5px 8px}
+ .v160-app .v5-emergency summary {padding:9px 7px;line-height:1.45;min-height:42px}
+ .v160-app[data-layout=workbench] .pk-app .pk-meter .pk-at {flex-wrap:wrap}
+ .v160-app[data-layout=workbench] .pk-app .pk-meter .pk-at .pk-m-foot {font-size:calc(12px * var(--v160-scale))}
+ .v160-app[data-layout=workbench] .pk-app .pk-meter .pk-value {white-space:normal;overflow-wrap:anywhere}
+ .v160-app .v5-assumptions {padding:9px}
+ .v160-app .v5-pair {gap:5px}
+ .v160-app .v5-assumptions .v26-fields {display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:365px){
+ .v160-app[data-layout=workbench] .pk-app .v5-actions button .pk-icon {display:none}
+}
+@media(max-height:560px){
+ .v160-app[data-layout=workbench] .pk-home .v5-context {position:static}
+}
+
+/* The help disclosure shares the command strip, so its availability is independent of page length. */
+.v160-app .pk-tools .v5-emergency,.v160-app .v160-page-heading .v5-emergency {margin:0;max-width:100%;font-size:calc(12px * var(--v160-scale,1))}
+.v160-app .pk-tools .v5-emergency summary,.v160-app .v160-page-heading .v5-emergency summary {padding:5px 9px;min-height:28px;line-height:1.45}
+.v160-app .pk-tools .v5-emergency[open],.v160-app .v160-page-heading .v5-emergency[open] {width:100%;flex:1 1 100%}
+.v160-app .pk-tools .v5-emergency a {color:inherit;text-decoration:underline}
+.v160-app[data-layout=workbench] .pk-app .v5-actions .v5-example {align-self:center;max-width:38ch;line-height:1.25;font-size:calc(12px * var(--v160-scale));padding:4px 8px}
+.v160-app[data-layout=workbench] .pk-app .v5-actions .pk-spacer {margin-inline-start:auto}
+@media(min-width:901px){
+ .v160-app[data-layout=workbench] .pk-app .pk-work {min-height:465px;height:clamp(465px,calc(100dvh - 380px),950px)}
+}
+@media(max-width:1110px){
+ .v160-app .pk-tools .v5-emergency {order:4;flex:1 1 100%}
+ .v160-app .pk-tools .v5-emergency summary {padding-block:7px}
+}
+@media(max-width:700px){
+ .v160-app .pk-tools .v5-emergency,.v160-app .v160-page-heading .v5-emergency {flex:1 1 100%;font-size:calc(13px * var(--v160-scale,1))}
+ .v160-app .pk-tools .v5-emergency summary,.v160-app .v160-page-heading .v5-emergency summary {padding:8px;min-height:38px;display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}
+ .v160-app .pk-tools .v5-emergency summary::before,.v160-app .v160-page-heading .v5-emergency summary::before {content:'▸'}
+ .v160-app .v5-emergency[open] summary::before {transform:rotate(90deg)}
+ .v160-app[data-layout=workbench] .pk-header .pk-tools {gap:5px;padding:5px}
+ .v160-app[data-layout=workbench] .pk-app .v5-actions .v5-example {order:1;grid-column:1/-1;max-width:none;padding:3px 6px}
+ .v160-app[data-layout=workbench] .pk-app .v5-actions .pk-spacer {margin-inline-start:0}
+ .v160-app[data-layout=workbench] .pk-app:is(.pk-quick,.pk-focus) .v5-actions button[aria-pressed]:last-of-type {grid-column:span 2}
+}
+
+/* Reference labels must stay beside their own quantities, including in the narrow inspector. */
+.v160-app .v3-pins .v3-read {display:flex;flex-direction:column;align-items:flex-start;gap:2px;overflow-wrap:anywhere}
+.v160-app .v3-read small {margin-inline-start:0;display:block;padding:0 2px 2px;border-radius:0;font-variant-numeric:tabular-nums}
+.v160-app .v3-read small.q31-change {width:fit-content}
+.v160-app[data-layout=workbench] .pk-app .pk-inspector .v3-read {flex-direction:row}
+.v160-app .v5-updating {min-height:145px;display:grid;place-items:center}
+.v160-app .v5-source b {white-space:nowrap}
+.v160-app .v5-pin>span {flex:1 1 8rem}
+.v160-app .pk-meter .pk-delta {white-space:normal;line-height:1.28}
+.v160-app .pk-tools .v5-emergency summary {list-style-position:inside;margin:0}
+.v160-app .pk-tools .v5-emergency {padding:0}
+.v160-app .v5-emergency summary strong {font-weight:750}
+@media(min-width:701px){
+ .v160-app .pk-tools .v5-emergency summary {padding-block:5px}
+ .v160-app .v5-context .v5-pin {flex-wrap:nowrap}
+ .v160-app .v5-pin>span {flex:auto}
+}
+@media(max-width:700px){
+ .v160-app[data-layout=workbench] .pk-app .v5-context {font-size:calc(12px * var(--v160-scale))}
+ .v160-app[data-layout=workbench] .pk-app .pk-meter .pk-delta {font-size:.92em}
+ .v160-app .pk-tools .v5-emergency summary {margin:0}
+ .v160-app .pk-tools .v5-emergency summary::before {align-self:center}
+ .v160-app .v5-pin button {font-size:inherit}
+}

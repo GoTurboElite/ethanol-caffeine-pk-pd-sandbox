@@ -9,7 +9,8 @@ export const facets=[
  ['neuroticism','anxiety','Anxiety vulnerability'],['agreeableness','compliance','Cooperativeness']
 ];
 export function factorial(context,time){
- const cases=factors.map(mode=>context.at(time,mode));
+ const read=context.prepare(time);
+ const cases=factors.map(mode=>read(mode));
  const contrast=v=>v[3]-v[2]-v[1]+v[0];
  return Object.entries(axes).map(([id,label])=>{
   const raw=cases.map(s=>{
@@ -25,24 +26,25 @@ export function factorial(context,time){
 // Includes the supplied value even for asymmetric clipping near 0 and 100.
 export function sensitivity(context,time,width){
  if(!Number.isFinite(width)||width<0||width>100)throw Error('Choose a range from 0 to 100.');
- const {ctx,input,result,profile,events}=context;
- const p=structuredClone(profile);
- if(!p.applied)throw Error('Enable the profile to vary entered traits.');
+ const {profile}=context;
+ if(!profile.applied)throw Error('Enable the profile to vary entered traits.');
+ const traits=structuredClone(profile.traits);
  const levels=facets.flatMap(([group,key,label])=>{
-  const v=p.traits.bigFiveFacets[group]?.[key];
+  const v=traits.bigFiveFacets[group]?.[key];
   return Number.isFinite(v)?[{group,key,label,grid:[...new Set([Math.max(0,v-width),v,Math.min(100,v+width)])]}]:[];
  });
  if(!levels.length)throw Error('Enter at least one of the six quick traits in Profile.');
- const ref=context.at(time,'neutral').values,base=context.at(time).values;
+ const read=context.prepare(time);
+ const ref=read('neutral').values,base=read().values;
  const rows=Object.keys(axes).map(id=>({id,label:axes[id],base:base[id],min:Infinity,max:-Infinity,reference:ref[id]}));
  let count=0;
  function visit(i){
   if(i<levels.length){
    const {group,key,grid}=levels[i];
-   for(const v of grid){p.traits.bigFiveFacets[group][key]=v;visit(i+1);}
+   for(const v of grid){traits.bigFiveFacets[group][key]=v;visit(i+1);}
    return;
   }
-  const y=responseContext(ctx.core,input,result,p,events).at(time,'profile',true).values;
+  const y=read('profile',true,traits).values;
   for(const row of rows){row.min=Math.min(row.min,y[row.id]);row.max=Math.max(row.max,y[row.id]);}
   count++;
  }

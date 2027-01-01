@@ -1,0 +1,31 @@
+.q31-form .v5-clock-choice label {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ min-height:44px;
+ cursor:pointer;
+}
+.q31-form .v5-clock-choice input[type=radio] {
+ min-height:24px;
+ width:24px;
+ flex:none;
+ cursor:pointer;
+}
+.v5-clock-preview {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+ gap:6px;
+ font-size:.92em;
+ font-variant-numeric:tabular-nums;
+}
+.v5-clock-preview span {
+ background:var(--v160-soft);
+ padding:8px;
+ border-inline-start:3px solid var(--v160-line);
+}
+.v5-clock-preview span+span {border-inline-start-color:var(--v160-accent)}
+.v5-clock-preview b {display:block}
+.q31-form .v5-sample-fields {
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));
+}
+.q31-form .q31-ago .q31-options {align-items:stretch}

@@ -5,7 +5,7 @@ import {bacText,bacUnit} from './units.mjs';
 import {v15CurveSVG} from './report.mjs';
 import {IntakeDialog} from './editors.jsx';
 import {ScheduleAnalysis} from './schedule-analysis.jsx';
-import {planSeries} from '../science/schedule.mjs';
+import {planSeries,applySeries} from '../science/schedule.mjs';
 import {v15Stable,v15Clone} from '../session/core.mjs';
 function Calendar({state}){
  const p=state.presentation;
@@ -25,7 +25,7 @@ function EventEditor({state}){
  const [editing,setEditing]=React.useState(null);
  const [copies,setCopies]=React.useState('2'),[plan,setPlan]=React.useState(null);
  const review=operation=>action(()=>{const p=planSeries(d,selected,operation,Number(copies),v15Finite(shift,'Offset minutes')/60);const valid=bridge.validate(p.next);if(valid.status!=='valid')throw Error('The proposed schedule exceeds the validated event or time bounds.');setPlan(p);});
- const commit=()=>action(()=>{const frame=controller.capture();if(!plan||v15Stable(frame.document.mainScenario)!==plan.sourceKey)throw Error('The schedule changed. Review the operation again.');frame.document.mainScenario=plan.next;controller.restore(frame,'Applied reviewed '+plan.operation,true,false,true);setPlan(null);});
+ const commit=()=>action(()=>{const frame=applySeries(controller.capture(),plan);controller.restore(frame,'Applied reviewed '+plan.operation,true,false,true);setPlan(null);});
  const items=[...d.doseEvents.map(e=>({type:'dose',key:'dose:'+e.id,event:e})),...(d.subject.mealEvents??[]).map(e=>({type:'meal',key:'meal:'+e.id,event:e}))].sort((a,b)=>a.event.startTimeH-b.event.startTimeH);
  const keys=items.map(x=>x.key).join('|');
  React.useEffect(()=>setSelected(old=>old.filter(k=>items.some(x=>x.key===k))),[keys]);

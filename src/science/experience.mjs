@@ -100,16 +100,12 @@ export function responseContext(core,input,result,profile,events=[],transform=nu
  const baseAlertness=100*subject.baselineAlertnessIndex;
  const baseControl=core.So((75+.25*(baseAlertness-50))*subject.perceivedControlCalibration);
  const cache=new Map();
- function at(t,mode='profile',compact=false){
+ // One selected PK state can support the entire factorial or trait grid.
+ // Keep full decompositions and changing trait combinations out of the cache.
+ function prepare(t){
   const selection=selectedState(ctx,t);if(!selection)return null;
   const p=transform?transform(selection.state,t):selection.state;
   const active=profileAt(profile,events,t);
-  const key=mode+'|'+JSON.stringify(active.context);
-  if(!cache.has(key)){
-   const q=mode==='profile'?active:alternative(core,active,mode);
-   cache.set(key,{profile:q,basis:core.KZ(q),resolution:core.qZ(q)});
-  }
-  const spec=cache.get(key);
   // Smooth the legacy switch for traces below one percent of reference EC50.
   const gate=x=>{const u=Math.max(0,Math.min(1,x));return u*u*(3-2*u);};
   const ethanol=gate(p.bacGdL/Math.max(1e-12,.01*input.constants.ethanolEC50GdL));
@@ -125,22 +121,33 @@ export function responseContext(core,input,result,profile,events=[],transform=nu
   const projected={...p,ethanolStimulationIndex:stim,ethanolSedationIndex:sed,caffeineAlertnessIndex:caf,
    combinedAlertnessIndex:Math.max(0,(alertness-baseAlertness)/100),perceivedControlIndex:control,
    mismatchIndex:clamp(imp*(alertness/100+control)/2)};
-  const raw=core.JZ(projected,result,subject,spec.profile,spec.basis,spec.resolution,compact);
-  const values={...raw.axisValues};
-  const adjustments={};
-  function adjust(k,value){adjustments[k]=value-values[k];values[k]=value;}
   const drive=Math.max(imp,sed,stim,caf);
-  const appliedControl=drive>.001?values.perceivedControl:100*control;
-  adjust('perceivedControl',100*control+gate((drive-.001)/.001)*(appliedControl-100*control));
-  // These constructs explicitly refer to ethanol. A caffeine-only profile
-  // cannot create either alcohol-linked mismatch or pressure to keep drinking.
-  for(const k of ['confidencePerformanceMismatch','continuationPressure','stoppingRuleResistance'])adjust(k,values[k]*ethanol);
-  if(compact)return {time:t,values};
-  return {time:t,values,adjustments,point:p,profile:spec.profile,resolution:spec.resolution.resolution,
-   decomposition:raw.axisDecomposition,phase:raw.phaseId,alertness,baseAlertness,baseControl,
-   ethanolPresent:ethanol>0,exposed:exposure>0};
+  return function read(mode='profile',compact=false,traits=null){
+   const key=traits?null:mode+'|'+JSON.stringify(active.context);
+   let spec=key&&cache.get(key);
+   if(!spec){
+    const source=traits?{...active,traits}:active;
+    const q=mode==='profile'?source:alternative(core,source,mode);
+    spec={profile:q,basis:core.KZ(q),resolution:core.qZ(q)};
+    if(key)cache.set(key,spec);
+   }
+   const raw=core.JZ(projected,result,subject,spec.profile,spec.basis,spec.resolution,compact);
+   const values={...raw.axisValues};
+   const adjustments={};
+   function adjust(k,value){adjustments[k]=value-values[k];values[k]=value;}
+   const appliedControl=drive>.001?values.perceivedControl:100*control;
+   adjust('perceivedControl',100*control+gate((drive-.001)/.001)*(appliedControl-100*control));
+   // These constructs explicitly refer to ethanol. A caffeine-only profile
+   // cannot create either alcohol-linked mismatch or pressure to keep drinking.
+   for(const k of ['confidencePerformanceMismatch','continuationPressure','stoppingRuleResistance'])adjust(k,values[k]*ethanol);
+   if(compact)return {time:t,values};
+   return {time:t,values,adjustments,point:p,profile:spec.profile,resolution:spec.resolution.resolution,
+    decomposition:raw.axisDecomposition,phase:raw.phaseId,alertness,baseAlertness,baseControl,
+    ethanolPresent:ethanol>0,exposed:exposure>0};
+  };
  }
- return {at,ctx,profile,events,input,result};
+ const at=(t,mode,compact)=>prepare(t)?.(mode,compact)??null;
+ return {at,prepare,ctx,profile,events,input,result};
 }
 
 // Anchor samples to the session clock. Search local extrema before reducing the plot.
@@ -154,8 +161,16 @@ export function responseSeries(context,end,events,mode='profile',fields=Object.k
  for(const e of events)for(const t of [e.timeH,e.timeH+e.durationH])if(t>=0&&t<=end){
   times.add(t);if(t>0)times.add(Math.max(0,t-1e-7));
  }
- const read=t=>context.at(t,mode,true);
- const grid=[...times].sort((a,b)=>a-b).map(read).filter(Boolean);
+ const grid=[...times].sort((a,b)=>a-b).map(t=>context.at(t,mode,true)).filter(Boolean);
+ // Several axes can peak in the same interval. Reuse an exact refinement
+ // time within this call, with an explicit cap for very long trajectories.
+ const refinements=new Map();
+ function read(t){
+  if(refinements.has(t))return refinements.get(t);
+  const value=context.at(t,mode,true);
+  if(refinements.size<2048)refinements.set(t,value);
+  return value;
+ }
  const extra=new Map();
  for(const key of fields){
   let best=grid.reduce((a,b)=>a.values[key]>=b.values[key]?a:b);

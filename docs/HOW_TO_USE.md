@@ -1,6 +1,10 @@
-# How to use v4.1.0
+# How to use v5.0.0
 
 This is the portable copy of the instructions included in How to use inside the application. The guide level can be selected independently of the interface detail level.
+
+## New in 5.0
+
+Review the amounts and timing of any example before using the clock. Focus plot isolates one measurement at every scientific depth. Saved sessions restore the selected traces, time window and scale. The linked plots support fixed scales and a chooser for overlapping intakes. Rate before reveal stores a separate rating, and Experience can compare an assumption with the same scenario after removing one facet.
 
 ## New in 4.1
 
@@ -228,7 +232,23 @@ Expected result. The same scenario and time remain selected. The browser remembe
 
 Check. The layout choice is independent of Quick check, Detailed and Expert. Use Appearance on the menu bar, Menu on a phone, or Settings in Classical HTML to preview colours.
 
-#### 2. Inspect time
+#### 2. Use Focus plot
+
+Action. After logging or loading a drink, choose Focus plot and select one measure. Restore panes brings back the standard workspace.
+
+Expected result. The same time and scientific depth stay selected.
+
+Check. Focus plot is temporary. Settings → Reading controls optional help panels.
+
+#### 3. Convert an example
+
+Action. Choose Check now. Review the intake and enter when it began. Use Drink log to correct amounts.
+
+Expected result. The clock shows elapsed time from the first intake. The earlier example reading used a simulated time.
+
+Check. Treat changes of time basis separately from changes in concentration.
+
+#### 4. Inspect time
 
 Action. Choose a sample, then move the slider underneath the two plots. The arrow keys step by one minute.
 
@@ -256,7 +276,7 @@ Check. Use Schedule to review linked records. Edits and navigation away from Ses
 
 #### 3. Read a simulation
 
-Action. Choose a sample drink in Simulate an intake or pause the clock and move the time cursor.
+Action. Choose a sample in Explore an example, or pause the clock and move the time cursor.
 
 Expected result. Simulation displays elapsed time from the scenario start. The arrow shows the local direction of change.
 
@@ -730,6 +750,32 @@ Expected result. Matches committed inputs identifies a result whose full capture
 
 Check. Changing a local fit or sampling configuration flags the displayed result for recomputation. Dataset references are compact display checksums; full source keys remain in scientific result exports.
 
+### Keep the measurement in view
+
+#### 1. Select an intake
+
+Action. Use a numbered intake marker or open Drink log. If entries overlap, choose one from the time-ordered list.
+
+Expected result. Edit changes the selected entry. You can Undo a move.
+
+Check. Use the list to select entries with identical times.
+
+#### 2. Change the window
+
+Action. Zoom with Fixed scales to preserve height. Choose Fit visible range for a closer look.
+
+Expected result. The selected number is independent of the vertical scale.
+
+Check. The scale limits for blood alcohol and caffeine have different units.
+
+#### 3. Rate before reveal
+
+Action. From the Session toolbar open Rate before reveal. Check the scenario and time, select a source and save your rating.
+
+Expected result. Saved ratings are shown on their own 0–10 scale. The illustrative model uses 0–100 indices.
+
+Check. These scales cannot be compared by subtraction.
+
 ### Calendar and schedule operations
 
 #### 1. Choose the calendar anchor
@@ -1157,6 +1203,32 @@ Action. Open Research. Read the dataset reference, role allocation, model profil
 Expected result. Matches committed inputs identifies a result whose full captured input key matches. Previous inputs and imported archives require recomputation.
 
 Check. Changing a local fit or sampling configuration flags the displayed result for recomputation. Dataset references are compact display checksums; full source keys remain in scientific result exports.
+
+### Resume an investigation
+
+#### 1. Reopen the same curve
+
+Action. Select Responses and a measure. Save a session. Load it and return to Session at Detailed or Expert depth.
+
+Expected result. The saved time, selected curve, window and scale return. The clock stays paused.
+
+Check. Pins and temporary Focus stay in the open workspace.
+
+#### 2. Identify the reference
+
+Action. Use Pin, advance the cursor and read the reference time beside each difference. Align time after editing inputs.
+
+Expected result. A mixed comparison identifies changes to time and inputs together.
+
+Check. The five-minute change uses a separate reference.
+
+#### 3. Check a trait assumption
+
+Action. Enable a profile in Experience. Open State and choose the response index and a trait to omit.
+
+Expected result. The paired display holds the time and intake fixed. The saved profile stays unchanged.
+
+Check. Index changes describe model sensitivity. They cannot establish a personality trait.
 
 ### Define the calculation contract
 

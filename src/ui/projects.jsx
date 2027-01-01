@@ -8,10 +8,10 @@ export function V15Projects(){
   if(file.size>V15_MAX_PROJECT_BYTES){announce('Session files are limited to 8 MiB.','error');return;}
   await action(async()=>controller.importText(await file.text()),'Session imported and validated.');
  };
- const exportSession=()=>action(()=>download('pkpd-session-v4.1.0.json',JSON.stringify(controller.project(includeHistory),null,2)),'Session JSON prepared for download.');
+ const exportSession=()=>action(()=>download('pkpd-session-v5.0.0.json',JSON.stringify(controller.project(includeHistory),null,2)),'Session JSON prepared for download.');
  return <div className="v15-stack">
   <Panel title="Portable session documents" kicker="Saved states and recovery">
-   <p>A session document contains the committed scenario, comparison state, absolute anchor, time zone, analysis markers and optional bounded editing history. Existing 0.8.2 scenario JSON files can also be imported.</p>
+   <p>A session document contains the committed scenario, comparison state, absolute anchor, time zone, analysis markers and optional bounded editing history. The Workbench remembers the active plot family, measure, window and scale. The clock stays paused on load. Pins and Focus stay local to the current session. Existing 0.8.2 scenario JSON files can also be imported.</p>
    <div className="v15-actions"><Button primary disabled={!controller.canSave()} onClick={exportSession}>Export session JSON</Button><Button onClick={()=>fileRef.current.click()}>Import session or legacy scenario</Button><label className="v15-checkbox"><input type="checkbox" checked={includeHistory} onChange={e=>setIncludeHistory(e.target.checked)}/>Include editing history</label><input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={imported}/></div>
    {!controller.canSave()&&<p>Finish or correct incomplete inputs before saving or exporting the current session.</p>}
   </Panel>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.0 - 2027-01-01
+
+Quick check separates a simulated example from a reviewed intake and the live clock. Urgent UK guidance is accessible before data entry. Focus plot works on phones and desktops at every scientific depth. Saved sessions preserve plot selection and scale. The linked timeline groups overlapping events for keyboard and touch selection.
+
+The inspector and plotted measure share one selection. Local references distinguish time changes, pinned comparisons and assumptions. Experience supports a rating before revealing the model, plus fixed-time comparisons with a whole profile or one trait omitted.
+
+Calibration, paired uncertainty and trait sensitivity reuse repeated computations. The inspection cursor skips project history snapshots. The reference kinetics, constants and default response model are unchanged. Version 4.1 remains available as an archived standalone build.
+
 ## 3.0.0 - 2026-12-25
 
 Select up to six Watch variables in Detailed or Expert. Pin a state and use Align time after an edit. Open Exposure to frame the active BAC or caffeine interval. Experience → Factors separates profile contributions from bounds and tests trait ranges. Dynamics compares the reference with an optional lagged response. Research → Model lab checks a parallel gastric model against the reference and two studies. These comparisons remain exploratory.

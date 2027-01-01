@@ -1,6 +1,16 @@
-# Ethanol + Caffeine PK/PD Sandbox 4.1.0
+# Ethanol + Caffeine PK/PD Sandbox 5.0.0
 
-## v4.1 Navigation and appearance
+## v5.0 Workspace and calculation changes
+
+Choose **Log a drink** to review your own intake. Example sessions start in simulated time. **Check now** asks you to map the example to your own timing. The UK emergency route is available before entering data.
+
+Choose **Focus plot** to keep one measure visible at any scientific depth. **Restore panes** brings back the standard workspace. Saved sessions reopen the selected traces, time window and scale. The clock stays paused on load. Pins belong to the current session.
+
+In **Experience**, inspect a response with the profile off or omit an individual facet at the same time and exposure. Use **Rate before reveal** to record a separate rating. The illustrative response indices cannot establish personal impairment, behaviour or fitness.
+
+[Version 5 design, compatibility and verification](docs/V5.0-DESIGN.md)
+
+## Navigation and appearance
 
 Use the two title-bar buttons to change layouts. Both stay visible on a phone. A tick marks the current layout. The selected time and session remain available across layouts.
 
@@ -10,7 +20,7 @@ Open Appearance from the Workbench menu bar, Menu on a phone, or Settings in Cla
 
 ## Workbench and Classical HTML
 
-[Open Workbench](https://pkpd.goturbo.one/?layout=workbench) · [Open Classical HTML](https://pkpd.goturbo.one/?layout=classic) · [Standalone v4.1.0](public/standalone-v4.1.0.html) · [Layout and scope](docs/V4.0-DESIGN.md)
+[Open Workbench](https://pkpd.goturbo.one/?layout=workbench) · [Open Classical HTML](https://pkpd.goturbo.one/?layout=classic) · [Standalone v5.0.0](public/standalone-v5.0.0.html) · [Layout and scope](docs/V4.0-DESIGN.md)
 
 Workbench opens with Quick check for new visitors. Log a drink starts a clock review. Sample drinks start a simulation. The time display identifies which is active. Pinned readings and the cursor share the accepted calculation across both interfaces. Changing layout requires no session export.
 
@@ -93,11 +103,11 @@ Help provides action/result/check walkthroughs at Default, Detailed and Expert l
 
 ## Reproducibility and compatibility
 
-Application 4.1.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
+Application 5.0.0 uses reference profile reference-1.60, PK engine 0.4.4, constants 0.3.0, scenario schema 0.8.2, session 1.4.0, scientific document 1.3.0, scientific workbench 1.2.0 and validation revision 1.0.1. The evidence revision is 2026-12-13.1. The evaluation dataset catalogue remains 2026-11-02.1. The optional response layer is versioned independently as experience-1.0.
 
 Session wrapper 1.0.0 and legacy scenarios remain importable. Earlier documents receive empty scientific defaults while retaining their scenario. Wrapper 1.1.0 preserves observations, fitting/sampling configuration, applied calibration records and the latest three captured scientific result archives. Imported result archives require recomputation before application. Scientific edits use the existing bounded history; update recovery and named states include them. Frozen reports include captured scientific summaries and provenance, with additional source records at Expert depth.
 
-Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v4.1.0.html supports offline use. Archived standalone releases remain available.
+Browser storage is origin-specific. Export and import session JSON to move data between the official hostname and the retained alias. The self-contained standalone-v5.0.0.html supports offline use. Archived standalone releases remain available.
 
 ## Development and tests
 

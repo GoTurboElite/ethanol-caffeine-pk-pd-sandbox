@@ -1,7 +1,7 @@
 import {h,React,Fragment,bridge,controller,accepted,action} from './runtime.mjs';
 import {ClockDialog} from './clock-dialog.jsx';
 import {v15TimeLabel,v15FormatInstant,v15Number,v15ChartSamples} from '../session/core.mjs';
-import {HOUR,clockKey,elapsed,changeLabel,nextLandmarks} from './session-clock.mjs';
+import {HOUR,clockContext,clockKey,elapsed,changeLabel,nextLandmarks} from './session-clock.mjs';
 import {mechanismContext,selectedState} from '../science/mechanism.mjs';
 import {bacUnit,bacValue,bacText,caffeineText} from './units.mjs';
 
@@ -16,11 +16,7 @@ export function DepthChoice({depth}){
  {modes.map(([id,label,help])=><option key={id} value={id} title={help}>{label}</option>)}</select></label>;
 }
 function Safety({empty=false}){
- return <div className="q31-safety">
- {!empty&&<span><b>Estimate only.</b> Blood alcohol can be much higher. Do not use this to decide whether to drive or drink more.</span>}
- <details><summary>Suspect alcohol poisoning? Call 999 in the UK</summary>
- <p>Get emergency help immediately for unconsciousness, a seizure or slow or irregular breathing. Stay with the person and follow the call handler’s instructions. Outside the UK, call your local emergency number. <a href="https://www.nhs.uk/conditions/alcohol-poisoning/" rel="noreferrer" target="_blank">NHS guidance ↗</a></p>
- <a href="tel:999">Call 999 (UK)</a></details></div>;
+ return empty?null:<div className="q31-safety"><span><b>Estimate only.</b> Blood alcohol can be much higher. Do not use this to decide whether to drive or drink more.</span></div>;
 }
 const number=v=>v15Number(v,3);
 const signed=(v,d=3)=>Math.abs(v)<.5*10**(-d)?'0':(v>0?'+':'')+v15Number(v,d);
@@ -64,7 +60,7 @@ export function SessionReadout({state,Trace,renderDesk,desk}){
  function stop(reason=''){track(null);notice(reason);}
  function inspect(t){stop();action(()=>controller.inspect(t));}
  React.useEffect(()=>{if(renderDesk&&!desk&&clock)stop();},[desk,!!renderDesk]);
- function confirm(identity,t){open(null);notice('');track({key:identity,time:t,ready:false});}
+ function confirm(identity,t,transition=''){open(null);notice(transition);track({key:identity,time:t,ready:false});}
  React.useEffect(()=>{
   if(!clock)return;
   if(!matches||(!current&&clock.ready)){stop('Inputs changed. Check the times again.');return;}
@@ -91,9 +87,10 @@ export function SessionReadout({state,Trace,renderDesk,desk}){
   const id=requestAnimationFrame(()=>{const el=ref.current;if(el&&(el.getBoundingClientRect().top<0||el.getBoundingClientRect().bottom>window.innerHeight-64)&&!document.querySelector('dialog[open],[aria-modal=true]')&&!document.activeElement?.matches('input,textarea,select'))el.scrollIntoView({block:'start',behavior:'instant'});});
   return ()=>cancelAnimationFrame(id);
  },[current,has]);
+ const timing=clockContext(state,time,active);
  const controls=modal&&<ClockDialog add={modal==='add'} onClose={()=>open(null)} onConfirm={confirm}/>;
  const log=<button type="button" className="q31-log-button" disabled={!current||!controller.canSave()} onClick={()=>open('add')}>＋ Log a drink</button>;
- if(renderDesk)return <>{renderDesk({input,time,result,horizon,current,snapshot,selection,ctx,p,has,active,open,stop,inspect,message,safety:<Safety empty={!has||!current}/>})}{controls}</>;
+ if(renderDesk)return <>{renderDesk({input,time,result,horizon,current,snapshot,selection,ctx,p,has,active,timing,open,stop,inspect,message,safety:<Safety empty={!has||!current}/>})}{controls}</>;
  if(!current||!selection)return <section className="q31-wait" role="status"><b>Estimate paused</b> · Complete the inputs and recalculate before checking the time.<Safety empty/>{controls}</section>;
  if(!has)return <section className="q31-empty" aria-label="Start a clock check">
  <div><b>{quick?'Blood alcohol (BAC)':'Start a timed session'}</b><span>{quick?'Log what you drank and when.':expert?'Inspect an event, then pin quantities to compare.':'Follow how absorption and clearance change the curves.'}</span></div>
@@ -105,14 +102,14 @@ export function SessionReadout({state,Trace,renderDesk,desk}){
  const future=input.doseEvents.filter(d=>d.startTimeH>time+1e-8).length;
  return <section className={'v26-quick q31-card'+(active?' live':'')} aria-label="Session time course" ref={ref}>
  <div className="q31-top q31-clock"><div className="q31-label" role="status">
- <strong>{active?'◷ Now':'◇ Simulation'}</strong>
+ <strong>{active?'◷ Now':timing.example?'◇ Example · Simulation':timing.source==='Recorded'?'◇ Recorded · Simulation':'◇ Simulation'}</strong>
  <b>{active?v15FormatInstant(at,p.scenarioTimeZone):v15TimeLabel(time)}</b>
- {!quick&&active&&<small>{v15TimeLabel(time)}</small>}
+ <small>{timing.elapsed}</small>
  </div>
  <div className="q31-actions">{active?<button type="button" onClick={()=>stop('Clock paused. The selected time is fixed.')}>Pause clock</button>:
  <button type="button" className="q31-primary" disabled={!controller.canSave()} onClick={()=>open('check')}>Check now</button>}{log}</div></div>
  {message&&<div role="status">{message}</div>}
- {!active&&quick&&<div className="q31-hint">Selected time after session start. Check your entries to use the clock.</div>}
+ {!active&&quick&&<div className="q31-hint">{timing.example?'Example only. Confirm your amounts and times to use the clock.':'Selected time after session start. Check your entries to use the clock.'}</div>}
  <div className="q31-readings">
  {eth&&<Reading alcohol {...{ctx,p,time,samples,selection,Trace,inspect}} end={horizon} peak={s.peakBACGdL} peakTime={s.timeOfPeakBACH}/>}
  {caf&&<Reading {...{ctx,p,time,samples,selection,Trace,inspect}} end={horizon} peak={s.peakCaffeineMgL} peakTime={s.timeOfPeakCaffeineH}/>}

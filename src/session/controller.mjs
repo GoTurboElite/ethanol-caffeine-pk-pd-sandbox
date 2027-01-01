@@ -1,13 +1,17 @@
 import {V15_VERSION,V15_PROJECT_SCHEMA,V15_PROJECT_SCHEMA_VERSION,V15_MAX_PROJECT_BYTES,V15History,v15Clone,v15Stable,v15SafeParse,v15Id,v15NormalizeMarkers,v15ValidateZone,v15HistoryLabel,v15ShiftFrame,v15Reanchor} from './core.mjs';
 import {V15Storage} from './storage.mjs';
 import {emptyScience,validateScience} from '../science/schema.mjs';
-import {acceptedState,portableInspection} from './accepted.mjs';
+import {acceptedHorizon,portableInspection} from './accepted.mjs';
 import {validateExperience} from '../science/experience.mjs';
 import {validateExperiment} from './experiment.mjs';
+import {portableWorkspace} from './workspace.mjs';
+import {intakeOrigin} from './intake-origin.mjs';
+const cursorMove=Symbol('inspection cursor');
 export const V15_TIME_FIELDS=['scenarioAnchorInstant','scenarioTimeZone','timeDisplayMode','timeReferenceBasis','selectedTimeH','selectedTimeProvenance','selectedLandmarkId','followNow'];
 export class V15Controller {
  constructor(bridge,environment=globalThis){
   this.bridge=bridge;this.env=environment;this.store=bridge.store;this.storage=new V15Storage(environment);
+  this.workspace=portableWorkspace();this.projectRevision=0;
   this.markers=[];this.listeners=new Set();this.revision=0;this.suppress=0;this.timer=null;this.writeSerial=0;this.writeChain=Promise.resolve();
   this.importedHistory=[];this.projects=[];this.recovery=null;this.recoveryEnabled=false;this.storageStatus='opening';this.message='';this.comparison=null;this.comparisonKey=null;this.comparisonSerial=0;
   this.experience=validateExperience();this.scienceDocument=emptyScience();this.experiment=null;this.history=new V15History(this.capture());this.installHistory();this.ready=this.initialise();
@@ -17,12 +21,15 @@ export class V15Controller {
  emit(){this.revision++;for(const fn of this.listeners)fn();}
  capture(){
   const s=this.store.state,p={};for(const key of V15_TIME_FIELDS)p[key]=s.presentation[key]??null;
+  Object.assign(p,intakeOrigin(s.presentation,s.document.mainScenario.doseEvents));
   return {document:v15Clone(s.document),presentation:p,markers:v15Clone(this.markers),experience:v15Clone(this.experience),science:v15Clone(this.scienceDocument),experiment:v15Clone(this.experiment)};
  }
  installHistory(){
   const store=this.store,originalField=store.field.bind(store),originalTransaction=store.transaction.bind(store);
-  store.field=(name,update)=>{
-   const track=!this.suppress&&!store.depth,before=track?this.capture():null;
+  // Inspection moves only the playback cursor. Avoid cloning and serialising
+  // the full project twice on each pointer event. Calendar edits still use history.
+  store.field=(name,update,origin)=>{
+   const track=origin!==cursorMove&&!this.suppress&&!store.depth,before=track?this.capture():null;
    const answer=originalField(name,update);
    if(track){
     const after=this.capture(),documentChanged=v15Stable(before.document)!==v15Stable(after.document),
@@ -69,6 +76,7 @@ export class V15Controller {
    if(this.bridge.resolveProfile)this.bridge.resolveProfile(profile);
   }
   if(!frame.presentation||!Number.isFinite(Date.parse(frame.presentation.scenarioAnchorInstant)))throw Error('The session requires a valid absolute calendar anchor.');
+  Object.assign(frame.presentation,intakeOrigin(frame.presentation,frame.document.mainScenario.doseEvents));
   v15ValidateZone(frame.presentation.scenarioTimeZone);
   if(!Number.isFinite(frame.presentation.selectedTimeH)||frame.presentation.selectedTimeH<0||(!allowInvalid&&frame.presentation.selectedTimeH>inspectionHorizon))throw Error('The inspection time must be inside the scenario horizon.');
   frame.markers=v15NormalizeMarkers(frame.markers??[]);
@@ -79,7 +87,7 @@ export class V15Controller {
   return frame;
  }
  restore(frame,label='Restored session',record=true,allowInvalid=false,atomic=false){
-  const safe=this.validateFrame(v15Clone(frame),allowInvalid,Math.max(frame.document.mainScenario.subject.simulationDurationH,acceptedState(this.store.state,this.bridge.snapshot?.()).horizon));
+  const safe=this.validateFrame(v15Clone(frame),allowInvalid,Math.max(frame.document.mainScenario.subject.simulationDurationH,acceptedHorizon(this.store.state,this.bridge.snapshot?.())));
   this.suppress++;
   try{
    this.markers=safe.markers;this.experience=safe.experience;
@@ -115,9 +123,9 @@ export class V15Controller {
  }
  removeMarker(id){const next=this.capture();next.markers=next.markers.filter(m=>m.id!==id);this.restore(next,'Removed analysis marker');}
  inspect(timeH){
-  const end=acceptedState(this.store.state,this.bridge.snapshot?.()).horizon;
+  const end=acceptedHorizon(this.store.state,this.bridge.snapshot?.());
   if(!Number.isFinite(timeH)||timeH<0||timeH>end)throw Error('The requested time is outside the accepted calculation horizon (0 to '+end+' h).');
-  this.store.field('settings',{...this.store.state.presentation,selectedTimeH:timeH,selectedTimeProvenance:'manual',selectedLandmarkId:null,followNow:false});
+  this.store.field('settings',{...this.store.state.presentation,selectedTimeH:timeH,selectedTimeProvenance:'manual',selectedLandmarkId:null,followNow:false},cursorMove);
  }
  setDetailMode(mode){
   if(!['default','detailed','expert'].includes(mode))return;
@@ -129,9 +137,11 @@ export class V15Controller {
  project(includeHistory=true){
   if(!this.canSave())throw Error('Finish or correct the current input before saving or exporting a session.');
   const frame=this.validateFrame(portableInspection(this.capture()));
-  const entries=this.history.entries.map(e=>({label:e.label,at:e.at,frame:portableInspection(v15Clone(e.frame))}));entries[this.history.index].frame=v15Clone(frame);
+  const entries=includeHistory?this.history.entries.map((e,i)=>({
+   label:e.label,at:e.at,frame:i===this.history.index?v15Clone(frame):portableInspection(v15Clone(e.frame))
+  })):undefined;
   const project={schema:V15_PROJECT_SCHEMA,schemaVersion:V15_PROJECT_SCHEMA_VERSION,appVersion:V15_VERSION,scenarioSchemaVersion:'0.8.2',
-   versions:{...this.bridge.versions},exportedAt:new Date().toISOString(),frame,
+   versions:{...this.bridge.versions},exportedAt:new Date().toISOString(),frame,workspace:portableWorkspace(this.workspace),
    history:includeHistory?{index:this.history.index,entries}:undefined,importedHistory:includeHistory?this.importedHistory:undefined,scienceResults:this.scienceRuntime?.exportRecords()??[]};
   if(new TextEncoder().encode(JSON.stringify(project)).byteLength>V15_MAX_PROJECT_BYTES)throw Error('This session exceeds 8 MiB. Export without editing history or reduce the observation/result archive.');
   return project;
@@ -158,6 +168,8 @@ export class V15Controller {
   const records=value?.schema===V15_PROJECT_SCHEMA?(value.scienceResults??[]):[];
   if(!Array.isArray(records)||records.length>5||records.some(r=>!r||!['fit','evaluate','uncertainty','benchmarks','convergence'].includes(r.kind)||typeof r.sourceKey!=='string'||r.sourceKey.length>300000||JSON.stringify(r).length>600000))throw Error('Scientific result archive is invalid or exceeds its size limit.');
   this.restore(frame,label);
+  this.workspace=portableWorkspace(value?.schema===V15_PROJECT_SCHEMA?value.workspace:null);
+  this.projectRevision++;
   this.scienceRuntime?.importRecords(records);
   this.experimentRuntime?.invalidateRestoration();
   this.importedHistory=archive;this.emit();

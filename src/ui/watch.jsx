@@ -1,6 +1,8 @@
 import {h,React,Fragment,controller,bridge,accepted,action} from './runtime.mjs';
-import {axes,responseContext} from '../science/experience.mjs';
-import {v15TimeLabel,v15Stable,v15Number} from '../session/core.mjs';
+import {axes,responseContext,words} from '../science/experience.mjs';
+import {v15TimeLabel,v15Number} from '../session/core.mjs';
+import {makePin,pinChanges} from './workspace-state.mjs';
+import {profileSource} from './response-review.jsx';
 import {scenarioDifferences} from '../session/differences.mjs';
 import {bacValue,bacUnit} from './units.mjs';
 
@@ -20,11 +22,16 @@ export function Watch({state,pins,embedded=false}){
  const local=React.useState(null),[pin,setPin]=pins??local,[config,configure]=React.useState(false);
  const ctx=React.useMemo(()=>result&&current?responseContext(bridge.scienceCore,input,result,profile,events):null,[input,result,current,profile,events]);
  const differences=React.useMemo(()=>pin?scenarioDifferences(pin.input,input,bridge.parameters):[],[pin,input]);
- const altered=pin&&pin.profileKey!==v15Stable([profile,events]);
- const s=ctx?.at(time);
+ const changes=React.useMemo(()=>pin&&input?pinChanges(pin,time,input,profile,events):null,[pin,time,input,profile,events]);
+ const altered=changes?.assumptions;
+ const read=p.detailMode!=='default'&&ctx?.prepare(time);
+ const s=read&&read('profile');
  if(!s||p.detailMode==='default'||(!input.doseEvents.length&&!result.summary.peakBACGdL&&!result.summary.peakCaffeineMgL))return null;
  const values={...s.values,bac:s.point.bacGdL,caffeine:s.point.caffeineMgL,net:s.point.bacRateGdLPerH/bridge.scienceCore.RJ(ctx.ctx.distribution)};
- const lock=()=>setPin({time,values,input,profileKey:v15Stable([profile,events]),snapshot:snapshot.snapshotId});
+ const lock=()=>setPin(makePin({time,input,profile,events,snapshot},values));
+ const showProfile=(p.detailMode==='expert'||config||pin)&&keys.some(k=>Object.hasOwn(axes,k));
+ const base=showProfile&&profile.applied?read('neutral',true).values:null;
+ const origins=base?[...new Set(profileSource(profile,controller.experience).map(x=>words(x.source)))]:[];
  const fmt=(v,k,delta=false)=>{
   const n=k==='bac'?bacValue(v,p):v,d=k==='bac'?4:k==='net'?3:2;
   return delta||k==='net'?signed(n,d):v15Number(n,d);
@@ -35,9 +42,11 @@ export function Watch({state,pins,embedded=false}){
  {(p.detailMode==='expert'||config||pin)&&keys.map(k=><div key={k} className={'v3-read '+(k==='bac'||k==='net'?'et':k==='caffeine'?'cf':'')}>
  <span>{names[k]}{Object.hasOwn(axes,k)?' · model':''}</span>
  <b>{fmt(values[k],k)} {k==='bac'?bacUnit(p):k==='net'?'g/h':k==='caffeine'?'mg/L':''}</b>
- {pin&&<small className={fmt(values[k]-pin.values[k],k,true)==='0'?'':'q31-change'}>Δ {fmt(values[k]-pin.values[k],k,true)}</small>}</div>)}</div>
- {pin&&<div className="v3-pinned"><b>Δ from pinned main state · {v15TimeLabel(pin.time)}</b>
- <span>{pin.snapshot} · {differences.filter(r=>!r.summary).length} input changes{altered?' · profile or context changed':''}{pin.time!==time?' · time changed':''}</span>
+ {base&&Object.hasOwn(axes,k)&&<small className="v5-watch-reference">Off {fmt(base[k],k)} · Δ {fmt(values[k]-base[k],k,true)} with profile</small>}
+ {pin&&<small className={fmt(values[k]-pin.values[k],k,true)==='0'?'':'q31-change'}>Δ {fmt(values[k]-pin.values[k],k,true)} vs pin {v15TimeLabel(pin.time)}</small>}</div>)}</div>
+ {showProfile&&<div className="v5-watch-source">Exploratory · {base?'profile on · '+(origins.join(', ')||'profile settings'):'profile off'} · {v15TimeLabel(time)}</div>}
+ {pin&&<div className="v3-pinned">{changes.mixed&&<b>Mixed comparison · align time</b>}<b>Δ from pinned main state · {v15TimeLabel(pin.time)}</b>
+ <span>{pin.snapshot} · {differences.filter(r=>!r.summary).length} scenario changes{altered?' · profile or context changed':''}{changes.elapsed?' · time changed':''}</span>
  <button type="button" disabled={pin.time>input.subject.simulationDurationH} onClick={()=>action(()=>controller.inspect(pin.time))}>Align time</button>
  <button type="button" onClick={()=>setPin(null)}>Clear pin</button>
  {differences.length>0&&<details><summary>Review changes</summary>{differences.map((r,i)=><div key={i}>{r.label} · {r.accepted} → {r.draft} {r.unit}</div>)}</details>}</div>}
